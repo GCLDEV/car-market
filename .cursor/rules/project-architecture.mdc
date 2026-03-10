@@ -1,0 +1,54 @@
+---
+description: Arquitetura FSD, stack do projeto e regras de import
+alwaysApply: true
+---
+
+# Car Market - Arquitetura
+
+## Stack
+
+- Expo SDK 54 + Expo Router 6 (file-based routing)
+- React Native + React 19
+- NativeWind (Tailwind CSS) + Gluestack UI
+- Axios + TanStack Query (data fetching)
+- Zustand (estado global)
+- TypeScript strict
+
+## Feature-Sliced Design (FSD Adaptado)
+
+```
+src/
+├── app/            # Expo Router (rotas/telas) - SÓ orquestração
+├── features/       # Domínios de negócio (auth, cars, favorites, profile)
+│   └── <feature>/
+│       ├── components/
+│       ├── hooks/
+│       ├── services/
+│       ├── stores/
+│       └── types/
+├── shared/         # Reutilizável entre features
+│   ├── components/ui/   # Gluestack UI
+│   ├── hooks/
+│   ├── services/        # API client base (axios instance)
+│   ├── utils/
+│   └── types/
+└── containers/     # Wrappers (AuthGuard, Providers)
+```
+
+## Regras de Import (OBRIGATÓRIO)
+
+```
+app/       → importa de features/ e shared/
+features/  → importa de shared/ (NUNCA de outra feature)
+shared/    → NÃO importa de features/ nem app/
+```
+
+## Alias
+
+`@/` mapeia para `./src/`. Sempre usar:
+
+```typescript
+import { CarCard } from '@/features/cars/components/CarCard';
+import { Box } from '@/shared/components/ui/box';
+import { api } from '@/shared/services/api';
+```

@@ -1,0 +1,66 @@
+---
+description: Padrões de Axios, TanStack Query e Zustand
+globs: src/features/**/services/**,src/features/**/stores/**,src/features/**/hooks/**,src/shared/services/**
+alwaysApply: false
+---
+
+# Data Layer
+
+## Axios (src/shared/services/api.ts)
+
+Instância centralizada com baseURL e interceptors:
+
+```typescript
+import axios from 'axios';
+
+export const api = axios.create({
+  baseURL: process.env.EXPO_PUBLIC_API_URL,
+});
+```
+
+Services de feature usam essa instância:
+
+```typescript
+import { api } from '@/shared/services/api';
+
+export const carsService = {
+  list: (params?: CarFilter) => api.get<Car[]>('/cars', { params }),
+  getById: (id: string) => api.get<Car>(`/cars/${id}`),
+};
+```
+
+## TanStack Query (server state)
+
+Usar para dados do servidor (GET, cache, refetch). Um hook por operação:
+
+```typescript
+import { useQuery } from '@tanstack/react-query';
+import { carsService } from '../services/carsService';
+
+export function useCars(filter?: CarFilter) {
+  return useQuery({
+    queryKey: ['cars', filter],
+    queryFn: () => carsService.list(filter).then(r => r.data),
+  });
+}
+```
+
+## Zustand (client state)
+
+Usar para estado local/UI (filtros, tema, auth token). Stores simples e focadas:
+
+```typescript
+import { create } from 'zustand';
+
+interface AuthStore {
+  token: string | null;
+  setToken: (token: string | null) => void;
+}
+
+export const useAuthStore = create<AuthStore>((set) => ({
+  token: null,
+  setToken: (token) => set({ token }),
+}));
+```
+
+## Regra: TanStack Query para server state, Zustand para client state. Nunca misturar.

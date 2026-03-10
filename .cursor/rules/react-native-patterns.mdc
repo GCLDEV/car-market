@@ -1,0 +1,49 @@
+---
+description: Padrões de componentes React Native e NativeWind
+globs: src/**/*.tsx
+alwaysApply: false
+---
+
+# Componentes React Native
+
+## Estrutura de Componente
+
+- Functional components com TypeScript
+- Props tipadas com `interface` (não `type` para props)
+- Estilização via NativeWind (className), não StyleSheet
+
+```tsx
+interface CarCardProps {
+  car: Car;
+  onPress: (id: string) => void;
+}
+
+export function CarCard({ car, onPress }: CarCardProps) {
+  return (
+    <Pressable onPress={() => onPress(car.id)} className="p-4 bg-background-0 rounded-lg">
+      <Text className="text-typography-900 text-lg font-bold">{car.name}</Text>
+    </Pressable>
+  );
+}
+```
+
+## Listas
+
+- NUNCA usar ScrollView para listas dinâmicas
+- Usar FlatList com React.memo, useCallback no renderItem e keyExtractor
+
+## Telas (src/app/)
+
+Telas são finas — só orquestram. Lógica fica nos hooks da feature:
+
+```tsx
+export default function HomeScreen() {
+  const { cars, isLoading } = useCars();
+  return <CarList cars={cars} isLoading={isLoading} />;
+}
+```
+
+## UI Components
+
+Usar Gluestack UI de `@/shared/components/ui/`:
+Box, Text, Button, VStack, HStack, Heading, Input, etc.
