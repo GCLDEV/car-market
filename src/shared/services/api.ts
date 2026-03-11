@@ -13,24 +13,74 @@ export const api = axios.create({
   },
 });
 
-if (__DEV__) {
-  console.log(`[API] Base URL: ${BASE_URL}`);
+const logPayload = (data: unknown) => {
+  if (data === undefined || data === null) return;
+  if (data instanceof FormData) {
+    console.log(`[API] Payload: [FormData]`);
+    return;
+  }
+  try {
+    const str = typeof data === 'string' ? data : JSON.stringify(data);
+    const preview = str.length > 500 ? str.slice(0, 500) + '...' : str;
+    console.log(`[API] Payload: ${preview}`);
+  } catch {
+    console.log('[API] Payload: [non-serializable]');
+  }
+};
 
-  api.interceptors.request.use((config) => {
-    console.log(`[API] ${config.method?.toUpperCase()} ${config.baseURL}${config.url}`);
-    return config;
-  });
+const logResponse = (data: unknown) => {
+  if (data === undefined || data === null) return;
+  try {
+    const str = typeof data === 'string' ? data : JSON.stringify(data);
+    const preview = str.length > 500 ? str.slice(0, 500) + '...' : str;
+    console.log(`[API] Response: ${preview}`);
+  } catch {
+    console.log('[API] Response: [non-serializable]');
+  }
+};
 
-  api.interceptors.response.use(
-    (response) => {
-      console.log(`[API] ✓ ${response.status} ${response.config.url}`);
-      return response;
-    },
-    (error) => {
-      const msg = error.response?.data?.message ?? error.message;
-      const msgStr = Array.isArray(msg) ? msg.join('; ') : String(msg);
-      console.log(`[API] ✗ ${error.response?.status ?? 'NETWORK'} ${error.config?.url} — ${msgStr}`);
-      return Promise.reject(error);
-    },
-  );
-}
+api.interceptors.request.use((config) => {
+  const method = config.method?.toUpperCase() ?? 'GET';
+  const url = `${config.baseURL}${config.url}`;
+  console.log(`[API] → ${method} ${url}`);
+  if (config.data !== undefined) {
+    logPayload(config.data);
+  } else if (config.params && Object.keys(config.params).length > 0) {
+    console.log(`[API] Params:`, config.params);
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => {
+    const url = response.config.url ?? '';
+    console.log(`[API] ✓ ${response.status} ${url}`);
+    if (response.data !== undefined) {
+      logResponse(response.data);
+    }
+    return response;
+  },
+  async (error) => {
+    const status = error.response?.status;
+    const url = error.config?.url ?? '';
+    const msg = error.response?.data?.message ?? error.message;
+    const msgStr = Array.isArray(msg) ? msg.join('; ') : String(msg);
+    console.log(`[API] ✗ ${status ?? 'NETWORK'} ${url} — ${msgStr}`);
+    if (error.response?.data) {
+      logResponse(error.response.data);
+    }
+
+    if (status === 401) {
+      try {
+        const { useAuthStore } = await import('@/features/auth/stores/authStore');
+        const { router } = await import('expo-router');
+        useAuthStore.getState().logout();
+        router.replace('/(auth)/login');
+      } catch (e) {
+        console.warn('[API] Erro ao fazer logout em 401:', e);
+      }
+    }
+
+    return Promise.reject(error);
+  },
+);
