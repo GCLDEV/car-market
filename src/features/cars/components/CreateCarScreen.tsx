@@ -11,6 +11,7 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { ArrowLeft } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
+import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CreateCarScreenProps {
@@ -186,14 +187,18 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                 placeholderTextColor="#525252"
               />
             </Input>
-            <Input size="lg" variant="outline" className="rounded-xl">
-              <InputField
-                placeholder="URL da imagem (opcional)"
+            <VStack space="xs">
+              <Text size="sm" className="text-typography-500 ml-1">
+                Imagem do carro (opcional)
+              </Text>
+              <ImageUpload
                 value={form.imageUrl}
-                onChangeText={update('imageUrl')}
-                placeholderTextColor="#525252"
+                onChange={update('imageUrl')}
+                placeholder="Adicionar foto do carro"
+                size="md"
+                shape="rounded"
               />
-            </Input>
+            </VStack>
 
             <Pressable
               onPress={handleSubmit}

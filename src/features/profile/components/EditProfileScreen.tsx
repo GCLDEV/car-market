@@ -12,6 +12,7 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { ArrowLeft } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { authService } from '@/features/auth/services/authService';
+import { ImageUpload } from '@/shared/components/ui/image-upload';
 
 export function EditProfileScreen() {
   const router = useRouter();
@@ -129,21 +130,13 @@ export function EditProfileScreen() {
               </Input>
             </VStack>
 
-            <VStack space="xs">
-              <Text size="sm" className="text-typography-500 ml-1">
-                URL do avatar
-              </Text>
-              <Input size="lg" variant="outline" className="rounded-xl">
-                <InputField
-                  placeholder="https://exemplo.com/foto.jpg"
-                  value={form.avatarUrl}
-                  onChangeText={update('avatarUrl')}
-                  keyboardType="url"
-                  autoCapitalize="none"
-                  placeholderTextColor="#525252"
-                />
-              </Input>
-            </VStack>
+            <ImageUpload
+              value={form.avatarUrl}
+              onChange={update('avatarUrl')}
+              placeholder="Adicionar foto do perfil"
+              size="lg"
+              shape="circle"
+            />
 
             {error && (
               <Text size="sm" className="text-error-500 text-center">

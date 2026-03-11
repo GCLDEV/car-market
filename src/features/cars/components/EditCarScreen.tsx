@@ -10,6 +10,7 @@ import { Input, InputField } from '@/shared/components/ui/input';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { ArrowLeft } from 'lucide-react-native';
 import { carsService } from '../services/carsService';
+import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { Car } from '../types';
 
@@ -205,14 +206,18 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                 placeholderTextColor="#525252"
               />
             </Input>
-            <Input size="lg" variant="outline" className="rounded-xl">
-              <InputField
-                placeholder="URL da imagem (opcional)"
+            <VStack space="xs">
+              <Text size="sm" className="text-typography-500 ml-1">
+                Imagem do carro (opcional)
+              </Text>
+              <ImageUpload
                 value={form.imageUrl}
-                onChangeText={update('imageUrl')}
-                placeholderTextColor="#525252"
+                onChange={update('imageUrl')}
+                placeholder="Adicionar foto do carro"
+                size="md"
+                shape="rounded"
               />
-            </Input>
+            </VStack>
 
             <Pressable
               onPress={handleSubmit}
