@@ -10,7 +10,7 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { LogOut, MessageCircle, Plus, Search } from 'lucide-react-native';
+import { LogOut, Plus } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useMyCars } from '@/features/cars/hooks/useMyCars';
 import { CarCard } from '@/features/cars/components/CarCard';
@@ -94,23 +94,9 @@ export function SellerHomeScreen() {
                 {user?.name?.split(' ')[0] ?? 'Vendedor'}
               </Heading>
             </VStack>
-            <HStack space="md">
-              <Pressable
-                onPress={() => router.push('/conversations')}
-                className="p-2"
-              >
-                <MessageCircle size={22} color="#A3A3A3" strokeWidth={1.8} />
-              </Pressable>
-              <Pressable
-                onPress={() => router.push('/search')}
-                className="p-2"
-              >
-                <Search size={22} color="#A3A3A3" strokeWidth={1.8} />
-              </Pressable>
-              <Pressable onPress={handleLogout} className="p-2">
-                <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
-              </Pressable>
-            </HStack>
+            <Pressable onPress={handleLogout} className="p-2">
+              <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
+            </Pressable>
           </HStack>
         </Animated.View>
 

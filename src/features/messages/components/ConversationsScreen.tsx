@@ -14,7 +14,8 @@ import { useConversations } from '../hooks/useConversations';
 import type { Message } from '../types';
 
 interface ConversationsScreenProps {
-  onBack: () => void;
+  onBack?: () => void;
+  showBackButton?: boolean;
 }
 
 function ConversationItem({
@@ -64,7 +65,10 @@ function ConversationItem({
   );
 }
 
-export function ConversationsScreen({ onBack }: ConversationsScreenProps) {
+export function ConversationsScreen({
+  onBack,
+  showBackButton = true,
+}: ConversationsScreenProps) {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const { data: messages, isLoading, isError } = useConversations(user?.id);
@@ -132,9 +136,11 @@ export function ConversationsScreen({ onBack }: ConversationsScreenProps) {
         entering={FadeInDown.duration(400).springify().damping(18)}
       >
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
-          <Pressable onPress={onBack} className="p-2 mr-2">
-            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
-          </Pressable>
+          {showBackButton && onBack && (
+            <Pressable onPress={onBack} className="p-2 mr-2">
+              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+            </Pressable>
+          )}
           <Text size="md" className="text-typography-950 font-semibold">
             Conversas
           </Text>

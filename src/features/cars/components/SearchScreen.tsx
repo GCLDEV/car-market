@@ -21,7 +21,11 @@ import type { CarFilters } from '../types';
 
 const SEARCH_DEBOUNCE_MS = 500;
 
-export function SearchScreen() {
+interface SearchScreenProps {
+  showBackButton?: boolean;
+}
+
+export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   const router = useRouter();
   const [filters, setFilters] = useState<CarFilters>({ limit: 20 });
   const [searchQuery, setSearchQuery] = useState('');
@@ -99,9 +103,11 @@ export function SearchScreen() {
         {/* Header */}
         <Animated.View entering={FadeInDown.duration(400)}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
-            <Pressable onPress={() => router.back()} className="p-2 mr-2">
-              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
-            </Pressable>
+            {showBackButton && (
+              <Pressable onPress={() => router.back()} className="p-2 mr-2">
+                <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+              </Pressable>
+            )}
 
             <Input
               size="lg"
