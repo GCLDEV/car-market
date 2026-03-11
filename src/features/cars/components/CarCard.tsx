@@ -1,0 +1,58 @@
+import React from 'react';
+import { Image } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Box } from '@/shared/components/ui/box';
+import { Text } from '@/shared/components/ui/text';
+import { VStack } from '@/shared/components/ui/vstack';
+import { HStack } from '@/shared/components/ui/hstack';
+import { Pressable } from '@/shared/components/ui/pressable';
+import { Car } from 'lucide-react-native';
+import { formatPrice } from '@/shared/utils/formatPrice';
+import type { Car as CarType } from '../types';
+
+interface CarCardProps {
+  car: CarType;
+  onPress: (id: string) => void;
+  index?: number;
+}
+
+export const CarCard = React.memo(function CarCard({ car, onPress, index = 0 }: CarCardProps) {
+  return (
+    <Animated.View entering={FadeInDown.duration(400).delay(index * 50).springify()}>
+      <Pressable onPress={() => onPress(car.id)}>
+        <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
+          <Box className="h-40 bg-background-200 items-center justify-center">
+            {car.imageUrl ? (
+              <Image
+                source={{ uri: car.imageUrl }}
+                className="w-full h-full"
+                resizeMode="cover"
+              />
+            ) : (
+              <Car size={48} color="#525252" strokeWidth={1.5} />
+            )}
+          </Box>
+
+          <VStack space="xs" className="p-4">
+            <Text size="lg" className="text-typography-950 font-bold" numberOfLines={2}>
+              {car.title}
+            </Text>
+            <HStack space="sm" className="items-center">
+              <Text size="sm" className="text-typography-500">
+                {car.brand} {car.model} • {car.year}
+              </Text>
+            </HStack>
+            <HStack className="justify-between items-center pt-2">
+              <Text size="sm" className="text-typography-400">
+                {car.mileage.toLocaleString('pt-BR')} km
+              </Text>
+              <Text size="lg" className="font-bold" style={{ color: '#0DA6F2' }}>
+                {formatPrice(car.price)}
+              </Text>
+            </HStack>
+          </VStack>
+        </Box>
+      </Pressable>
+    </Animated.View>
+  );
+});

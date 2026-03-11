@@ -1,27 +1,50 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
 import { api } from '@/shared/services/api';
+import { secureStorage } from '@/shared/storage/secureStorage';
 import type { User } from '../types';
 
-interface AuthStore {
+interface AuthState {
   token: string | null;
   user: User | null;
   isAuthenticated: boolean;
+}
+
+interface AuthStore extends AuthState {
   setAuth: (token: string, user: User) => void;
   logout: () => void;
 }
 
-export const useAuthStore = create<AuthStore>((set) => ({
-  token: null,
-  user: null,
-  isAuthenticated: false,
+export const useAuthStore = create<AuthStore>()(
+  persist(
+    (set) => ({
+      token: null,
+      user: null,
+      isAuthenticated: false,
 
-  setAuth: (token, user) => {
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    set({ token, user, isAuthenticated: true });
-  },
+      setAuth: (token, user) => {
+        api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        set({ token, user, isAuthenticated: true });
+      },
 
-  logout: () => {
-    delete api.defaults.headers.common['Authorization'];
-    set({ token: null, user: null, isAuthenticated: false });
-  },
-}));
+      logout: () => {
+        delete api.defaults.headers.common['Authorization'];
+        set({ token: null, user: null, isAuthenticated: false });
+      },
+    }),
+    {
+      name: 'car-market-auth',
+      storage: createJSONStorage(() => secureStorage),
+      partialize: (state) => ({
+        token: state.token,
+        user: state.user,
+        isAuthenticated: !!state.token,
+      }),
+      onRehydrateStorage: () => (state) => {
+        if (state?.token) {
+          api.defaults.headers.common['Authorization'] = `Bearer ${state.token}`;
+        }
+      },
+    },
+  ),
+);

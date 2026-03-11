@@ -1,0 +1,133 @@
+import React, { useCallback } from 'react';
+import { FlatList, RefreshControl } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Box } from '@/shared/components/ui/box';
+import { Text } from '@/shared/components/ui/text';
+import { Heading } from '@/shared/components/ui/heading';
+import { VStack } from '@/shared/components/ui/vstack';
+import { HStack } from '@/shared/components/ui/hstack';
+import { Pressable } from '@/shared/components/ui/pressable';
+import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
+import { Spinner } from '@/shared/components/ui/spinner';
+import { LogOut, Search } from 'lucide-react-native';
+import { useAuthStore } from '@/features/auth/stores/authStore';
+import { useCars } from '@/features/cars/hooks/useCars';
+import { CarCard } from '@/features/cars/components/CarCard';
+import type { Car } from '@/features/cars/types';
+
+export function HomeScreen() {
+  const router = useRouter();
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const { data, isLoading, isError, refetch, isRefetching } = useCars({ limit: 20 });
+
+  const handleLogout = useCallback(() => {
+    logout();
+    router.replace('/(auth)/login');
+  }, [logout, router]);
+
+  const handleCarPress = useCallback(
+    (id: string) => {
+      // TODO: navegar para detalhe do carro
+    },
+    [],
+  );
+
+  const renderItem = useCallback(
+    ({ item, index }: { item: Car; index: number }) => (
+      <CarCard car={item} onPress={handleCarPress} index={index} />
+    ),
+    [handleCarPress],
+  );
+
+  const keyExtractor = useCallback((item: Car) => item.id, []);
+
+  if (isLoading) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center">
+          <Spinner size="large" color="#0DA6F2" />
+          <Text size="sm" className="text-typography-400 mt-4">
+            Carregando anúncios...
+          </Text>
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  if (isError) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center px-8">
+          <Text size="md" className="text-error-500 text-center">
+            Erro ao carregar anúncios. Verifique sua conexão.
+          </Text>
+          <Pressable onPress={() => refetch()} className="mt-4 px-6 py-3 bg-primary-500 rounded-lg">
+            <Text className="text-typography-0 font-bold">Tentar novamente</Text>
+          </Pressable>
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  const cars = data?.data ?? [];
+
+  return (
+    <SafeAreaView className="flex-1 bg-background-0">
+      <Box className="flex-1">
+        {/* Header */}
+        <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
+          <VStack space="xs">
+            <Text size="sm" className="text-typography-400">
+              Olá,
+            </Text>
+            <Heading size="xl" className="text-typography-950">
+              {user?.name?.split(' ')[0] ?? 'Usuário'}
+            </Heading>
+          </VStack>
+          <HStack space="md">
+            <Pressable onPress={() => router.push('/search')} className="p-2">
+              <Search size={22} color="#A3A3A3" strokeWidth={1.8} />
+            </Pressable>
+            <Pressable onPress={handleLogout} className="p-2">
+              <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
+            </Pressable>
+          </HStack>
+        </HStack>
+
+        {/* List */}
+        <FlatList
+          data={cars}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching && !isLoading}
+              onRefresh={refetch}
+              tintColor="#0DA6F2"
+            />
+          }
+          ListEmptyComponent={
+            <Box className="items-center justify-center py-20">
+              <Text size="md" className="text-typography-400 text-center">
+                Nenhum carro encontrado
+              </Text>
+            </Box>
+          }
+          ListHeaderComponent={
+            <Box className="mb-4">
+              <Heading size="lg" className="text-typography-950">
+                Anúncios
+              </Heading>
+              <Text size="sm" className="text-typography-400">
+                {data?.meta?.total ?? 0} carros disponíveis
+              </Text>
+            </Box>
+          }
+        />
+      </Box>
+    </SafeAreaView>
+  );
+}

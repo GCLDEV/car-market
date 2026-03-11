@@ -1,11 +1,16 @@
 import axios from 'axios';
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://828a-186-201-166-202.ngrok-free.app/api';
+const BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
+
+const isNgrok = BASE_URL.includes('ngrok');
 
 export const api = axios.create({
   baseURL: BASE_URL,
   timeout: 15000,
-  headers: { 'Content-Type': 'application/json' },
+  headers: {
+    'Content-Type': 'application/json',
+    ...(isNgrok && { 'ngrok-skip-browser-warning': '1' }),
+  },
 });
 
 if (__DEV__) {
@@ -22,7 +27,9 @@ if (__DEV__) {
       return response;
     },
     (error) => {
-      console.log(`[API] ✗ ${error.response?.status ?? 'NETWORK'} ${error.config?.url} — ${error.message}`);
+      const msg = error.response?.data?.message ?? error.message;
+      const msgStr = Array.isArray(msg) ? msg.join('; ') : String(msg);
+      console.log(`[API] ✗ ${error.response?.status ?? 'NETWORK'} ${error.config?.url} — ${msgStr}`);
       return Promise.reject(error);
     },
   );
