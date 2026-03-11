@@ -11,6 +11,7 @@ export default function CarDetailPage() {
       onBack={() => router.back()}
       onBuy={(carId) => router.push(`/car/${carId}/buy`)}
       onChat={(carId) => router.push(`/car/${carId}/chat`)}
+      onConversations={() => router.push('/conversations')}
     />
   );
 }

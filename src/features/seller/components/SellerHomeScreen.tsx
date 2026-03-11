@@ -1,0 +1,177 @@
+import React, { useCallback } from 'react';
+import { FlatList, RefreshControl } from 'react-native';
+import { useRouter } from 'expo-router';
+import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import { Box } from '@/shared/components/ui/box';
+import { Text } from '@/shared/components/ui/text';
+import { Heading } from '@/shared/components/ui/heading';
+import { VStack } from '@/shared/components/ui/vstack';
+import { HStack } from '@/shared/components/ui/hstack';
+import { Pressable } from '@/shared/components/ui/pressable';
+import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
+import { Spinner } from '@/shared/components/ui/spinner';
+import { LogOut, MessageCircle, Plus, Search } from 'lucide-react-native';
+import { useAuthStore } from '@/features/auth/stores/authStore';
+import { useMyCars } from '@/features/cars/hooks/useMyCars';
+import { CarCard } from '@/features/cars/components/CarCard';
+import type { Car } from '@/features/cars/types';
+
+export function SellerHomeScreen() {
+  const router = useRouter();
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const { data, isLoading, isError, refetch, isRefetching } = useMyCars({
+    limit: 20,
+  });
+
+  const handleLogout = useCallback(() => {
+    logout();
+    router.replace('/(auth)/login');
+  }, [logout, router]);
+
+  const handleCarPress = useCallback(
+    (id: string) => {
+      router.push(`/car/${id}`);
+    },
+    [router],
+  );
+
+  const renderItem = useCallback(
+    ({ item, index }: { item: Car; index: number }) => (
+      <CarCard car={item} onPress={handleCarPress} index={index} />
+    ),
+    [handleCarPress],
+  );
+
+  const keyExtractor = useCallback((item: Car) => item.id, []);
+
+  const cars = data?.data ?? [];
+
+  if (isLoading) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center">
+          <Spinner size="large" color="#0DA6F2" />
+          <Text size="sm" className="text-typography-400 mt-4">
+            Carregando seus anúncios...
+          </Text>
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  if (isError) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center px-8">
+          <Text size="md" className="text-error-500 text-center">
+            Erro ao carregar. Verifique sua conexão.
+          </Text>
+          <Pressable
+            onPress={() => refetch()}
+            className="mt-4 px-6 py-3 bg-primary-500 rounded-lg"
+          >
+            <Text className="text-typography-0 font-bold">Tentar novamente</Text>
+          </Pressable>
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-background-0">
+      <Box className="flex-1">
+        {/* Header */}
+        <Animated.View
+          entering={FadeInDown.duration(500).springify().damping(18)}
+        >
+          <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
+            <VStack space="xs">
+              <Text size="sm" className="text-typography-400">
+                Olá,
+              </Text>
+              <Heading size="xl" className="text-typography-950">
+                {user?.name?.split(' ')[0] ?? 'Vendedor'}
+              </Heading>
+            </VStack>
+            <HStack space="md">
+              <Pressable
+                onPress={() => router.push('/conversations')}
+                className="p-2"
+              >
+                <MessageCircle size={22} color="#A3A3A3" strokeWidth={1.8} />
+              </Pressable>
+              <Pressable
+                onPress={() => router.push('/search')}
+                className="p-2"
+              >
+                <Search size={22} color="#A3A3A3" strokeWidth={1.8} />
+              </Pressable>
+              <Pressable onPress={handleLogout} className="p-2">
+                <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
+              </Pressable>
+            </HStack>
+          </HStack>
+        </Animated.View>
+
+        {/* List */}
+        <FlatList
+          data={cars}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching && !isLoading}
+              onRefresh={refetch}
+              tintColor="#0DA6F2"
+            />
+          }
+          ListEmptyComponent={
+            <Animated.View entering={FadeInUp.duration(400).springify()}>
+              <Box className="items-center justify-center py-20">
+                <Text size="md" className="text-typography-400 text-center mb-4">
+                  Você ainda não tem anúncios.
+                </Text>
+                <Pressable
+                  onPress={() => router.push('/car/new')}
+                  className="px-6 py-3 rounded-xl"
+                  style={{ backgroundColor: '#0DA6F2' }}
+                >
+                  <Text className="text-white font-bold">Criar primeiro anúncio</Text>
+                </Pressable>
+              </Box>
+            </Animated.View>
+          }
+          ListHeaderComponent={
+            <Animated.View
+              entering={FadeInUp.duration(400).delay(150).springify().damping(18)}
+            >
+              <HStack className="justify-between items-center mb-4">
+                <VStack space="2xs">
+                  <Heading size="lg" className="text-typography-950">
+                    Meus anúncios
+                  </Heading>
+                  <Text size="sm" className="text-typography-400">
+                    {data?.meta?.total ?? 0} carros
+                  </Text>
+                </VStack>
+                <Pressable
+                  onPress={() => router.push('/car/new')}
+                  className="flex-row items-center px-4 py-2 rounded-xl"
+                  style={{ backgroundColor: '#0DA6F2' }}
+                >
+                  <Plus size={18} color="#fff" strokeWidth={2} />
+                  <Text size="sm" className="text-white font-bold ml-2">
+                    Novo
+                  </Text>
+                </Pressable>
+              </HStack>
+            </Animated.View>
+          }
+        />
+      </Box>
+    </SafeAreaView>
+  );
+}

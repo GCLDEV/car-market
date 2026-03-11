@@ -11,6 +11,7 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, Car, MessageCircle, User } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
+import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '../hooks/useCar';
 
 interface CarDetailScreenProps {
@@ -18,10 +19,19 @@ interface CarDetailScreenProps {
   onBack: () => void;
   onBuy: (carId: string) => void;
   onChat: (carId: string) => void;
+  onConversations?: () => void;
 }
 
-export function CarDetailScreen({ carId, onBack, onBuy, onChat }: CarDetailScreenProps) {
+export function CarDetailScreen({
+  carId,
+  onBack,
+  onBuy,
+  onChat,
+  onConversations,
+}: CarDetailScreenProps) {
+  const user = useAuthStore((s) => s.user);
   const { data: car, isLoading, isError, refetch } = useCar(carId);
+  const isOwner = car && user && car.userId === user.id;
 
   if (isLoading || !car) {
     return (
@@ -161,24 +171,40 @@ export function CarDetailScreen({ carId, onBack, onBuy, onChat }: CarDetailScree
         {/* Botões de ação */}
         <Animated.View entering={anim.buttons}>
           <VStack space="sm" className="px-4 pb-8">
-            <Pressable
-              onPress={() => onBuy(car.id)}
-              className="py-4 rounded-xl items-center flex-row justify-center"
-              style={{ backgroundColor: '#0DA6F2' }}
-            >
-              <Text size="md" className="text-white font-bold">
-                Comprar
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => onChat(car.id)}
-              className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
-            >
-              <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
-              <Text size="sm" className="text-typography-600 ml-2">
-                Tirar dúvidas com o vendedor
-              </Text>
-            </Pressable>
+            {isOwner ? (
+              onConversations && (
+                <Pressable
+                  onPress={onConversations}
+                  className="py-4 rounded-xl items-center flex-row justify-center border border-outline-200"
+                >
+                  <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+                  <Text size="md" className="text-typography-600 font-bold ml-2">
+                    Ver conversas
+                  </Text>
+                </Pressable>
+              )
+            ) : (
+              <>
+                <Pressable
+                  onPress={() => onBuy(car.id)}
+                  className="py-4 rounded-xl items-center flex-row justify-center"
+                  style={{ backgroundColor: '#0DA6F2' }}
+                >
+                  <Text size="md" className="text-white font-bold">
+                    Comprar
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => onChat(car.id)}
+                  className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+                >
+                  <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+                  <Text size="sm" className="text-typography-600 ml-2">
+                    Tirar dúvidas com o vendedor
+                  </Text>
+                </Pressable>
+              </>
+            )}
           </VStack>
         </Animated.View>
       </ScrollView>

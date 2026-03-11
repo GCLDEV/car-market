@@ -2,10 +2,12 @@ import { Redirect } from 'expo-router';
 import { useOnboardingStore } from '@/features/onboarding/stores/onboardingStore';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { HomeScreen } from '@/features/home/components/HomeScreen';
+import { SellerHomeScreen } from '@/features/seller/components/SellerHomeScreen';
 
 export default function Home() {
   const hasCompletedOnboarding = useOnboardingStore((s) => s.hasCompleted);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const user = useAuthStore((s) => s.user);
 
   if (!hasCompletedOnboarding) {
     return <Redirect href="/onboarding" />;
@@ -15,5 +17,7 @@ export default function Home() {
     return <Redirect href="/(auth)/login" />;
   }
 
-  return <HomeScreen />;
+  const isSeller = user?.role === 'SELLER' || user?.role === 'ADMIN';
+
+  return isSeller ? <SellerHomeScreen /> : <HomeScreen />;
 }

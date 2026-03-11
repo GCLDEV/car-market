@@ -21,6 +21,8 @@ import type { Message } from '../types';
 
 interface ChatScreenProps {
   carId: string | undefined;
+  otherUserId?: string; // quando vendedor abre: ID do comprador
+  otherUserName?: string; // nome do comprador (quando vendedor abre)
   onBack: () => void;
 }
 
@@ -63,41 +65,58 @@ function MessageBubble({
   );
 }
 
-export function ChatScreen({ carId, onBack }: ChatScreenProps) {
+export function ChatScreen({
+  carId,
+  otherUserId,
+  otherUserName,
+  onBack,
+}: ChatScreenProps) {
   const user = useAuthStore((s) => s.user);
   const [inputText, setInputText] = useState('');
 
   const { data: car, isLoading: carLoading, isError: carError } = useCar(carId);
-  const sellerId = car?.user?.id;
-  const buyerId = user?.id;
+  const currentUserId = user?.id;
+  const otherId = otherUserId ?? car?.user?.id;
 
   const { data: messagesData, isLoading: messagesLoading } = useMessages(
-    buyerId,
-    sellerId,
+    currentUserId,
+    otherId,
     carId
   );
   const sendMessage = useSendMessage();
 
   const messages = messagesData?.data ?? [];
   const carTitle = car?.title ?? 'Anúncio';
-  const sellerName = car?.user?.name ?? 'Vendedor';
+  const displayName =
+    otherUserId && car?.user?.id !== otherUserId
+      ? (otherUserName ?? 'Comprador')
+      : car?.user?.name ?? 'Vendedor';
 
   const handleSend = useCallback(() => {
     const text = inputText.trim();
-    if (!text || !buyerId || !sellerId || !carId) return;
+    if (!text || !currentUserId || !otherId || !carId) return;
 
     sendMessage.mutate(
       {
         content: text,
-        senderId: buyerId,
-        receiverId: sellerId,
+        senderId: currentUserId,
+        receiverId: otherId,
         carId,
       },
       {
         onSuccess: () => setInputText(''),
       }
     );
-  }, [inputText, buyerId, sellerId, carId, sendMessage]);
+  }, [inputText, currentUserId, otherId, carId, sendMessage]);
+
+  const renderItem = useCallback(
+    ({ item }: { item: Message }) => (
+      <MessageBubble message={item} isOwn={item.senderId === currentUserId} />
+    ),
+    [currentUserId]
+  );
+
+  const keyExtractor = useCallback((item: Message) => item.id, []);
 
   if (carLoading || !car) {
     return (
@@ -124,15 +143,6 @@ export function ChatScreen({ carId, onBack }: ChatScreenProps) {
     );
   }
 
-  const renderItem = useCallback(
-    ({ item }: { item: Message }) => (
-      <MessageBubble message={item} isOwn={item.senderId === user.id} />
-    ),
-    [user?.id]
-  );
-
-  const keyExtractor = useCallback((item: Message) => item.id, []);
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <KeyboardAvoidingView
@@ -148,7 +158,7 @@ export function ChatScreen({ carId, onBack }: ChatScreenProps) {
             </Pressable>
             <Box className="flex-1">
               <Text size="md" className="text-typography-950 font-semibold">
-                {sellerName}
+                {displayName}
               </Text>
               <Text size="xs" className="text-typography-500" numberOfLines={1}>
                 {carTitle}

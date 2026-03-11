@@ -1,0 +1,164 @@
+import React, { useCallback } from 'react';
+import { FlatList } from 'react-native';
+import { useRouter } from 'expo-router';
+import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+import { Box } from '@/shared/components/ui/box';
+import { Text } from '@/shared/components/ui/text';
+import { HStack } from '@/shared/components/ui/hstack';
+import { Pressable } from '@/shared/components/ui/pressable';
+import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
+import { Spinner } from '@/shared/components/ui/spinner';
+import { ArrowLeft, MessageCircle, User } from 'lucide-react-native';
+import { useAuthStore } from '@/features/auth/stores/authStore';
+import { useConversations } from '../hooks/useConversations';
+import type { Message } from '../types';
+
+interface ConversationsScreenProps {
+  onBack: () => void;
+}
+
+function ConversationItem({
+  message,
+  currentUserId,
+  onPress,
+}: {
+  message: Message;
+  currentUserId: string;
+  onPress: () => void;
+}) {
+  const otherUser =
+    message.senderId === currentUserId ? message.receiver : message.sender;
+  const otherName = otherUser?.name ?? 'Usuário';
+  const carTitle = message.car?.title ?? 'Anúncio';
+  const isFromMe = message.senderId === currentUserId;
+
+  return (
+    <Pressable onPress={onPress}>
+      <HStack
+        className="p-4 border-b border-outline-100 items-center"
+        space="md"
+      >
+        <Box
+          className="w-12 h-12 rounded-full items-center justify-center"
+          style={{ backgroundColor: '#0DA6F2' }}
+        >
+          <User size={24} color="#fff" strokeWidth={2} />
+        </Box>
+        <Box className="flex-1">
+          <Text size="md" className="text-typography-950 font-semibold">
+            {otherName}
+          </Text>
+          <Text size="xs" className="text-typography-500" numberOfLines={1}>
+            {carTitle}
+          </Text>
+          <Text
+            size="sm"
+            className={`mt-1 ${isFromMe ? 'text-typography-500' : 'text-typography-400'}`}
+            numberOfLines={2}
+          >
+            {isFromMe ? 'Você: ' : ''}{message.content}
+          </Text>
+        </Box>
+      </HStack>
+    </Pressable>
+  );
+}
+
+export function ConversationsScreen({ onBack }: ConversationsScreenProps) {
+  const router = useRouter();
+  const user = useAuthStore((s) => s.user);
+  const { data: messages, isLoading, isError } = useConversations(user?.id);
+
+  const handleConversationPress = useCallback(
+    (carId: string, otherUserId: string, otherUserName: string) => {
+      const params = new URLSearchParams({
+        otherUserId,
+        otherUserName: otherUserName || 'Comprador',
+      });
+      router.push(`/car/${carId}/chat?${params.toString()}`);
+    },
+    [router],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: Message }) => {
+      const otherUserId =
+        item.senderId === user?.id ? item.receiverId : item.senderId;
+      const otherUser =
+        item.senderId === user?.id ? item.receiver : item.sender;
+      const otherUserName = otherUser?.name ?? 'Comprador';
+      return (
+        <ConversationItem
+          message={item}
+          currentUserId={user?.id ?? ''}
+          onPress={() =>
+            handleConversationPress(item.carId, otherUserId, otherUserName)
+          }
+        />
+      );
+    },
+    [user?.id, handleConversationPress],
+  );
+
+  const keyExtractor = useCallback((item: Message) => item.id, []);
+
+  if (!user) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center">
+          <Text size="md" className="text-typography-400">
+            Faça login para ver conversas.
+          </Text>
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <Box className="flex-1 items-center justify-center">
+          <Spinner size="large" color="#0DA6F2" />
+        </Box>
+      </SafeAreaView>
+    );
+  }
+
+  const list = Array.isArray(messages) ? messages : [];
+
+  return (
+    <SafeAreaView className="flex-1 bg-background-0">
+      <Animated.View
+        entering={FadeInDown.duration(400).springify().damping(18)}
+      >
+        <HStack className="items-center px-4 py-4 border-b border-outline-100">
+          <Pressable onPress={onBack} className="p-2 mr-2">
+            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+          </Pressable>
+          <Text size="md" className="text-typography-950 font-semibold">
+            Conversas
+          </Text>
+        </HStack>
+      </Animated.View>
+
+      {list.length === 0 ? (
+        <Animated.View
+          entering={FadeInUp.duration(400).springify()}
+          className="flex-1 items-center justify-center py-20"
+        >
+          <MessageCircle size={48} color="#525252" strokeWidth={1.5} />
+          <Text size="md" className="text-typography-500 text-center mt-4">
+            Nenhuma conversa ainda
+          </Text>
+        </Animated.View>
+      ) : (
+        <FlatList
+          data={list}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          showsVerticalScrollIndicator={false}
+        />
+      )}
+    </SafeAreaView>
+  );
+}

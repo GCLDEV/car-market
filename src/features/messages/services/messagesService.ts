@@ -3,6 +3,9 @@ import type { ApiResponse } from '@/shared/types/api';
 import type { Message, MessagesListResponse, CreateMessageRequest } from '../types';
 
 export const messagesService = {
+  getConversations: (userId: string) =>
+    api.get<ApiResponse<Message[]>>(`/messages/conversations/${userId}`),
+
   getConversation: (
     userId: string,
     otherUserId: string,
