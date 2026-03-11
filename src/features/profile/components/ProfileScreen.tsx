@@ -11,6 +11,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { ArrowLeft, Mail, Phone, LogOut, Pencil } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 
 const ROLE_LABELS: Record<string, string> = {
   ADMIN: 'Administrador',
@@ -64,7 +65,7 @@ export function ProfileScreen() {
               >
                 {user?.avatarUrl ? (
                   <Image
-                    source={{ uri: user.avatarUrl }}
+                    source={{ uri: getDisplayImageUrl(user.avatarUrl) ?? user.avatarUrl }}
                     className="w-full h-full"
                     resizeMode="cover"
                   />

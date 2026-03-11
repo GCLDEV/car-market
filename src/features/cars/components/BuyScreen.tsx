@@ -11,6 +11,7 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, Car, CheckCircle, User } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCar } from '../hooks/useCar';
 
 interface BuyScreenProps {
@@ -93,7 +94,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               <Box className="w-24 h-24 bg-background-200 items-center justify-center">
                 {car.imageUrl ? (
                   <Image
-                    source={{ uri: car.imageUrl }}
+                    source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
                     className="w-full h-full"
                     resizeMode="cover"
                   />
@@ -101,7 +102,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
                   <Car size={32} color="#525252" strokeWidth={1.5} />
                 )}
               </Box>
-              <VStack className="flex-1 p-3 justify-center" space="2xs">
+              <VStack className="flex-1 p-3 justify-center" space="xs">
                 <Text size="md" className="text-typography-950 font-semibold" numberOfLines={2}>
                   {car.title}
                 </Text>
@@ -126,7 +127,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               >
                 <User size={20} color="#fff" strokeWidth={2} />
               </Box>
-              <VStack space="2xs">
+              <VStack space="xs">
                 <Text size="xs" className="text-typography-500">
                   Vendedor
                 </Text>

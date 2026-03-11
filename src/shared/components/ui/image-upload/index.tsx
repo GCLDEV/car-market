@@ -10,6 +10,7 @@ import { Pressable } from '../pressable';
 import { Spinner } from '../spinner';
 import { ImagePlus } from 'lucide-react-native';
 import { uploadService } from '@/shared/services/uploadService';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 
 export interface ImageUploadProps {
   value?: string;
@@ -140,7 +141,7 @@ export function ImageUpload({
           >
             {hasImage ? (
               <Image
-                source={{ uri: value }}
+                source={{ uri: getDisplayImageUrl(value) ?? value }}
                 style={{
                   width: dimension,
                   height: dimension,

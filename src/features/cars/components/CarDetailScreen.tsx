@@ -13,6 +13,7 @@ import { ArrowLeft, Car, MessageCircle, User, Pencil, Pause, Play, Trash2 } from
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { carsService } from '../services/carsService';
 import { formatPrice } from '@/shared/utils/formatPrice';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '../hooks/useCar';
 
@@ -147,7 +148,7 @@ export function CarDetailScreen({
           <Box className="h-56 bg-background-200 items-center justify-center">
             {car.imageUrl ? (
               <Image
-                source={{ uri: car.imageUrl }}
+                source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
                 className="w-full h-full"
                 resizeMode="cover"
               />

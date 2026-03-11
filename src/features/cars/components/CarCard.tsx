@@ -8,6 +8,7 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Car } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import type { Car as CarType } from '../types';
 
 const STATUS_LABELS: Record<string, string> = {
@@ -40,7 +41,7 @@ export const CarCard = React.memo(function CarCard({
           <Box className="h-40 bg-background-200 items-center justify-center relative">
             {car.imageUrl ? (
               <Image
-                source={{ uri: car.imageUrl }}
+                source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
                 className="w-full h-full"
                 resizeMode="cover"
               />

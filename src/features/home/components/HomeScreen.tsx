@@ -12,6 +12,7 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { LogOut } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
+import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCars } from '@/features/cars/hooks/useCars';
 import { CarCard } from '@/features/cars/components/CarCard';
 import type { Car } from '@/features/cars/types';
@@ -62,7 +63,7 @@ export function HomeScreen() {
         >
           {user?.avatarUrl ? (
             <Image
-              source={{ uri: user.avatarUrl }}
+              source={{ uri: getDisplayImageUrl(user.avatarUrl) ?? user.avatarUrl }}
               className="w-full h-full"
               resizeMode="cover"
             />
