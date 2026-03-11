@@ -145,11 +145,12 @@ export function CarDetailScreen({
 
         {/* Imagem */}
         <Animated.View entering={anim.image}>
-          <Box className="h-56 bg-background-200 items-center justify-center">
+          <Box className="h-56 w-full bg-background-200 items-center justify-center overflow-hidden">
             {car.imageUrl ? (
               <Image
+                key={getDisplayImageUrl(car.imageUrl) ?? car.imageUrl}
                 source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
-                className="w-full h-full"
+                style={{ width: '100%', height: '100%' }}
                 resizeMode="cover"
               />
             ) : (

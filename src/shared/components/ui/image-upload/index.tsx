@@ -125,7 +125,9 @@ export function ImageUpload({
     ]);
   }, [handlePickImage, handleTakePhoto]);
 
-  const hasImage = !!value && (value.startsWith('http') || value.startsWith('file:'));
+  const trimmedValue = value?.trim() ?? '';
+  const hasImage = !!trimmedValue && (trimmedValue.startsWith('http') || trimmedValue.startsWith('file:'));
+  const displayUri = hasImage ? (getDisplayImageUrl(trimmedValue) ?? trimmedValue) : '';
 
   return (
     <VStack space="md">
@@ -139,9 +141,10 @@ export function ImageUpload({
               borderRadius: shape === 'circle' ? dimension / 2 : 16,
             }}
           >
-            {hasImage ? (
+            {hasImage && displayUri ? (
               <Image
-                source={{ uri: getDisplayImageUrl(value) ?? value }}
+                key={displayUri}
+                source={{ uri: displayUri }}
                 style={{
                   width: dimension,
                   height: dimension,

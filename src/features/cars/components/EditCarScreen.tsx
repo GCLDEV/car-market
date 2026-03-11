@@ -55,22 +55,28 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
     });
   }, [car]);
 
+  const parsePrice = (value: string): number => {
+    const s = value.trim() || '0';
+    if (/,/.test(s)) {
+      return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
+    }
+    return parseFloat(s) || 0;
+  };
+
   const updateMutation = useMutation({
     mutationFn: async () => {
-      const { data } = await carsService.update(car.id, {
+      const payload = {
         title: form.title.trim(),
         brand: form.brand.trim(),
         model: form.model.trim(),
         year: parseInt(form.year, 10),
-        price:
-          parseFloat(
-            form.price.replace(/\./g, '').replace(',', '.') || '0'
-          ) || 0,
+        price: parsePrice(form.price),
         mileage: parseInt(form.mileage, 10) || 0,
         color: form.color.trim(),
         description: form.description.trim() || undefined,
         imageUrl: form.imageUrl.trim() || undefined,
-      });
+      };
+      const { data } = await carsService.update(car.id, payload);
       return data.data;
     },
     onSuccess: () => {
@@ -86,7 +92,8 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
       !form.model.trim() ||
       !form.year ||
       !form.price ||
-      !form.mileage ||
+      form.mileage === '' ||
+      form.mileage === undefined ||
       !form.color.trim()
     ) {
       return;
@@ -102,9 +109,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
     form.brand.trim() &&
     form.model.trim() &&
     form.year &&
-    (parseFloat(
-      form.price.replace(/\./g, '').replace(',', '.') || '0'
-    ) || 0) > 0 &&
+    parsePrice(form.price) > 0 &&
     parseInt(form.mileage, 10) >= 0 &&
     form.color.trim();
 
@@ -237,7 +242,11 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
             </Pressable>
             {updateMutation.isError && (
               <Text size="sm" className="text-error-500 text-center">
-                Erro ao salvar. Tente novamente.
+                {(() => {
+                  const err = updateMutation.error as { response?: { data?: { message?: string | string[] } }; message?: string };
+                  const msg = err?.response?.data?.message ?? err?.message;
+                  return msg ? (Array.isArray(msg) ? msg.join('; ') : String(msg)) : 'Erro ao salvar. Tente novamente.';
+                })()}
               </Text>
             )}
           </VStack>
