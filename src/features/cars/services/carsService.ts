@@ -45,8 +45,8 @@ export const carsService = {
     const params: Record<string, string | number> = {
       page: filters?.page ?? 1,
       limit: filters?.limit ?? 20,
-      status: filters?.status ?? 'ACTIVE',
     };
+    if (filters?.status !== undefined) params.status = filters.status;
     const optional: (keyof CarFilters)[] = [
       'search',
       'brand',
@@ -55,6 +55,7 @@ export const carsService = {
       'yearMax',
       'priceMin',
       'priceMax',
+      'status',
     ];
     for (const key of optional) {
       const v = filters?.[key];
@@ -62,4 +63,9 @@ export const carsService = {
     }
     return api.get<ApiResponse<CarsListResponse>>('/cars/my', { params });
   },
+
+  update: (id: string, data: Partial<Car> & { status?: string }) =>
+    api.patch<ApiResponse<Car>>(`/cars/${id}`, data),
+
+  delete: (id: string) => api.delete(`/cars/${id}`),
 };

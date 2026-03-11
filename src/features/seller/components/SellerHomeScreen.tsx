@@ -38,7 +38,12 @@ export function SellerHomeScreen() {
 
   const renderItem = useCallback(
     ({ item, index }: { item: Car; index: number }) => (
-      <CarCard car={item} onPress={handleCarPress} index={index} />
+      <CarCard
+        car={item}
+        onPress={handleCarPress}
+        index={index}
+        showStatusBadge
+      />
     ),
     [handleCarPress],
   );

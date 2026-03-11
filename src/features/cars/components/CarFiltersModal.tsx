@@ -15,6 +15,7 @@ import type { CarFilters } from '../types';
 const STATUS_OPTIONS: { value: CarFilters['status']; label: string }[] = [
   { value: undefined, label: 'Todos' },
   { value: 'ACTIVE', label: 'Ativo' },
+  { value: 'PAUSED', label: 'Pausado' },
   { value: 'SOLD', label: 'Vendido' },
   { value: 'INACTIVE', label: 'Inativo' },
 ];

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ScrollView, Image } from 'react-native';
+import React, { useCallback } from 'react';
+import { ScrollView, Image, Alert } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -9,7 +9,9 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { ArrowLeft, Car, MessageCircle, User } from 'lucide-react-native';
+import { ArrowLeft, Car, MessageCircle, User, Pencil, Pause, Play, Trash2 } from 'lucide-react-native';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { carsService } from '../services/carsService';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '../hooks/useCar';
@@ -20,6 +22,7 @@ interface CarDetailScreenProps {
   onBuy: (carId: string) => void;
   onChat: (carId: string) => void;
   onConversations?: () => void;
+  onEdit?: (carId: string) => void;
 }
 
 export function CarDetailScreen({
@@ -28,10 +31,59 @@ export function CarDetailScreen({
   onBuy,
   onChat,
   onConversations,
+  onEdit,
 }: CarDetailScreenProps) {
   const user = useAuthStore((s) => s.user);
+  const queryClient = useQueryClient();
   const { data: car, isLoading, isError, refetch } = useCar(carId);
   const isOwner = car && user && car.userId === user.id;
+
+  const pauseMutation = useMutation({
+    mutationFn: () => carsService.update(car!.id, { status: 'PAUSED' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      refetch();
+    },
+  });
+
+  const activateMutation = useMutation({
+    mutationFn: () => carsService.update(car!.id, { status: 'ACTIVE' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      refetch();
+    },
+  });
+
+  const markSoldMutation = useMutation({
+    mutationFn: () => carsService.update(car!.id, { status: 'SOLD' }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      refetch();
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: () => carsService.delete(car!.id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      onBack();
+    },
+  });
+
+  const handleDelete = useCallback(() => {
+    Alert.alert(
+      'Excluir anúncio',
+      'Tem certeza que deseja excluir este anúncio? Esta ação não pode ser desfeita.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Excluir',
+          style: 'destructive',
+          onPress: () => deleteMutation.mutate(),
+        },
+      ]
+    );
+  }, [deleteMutation]);
 
   if (isLoading || !car) {
     return (
@@ -172,17 +224,79 @@ export function CarDetailScreen({
         <Animated.View entering={anim.buttons}>
           <VStack space="sm" className="px-4 pb-8">
             {isOwner ? (
-              onConversations && (
+              <VStack space="sm">
+                {onEdit && (
+                  <Pressable
+                    onPress={() => onEdit(car.id)}
+                    className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+                  >
+                    <Pencil size={20} color="#0DA6F2" strokeWidth={2} />
+                    <Text size="md" className="text-typography-600 font-bold ml-2">
+                      Editar anúncio
+                    </Text>
+                  </Pressable>
+                )}
+                {(car.status === 'ACTIVE' || car.status === 'PAUSED') && (
+                  <Pressable
+                    onPress={() =>
+                      car.status === 'ACTIVE'
+                        ? pauseMutation.mutate()
+                        : activateMutation.mutate()
+                    }
+                    disabled={pauseMutation.isPending || activateMutation.isPending}
+                    className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+                  >
+                    {car.status === 'ACTIVE' ? (
+                      <>
+                        <Pause size={20} color="#0DA6F2" strokeWidth={2} />
+                        <Text size="md" className="text-typography-600 font-bold ml-2">
+                          Pausar anúncio
+                        </Text>
+                      </>
+                    ) : (
+                      <>
+                        <Play size={20} color="#0DA6F2" strokeWidth={2} />
+                        <Text size="md" className="text-typography-600 font-bold ml-2">
+                          Ativar anúncio
+                        </Text>
+                      </>
+                    )}
+                  </Pressable>
+                )}
+                {(car.status === 'ACTIVE' || car.status === 'PAUSED') && (
+                  <Pressable
+                    onPress={() => markSoldMutation.mutate()}
+                    disabled={markSoldMutation.isPending}
+                    className="py-3 rounded-xl items-center flex-row justify-center"
+                    style={{ backgroundColor: '#22c55e' }}
+                  >
+                    <Text size="md" className="text-white font-bold">
+                      Marcar como vendido
+                    </Text>
+                  </Pressable>
+                )}
                 <Pressable
-                  onPress={onConversations}
-                  className="py-4 rounded-xl items-center flex-row justify-center border border-outline-200"
+                  onPress={handleDelete}
+                  disabled={deleteMutation.isPending}
+                  className="py-3 rounded-xl items-center flex-row justify-center border border-error-500"
                 >
-                  <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
-                  <Text size="md" className="text-typography-600 font-bold ml-2">
-                    Ver conversas
+                  <Trash2 size={20} color="#ef4444" strokeWidth={2} />
+                  <Text size="md" className="text-error-500 font-bold ml-2">
+                    Excluir anúncio
                   </Text>
                 </Pressable>
-              )
+                {onConversations && (
+                  <Pressable
+                    onPress={onConversations}
+                    className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+                  >
+                    <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+                    <Text size="md" className="text-typography-600 font-bold ml-2">
+                      Ver conversas
+                    </Text>
+                  </Pressable>
+                )}
+              </VStack>
             ) : (
               <>
                 <Pressable

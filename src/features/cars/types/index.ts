@@ -9,7 +9,7 @@ export interface Car {
   color: string;
   description: string | null;
   imageUrl: string | null;
-  status: 'ACTIVE' | 'SOLD' | 'INACTIVE';
+  status: 'ACTIVE' | 'PAUSED' | 'SOLD' | 'INACTIVE';
   userId: string;
   createdAt: string;
   updatedAt: string;
@@ -39,7 +39,7 @@ export interface CarFilters {
   yearMax?: number;
   priceMin?: number;
   priceMax?: number;
-  status?: 'ACTIVE' | 'SOLD' | 'INACTIVE';
+  status?: 'ACTIVE' | 'PAUSED' | 'SOLD' | 'INACTIVE';
   page?: number;
   limit?: number;
 }

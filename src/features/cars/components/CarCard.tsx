@@ -10,18 +10,34 @@ import { Car } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import type { Car as CarType } from '../types';
 
+const STATUS_LABELS: Record<string, string> = {
+  ACTIVE: 'Ativo',
+  PAUSED: 'Pausado',
+  SOLD: 'Vendido',
+  INACTIVE: 'Inativo',
+};
+
 interface CarCardProps {
   car: CarType;
   onPress: (id: string) => void;
   index?: number;
+  showStatusBadge?: boolean;
 }
 
-export const CarCard = React.memo(function CarCard({ car, onPress, index = 0 }: CarCardProps) {
+export const CarCard = React.memo(function CarCard({
+  car,
+  onPress,
+  index = 0,
+  showStatusBadge = false,
+}: CarCardProps) {
+  const statusLabel = car.status && STATUS_LABELS[car.status];
+  const showBadge = showStatusBadge && statusLabel && car.status !== 'ACTIVE';
+
   return (
     <Animated.View entering={FadeInDown.duration(450).delay(index * 80).springify().damping(18)}>
       <Pressable onPress={() => onPress(car.id)}>
         <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
-          <Box className="h-40 bg-background-200 items-center justify-center">
+          <Box className="h-40 bg-background-200 items-center justify-center relative">
             {car.imageUrl ? (
               <Image
                 source={{ uri: car.imageUrl }}
@@ -30,6 +46,16 @@ export const CarCard = React.memo(function CarCard({ car, onPress, index = 0 }: 
               />
             ) : (
               <Car size={48} color="#525252" strokeWidth={1.5} />
+            )}
+            {showBadge && (
+              <Box
+                className="absolute top-2 right-2 px-2 py-1 rounded-md"
+                style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
+              >
+                <Text size="xs" className="text-typography-0 font-semibold">
+                  {statusLabel}
+                </Text>
+              </Box>
             )}
           </Box>
 
