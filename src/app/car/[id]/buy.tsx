@@ -1,12 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { CarDetailScreen } from '@/features/cars/components/CarDetailScreen';
+import { BuyScreen } from '@/features/cars/components/BuyScreen';
 
-export default function CarDetailPage() {
+export default function BuyPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
   return (
-    <CarDetailScreen
+    <BuyScreen
       carId={id}
       onBack={() => router.back()}
     />

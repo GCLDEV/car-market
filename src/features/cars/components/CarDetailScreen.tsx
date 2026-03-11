@@ -15,9 +15,11 @@ import { useCar } from '../hooks/useCar';
 interface CarDetailScreenProps {
   carId: string | undefined;
   onBack: () => void;
+  onBuy: (carId: string) => void;
+  onChat: (carId: string) => void;
 }
 
-export function CarDetailScreen({ carId, onBack }: CarDetailScreenProps) {
+export function CarDetailScreen({ carId, onBack, onBuy, onChat }: CarDetailScreenProps) {
   const { data: car, isLoading, isError, refetch } = useCar(carId);
 
   if (isLoading || !car) {
@@ -139,21 +141,27 @@ export function CarDetailScreen({ carId, onBack }: CarDetailScreenProps) {
           </HStack>
         </Box>
 
-        {/* Botão Chat */}
-        <Box className="px-4 pb-8">
+        {/* Botões de ação */}
+        <VStack space="sm" className="px-4 pb-8">
           <Pressable
-            onPress={() => {
-              // TODO: última feature — navegar para chat
-            }}
+            onPress={() => onBuy(car.id)}
             className="py-4 rounded-xl items-center flex-row justify-center"
             style={{ backgroundColor: '#0DA6F2' }}
           >
-            <MessageCircle size={22} color="#fff" strokeWidth={2} />
-            <Text size="md" className="text-white font-bold ml-2">
-              Iniciar conversa
+            <Text size="md" className="text-white font-bold">
+              Comprar
             </Text>
           </Pressable>
-        </Box>
+          <Pressable
+            onPress={() => onChat(car.id)}
+            className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+          >
+            <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+            <Text size="sm" className="text-typography-600 ml-2">
+              Tirar dúvidas com o vendedor
+            </Text>
+          </Pressable>
+        </VStack>
       </ScrollView>
     </SafeAreaView>
   );
