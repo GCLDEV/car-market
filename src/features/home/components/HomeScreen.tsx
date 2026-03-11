@@ -28,9 +28,9 @@ export function HomeScreen() {
 
   const handleCarPress = useCallback(
     (id: string) => {
-      // TODO: navegar para detalhe do carro
+      router.push(`/car/${id}`);
     },
-    [],
+    [router],
   );
 
   const renderItem = useCallback(

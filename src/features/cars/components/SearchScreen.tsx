@@ -51,9 +51,12 @@ export function SearchScreen() {
     setFilters((prev) => ({ ...prev, ...newFilters }));
   }, []);
 
-  const handleCarPress = useCallback((id: string) => {
-    // TODO: navegar para detalhe
-  }, []);
+  const handleCarPress = useCallback(
+    (id: string) => {
+      router.push(`/car/${id}`);
+    },
+    [router],
+  );
 
   const renderItem = useCallback(
     ({ item, index }: { item: Car; index: number }) => (
