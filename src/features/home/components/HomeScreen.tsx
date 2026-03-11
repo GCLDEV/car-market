@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
+import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Heading } from '@/shared/components/ui/heading';
@@ -72,28 +73,33 @@ export function HomeScreen() {
 
   const cars = data?.data ?? [];
 
+  const headerEntering = FadeInDown.duration(500).springify().damping(18);
+  const listHeaderEntering = FadeInUp.duration(400).delay(150).springify().damping(18);
+
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Box className="flex-1">
         {/* Header */}
-        <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
-          <VStack space="xs">
-            <Text size="sm" className="text-typography-400">
-              Olá,
-            </Text>
-            <Heading size="xl" className="text-typography-950">
-              {user?.name?.split(' ')[0] ?? 'Usuário'}
-            </Heading>
-          </VStack>
-          <HStack space="md">
-            <Pressable onPress={() => router.push('/search')} className="p-2">
-              <Search size={22} color="#A3A3A3" strokeWidth={1.8} />
-            </Pressable>
-            <Pressable onPress={handleLogout} className="p-2">
-              <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
-            </Pressable>
+        <Animated.View entering={headerEntering}>
+          <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
+            <VStack space="xs">
+              <Text size="sm" className="text-typography-400">
+                Olá,
+              </Text>
+              <Heading size="xl" className="text-typography-950">
+                {user?.name?.split(' ')[0] ?? 'Usuário'}
+              </Heading>
+            </VStack>
+            <HStack space="md">
+              <Pressable onPress={() => router.push('/search')} className="p-2">
+                <Search size={22} color="#A3A3A3" strokeWidth={1.8} />
+              </Pressable>
+              <Pressable onPress={handleLogout} className="p-2">
+                <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
+              </Pressable>
+            </HStack>
           </HStack>
-        </HStack>
+        </Animated.View>
 
         {/* List */}
         <FlatList
@@ -110,21 +116,25 @@ export function HomeScreen() {
             />
           }
           ListEmptyComponent={
-            <Box className="items-center justify-center py-20">
-              <Text size="md" className="text-typography-400 text-center">
-                Nenhum carro encontrado
-              </Text>
-            </Box>
+            <Animated.View entering={FadeInUp.duration(400).springify()}>
+              <Box className="items-center justify-center py-20">
+                <Text size="md" className="text-typography-400 text-center">
+                  Nenhum carro encontrado
+                </Text>
+              </Box>
+            </Animated.View>
           }
           ListHeaderComponent={
-            <Box className="mb-4">
-              <Heading size="lg" className="text-typography-950">
-                Anúncios
-              </Heading>
-              <Text size="sm" className="text-typography-400">
-                {data?.meta?.total ?? 0} carros disponíveis
-              </Text>
-            </Box>
+            <Animated.View entering={listHeaderEntering}>
+              <Box className="mb-4">
+                <Heading size="lg" className="text-typography-950">
+                  Anúncios
+                </Heading>
+                <Text size="sm" className="text-typography-400">
+                  {data?.meta?.total ?? 0} carros disponíveis
+                </Text>
+              </Box>
+            </Animated.View>
           }
         />
       </Box>

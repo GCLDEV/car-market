@@ -18,7 +18,7 @@ interface CarCardProps {
 
 export const CarCard = React.memo(function CarCard({ car, onPress, index = 0 }: CarCardProps) {
   return (
-    <Animated.View entering={FadeInDown.duration(400).delay(index * 50).springify()}>
+    <Animated.View entering={FadeInDown.duration(450).delay(index * 80).springify().damping(18)}>
       <Pressable onPress={() => onPress(car.id)}>
         <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
           <Box className="h-40 bg-background-200 items-center justify-center">
