@@ -10,4 +10,7 @@ export const authService = {
     api.post<ApiResponse<AuthResponse>>('/auth/register', data),
 
   me: () => api.get<ApiResponse<User>>('/auth/me'),
+
+  updateProfile: (userId: string, data: { name?: string; email?: string; phone?: string; avatarUrl?: string }) =>
+    api.patch<ApiResponse<User>>(`/users/${userId}`, data),
 };

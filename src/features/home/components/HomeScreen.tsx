@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { FlatList, RefreshControl } from 'react-native';
+import { FlatList, RefreshControl, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
@@ -43,16 +43,44 @@ export function HomeScreen() {
 
   const keyExtractor = useCallback((item: Car) => item.id, []);
 
+  const initials = user?.name
+    ?.split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase() ?? '?';
+
   const Header = () => (
     <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
-      <VStack space="xs">
-        <Text size="sm" className="text-typography-400">
-          Olá,
-        </Text>
-        <Heading size="xl" className="text-typography-950">
-          {user?.name?.split(' ')[0] ?? 'Usuário'}
-        </Heading>
-      </VStack>
+      <Pressable
+        onPress={() => router.push('/profile')}
+        className="flex-row items-center flex-1"
+      >
+        <Box
+          className="w-12 h-12 rounded-full overflow-hidden items-center justify-center mr-3"
+          style={{ backgroundColor: user?.avatarUrl ? 'transparent' : '#0DA6F2' }}
+        >
+          {user?.avatarUrl ? (
+            <Image
+              source={{ uri: user.avatarUrl }}
+              className="w-full h-full"
+              resizeMode="cover"
+            />
+          ) : (
+            <Text size="lg" className="text-white font-bold">
+              {initials}
+            </Text>
+          )}
+        </Box>
+        <VStack space="xs">
+          <Text size="sm" className="text-typography-400">
+            Olá,
+          </Text>
+          <Heading size="xl" className="text-typography-950">
+            {user?.name?.split(' ')[0] ?? 'Usuário'}
+          </Heading>
+        </VStack>
+      </Pressable>
       <Pressable onPress={handleLogout} className="p-2">
         <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
       </Pressable>
