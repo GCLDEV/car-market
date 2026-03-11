@@ -43,9 +43,26 @@ export function HomeScreen() {
 
   const keyExtractor = useCallback((item: Car) => item.id, []);
 
+  const Header = () => (
+    <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
+      <VStack space="xs">
+        <Text size="sm" className="text-typography-400">
+          Olá,
+        </Text>
+        <Heading size="xl" className="text-typography-950">
+          {user?.name?.split(' ')[0] ?? 'Usuário'}
+        </Heading>
+      </VStack>
+      <Pressable onPress={handleLogout} className="p-2">
+        <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
+      </Pressable>
+    </HStack>
+  );
+
   if (isLoading) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
+        <Header />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" color="#0DA6F2" />
           <Text size="sm" className="text-typography-400 mt-4">
@@ -59,12 +76,23 @@ export function HomeScreen() {
   if (isError) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
+        <Header />
         <Box className="flex-1 items-center justify-center px-8">
           <Text size="md" className="text-error-500 text-center">
             Erro ao carregar anúncios. Verifique sua conexão.
           </Text>
-          <Pressable onPress={() => refetch()} className="mt-4 px-6 py-3 bg-primary-500 rounded-lg">
-            <Text className="text-typography-0 font-bold">Tentar novamente</Text>
+          <Pressable
+            onPress={() => refetch()}
+            className="mt-4 px-6 py-3 rounded-xl"
+            style={{ backgroundColor: '#0DA6F2' }}
+          >
+            <Text className="text-white font-bold">Tentar novamente</Text>
+          </Pressable>
+          <Pressable
+            onPress={handleLogout}
+            className="mt-4 px-6 py-3 border border-outline-200 rounded-xl"
+          >
+            <Text className="text-typography-600 font-semibold">Sair da conta</Text>
           </Pressable>
         </Box>
       </SafeAreaView>
@@ -79,21 +107,8 @@ export function HomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Box className="flex-1">
-        {/* Header */}
         <Animated.View entering={headerEntering}>
-          <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
-            <VStack space="xs">
-              <Text size="sm" className="text-typography-400">
-                Olá,
-              </Text>
-              <Heading size="xl" className="text-typography-950">
-                {user?.name?.split(' ')[0] ?? 'Usuário'}
-              </Heading>
-            </VStack>
-            <Pressable onPress={handleLogout} className="p-2">
-              <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
-            </Pressable>
-          </HStack>
+          <Header />
         </Animated.View>
 
         {/* List */}

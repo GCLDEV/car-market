@@ -61,7 +61,7 @@ export const carsService = {
       const v = filters?.[key];
       if (v !== undefined && v !== null && v !== '') params[key] = v as string | number;
     }
-    return api.get<ApiResponse<CarsListResponse>>('/cars/my', { params });
+    return api.get<ApiResponse<CarsListResponse>>('/cars/list/my', { params });
   },
 
   update: (id: string, data: Partial<Car> & { status?: string }) =>
