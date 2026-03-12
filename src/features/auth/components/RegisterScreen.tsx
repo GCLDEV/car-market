@@ -43,25 +43,26 @@ import {
   type RegisterFormData,
 } from '../schemas/registerSchema';
 import { RegisterStepIndicator } from './RegisterStepIndicator';
+import { colors as staticColors, useColors } from '@/shared/theme';
 
 const STEP_META = [
   {
     title: 'Quem é você?',
     subtitle: 'Seu nome e e-mail para começar',
     icon: User,
-    color: '#0DA6F2',
+    color: staticColors.onboarding.blue,
   },
   {
     title: 'Crie sua senha',
     subtitle: 'Proteja sua conta com uma senha forte',
     icon: Lock,
-    color: '#FB9D4B',
+    color: staticColors.onboarding.orange,
   },
   {
     title: 'Quase lá!',
     subtitle: 'Adicione um telefone se quiser',
     icon: Phone,
-    color: '#48CB66',
+    color: staticColors.onboarding.green,
   },
 ];
 
@@ -71,6 +72,7 @@ interface RegisterScreenProps {
 }
 
 export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) {
+  const colors = useColors();
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const [showPassword, setShowPassword] = useState(false);
@@ -145,7 +147,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
 
         {step > 0 && (
           <Pressable onPress={goBack} className="absolute top-14 left-4 z-10 p-3">
-            <ArrowLeft size={22} color="#A3A3A3" strokeWidth={2} />
+            <ArrowLeft size={22} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
         )}
 
@@ -191,7 +193,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                             className="bg-background-50 border-outline-100 rounded-xl h-14"
                           >
                             <InputSlot className="pl-4">
-                              <User size={18} color="#8C8C8C" strokeWidth={1.8} />
+                              <User size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
                               placeholder="João Silva"
@@ -200,7 +202,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               onBlur={onBlur}
                               autoCapitalize="words"
                               className="text-typography-900 pl-3"
-                              placeholderTextColor="#525252"
+                              placeholderTextColor={colors.text.placeholder}
                             />
                           </Input>
                         )}
@@ -219,7 +221,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                             className="bg-background-50 border-outline-100 rounded-xl h-14"
                           >
                             <InputSlot className="pl-4">
-                              <Mail size={18} color="#8C8C8C" strokeWidth={1.8} />
+                              <Mail size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
                               placeholder="seu@email.com"
@@ -230,7 +232,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               autoCapitalize="none"
                               autoCorrect={false}
                               className="text-typography-900 pl-3"
-                              placeholderTextColor="#525252"
+                              placeholderTextColor={colors.text.placeholder}
                             />
                           </Input>
                         )}
@@ -253,7 +255,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                             className="bg-background-50 border-outline-100 rounded-xl h-14"
                           >
                             <InputSlot className="pl-4">
-                              <Lock size={18} color="#8C8C8C" strokeWidth={1.8} />
+                              <Lock size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
                               placeholder="Mínimo 8 caracteres"
@@ -262,16 +264,16 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               onBlur={onBlur}
                               secureTextEntry={!showPassword}
                               className="text-typography-900 pl-3"
-                              placeholderTextColor="#525252"
+                              placeholderTextColor={colors.text.placeholder}
                             />
                             <InputSlot
                               className="pr-4"
                               onPress={() => setShowPassword((p) => !p)}
                             >
                               {showPassword ? (
-                                <EyeOff size={18} color="#8C8C8C" strokeWidth={1.8} />
+                                <EyeOff size={18} color={colors.text.muted} strokeWidth={1.8} />
                               ) : (
-                                <Eye size={18} color="#8C8C8C" strokeWidth={1.8} />
+                                <Eye size={18} color={colors.text.muted} strokeWidth={1.8} />
                               )}
                             </InputSlot>
                           </Input>
@@ -291,7 +293,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                             className="bg-background-50 border-outline-100 rounded-xl h-14"
                           >
                             <InputSlot className="pl-4">
-                              <Lock size={18} color="#8C8C8C" strokeWidth={1.8} />
+                              <Lock size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
                               placeholder="Repita a senha"
@@ -300,16 +302,16 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               onBlur={onBlur}
                               secureTextEntry={!showConfirm}
                               className="text-typography-900 pl-3"
-                              placeholderTextColor="#525252"
+                              placeholderTextColor={colors.text.placeholder}
                             />
                             <InputSlot
                               className="pr-4"
                               onPress={() => setShowConfirm((p) => !p)}
                             >
                               {showConfirm ? (
-                                <EyeOff size={18} color="#8C8C8C" strokeWidth={1.8} />
+                                <EyeOff size={18} color={colors.text.muted} strokeWidth={1.8} />
                               ) : (
-                                <Eye size={18} color="#8C8C8C" strokeWidth={1.8} />
+                                <Eye size={18} color={colors.text.muted} strokeWidth={1.8} />
                               )}
                             </InputSlot>
                           </Input>
@@ -332,7 +334,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                             className="bg-background-50 border-outline-100 rounded-xl h-14"
                           >
                             <InputSlot className="pl-4">
-                              <Phone size={18} color="#8C8C8C" strokeWidth={1.8} />
+                              <Phone size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
                               placeholder="(11) 99999-9999"
@@ -341,7 +343,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               onBlur={onBlur}
                               keyboardType="phone-pad"
                               className="text-typography-900 pl-3"
-                              placeholderTextColor="#525252"
+                              placeholderTextColor={colors.text.placeholder}
                             />
                           </Input>
                         )}
@@ -350,7 +352,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
 
                     <Box className="bg-background-50 rounded-xl px-4 py-4">
                       <HStack space="sm" className="items-start">
-                        <CheckCircle size={18} color="#48CB66" strokeWidth={1.8} style={{ marginTop: 2 }} />
+                        <CheckCircle size={18} color={colors.onboarding.green} strokeWidth={1.8} style={{ marginTop: 2 }} />
                         <VStack space="xs" className="flex-1">
                           <Text size="sm" className="text-typography-700">
                             Ao criar sua conta, você concorda com os Termos de Uso e Política de Privacidade.
@@ -382,16 +384,16 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                 onPress={handleSubmit(onSubmit)}
                 disabled={registerMutation.isPending}
                 className="rounded-xl h-14"
-                style={{ backgroundColor: '#48CB66' }}
+                style={{ backgroundColor: colors.onboarding.green }}
               >
                 {registerMutation.isPending ? (
-                  <ButtonSpinner color="#fff" />
+                  <ButtonSpinner color={colors.white} />
                 ) : (
                   <HStack space="sm" className="items-center">
                     <ButtonText className="text-white font-bold text-lg">
                       Criar conta
                     </ButtonText>
-                    <CheckCircle size={20} color="#fff" strokeWidth={2} />
+                    <CheckCircle size={20} color={colors.white} strokeWidth={2} />
                   </HStack>
                 )}
               </Button>
@@ -400,13 +402,13 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                 size="xl"
                 onPress={goNext}
                 className="rounded-xl h-14"
-                style={{ backgroundColor: '#0DA6F2' }}
+                style={{ backgroundColor: colors.onboarding.blue }}
               >
                 <HStack space="sm" className="items-center">
                   <ButtonText className="text-white font-bold text-lg">
                     Continuar
                   </ButtonText>
-                  <ArrowRight size={20} color="#fff" strokeWidth={2} />
+                  <ArrowRight size={20} color={colors.white} strokeWidth={2} />
                 </HStack>
               </Button>
             )}
@@ -416,7 +418,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                 Já tem uma conta?
               </Text>
               <Pressable onPress={onGoToLogin}>
-                <Text size="sm" className="font-bold" style={{ color: '#0DA6F2' }}>
+                <Text size="sm" className="font-bold" style={{ color: colors.accent }}>
                   Entrar
                 </Text>
               </Pressable>

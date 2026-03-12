@@ -4,10 +4,12 @@ import { useCar } from '@/features/cars/hooks/useCar';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
+import { useColors } from '@/shared/theme';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 
 export default function EditCarPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const colors = useColors();
   const router = useRouter();
   const { data: car, isLoading, isError } = useCar(id);
 
@@ -15,7 +17,7 @@ export default function EditCarPage() {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando...
           </Text>

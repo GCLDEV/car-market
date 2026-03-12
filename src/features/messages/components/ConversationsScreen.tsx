@@ -9,8 +9,10 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, MessageCircle, User } from 'lucide-react-native';
+import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useConversations } from '../hooks/useConversations';
+import { useColors } from '@/shared/theme';
 import type { Message } from '../types';
 
 interface ConversationsScreenProps {
@@ -27,6 +29,7 @@ function ConversationItem({
   currentUserId: string;
   onPress: () => void;
 }) {
+  const colors = useColors();
   const otherUser =
     message.senderId === currentUserId ? message.receiver : message.sender;
   const otherName = otherUser?.name ?? 'Usuário';
@@ -41,9 +44,9 @@ function ConversationItem({
       >
         <Box
           className="w-12 h-12 rounded-full items-center justify-center"
-          style={{ backgroundColor: '#0DA6F2' }}
+          style={{ backgroundColor: colors.accent }}
         >
-          <User size={24} color="#fff" strokeWidth={2} />
+          <User size={24} color={colors.white} strokeWidth={2} />
         </Box>
         <Box className="flex-1">
           <Text size="md" className="text-typography-950 font-semibold">
@@ -70,6 +73,7 @@ export function ConversationsScreen({
   showBackButton = true,
 }: ConversationsScreenProps) {
   const router = useRouter();
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const { data: messages, isLoading, isError } = useConversations(user?.id);
 
@@ -122,7 +126,7 @@ export function ConversationsScreen({
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
         </Box>
       </SafeAreaView>
     );
@@ -138,12 +142,13 @@ export function ConversationsScreen({
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
           {showBackButton && onBack && (
             <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
           )}
-          <Text size="md" className="text-typography-950 font-semibold">
+          <Text size="md" className="text-typography-950 font-semibold flex-1">
             Conversas
           </Text>
+          <ThemeToggleButton />
         </HStack>
       </Animated.View>
 
@@ -152,7 +157,7 @@ export function ConversationsScreen({
           entering={FadeInUp.duration(400).springify()}
           className="flex-1 items-center justify-center py-20"
         >
-          <MessageCircle size={48} color="#525252" strokeWidth={1.5} />
+          <MessageCircle size={48} color={colors.text.placeholder} strokeWidth={1.5} />
           <Text size="md" className="text-typography-500 text-center mt-4">
             Nenhuma conversa ainda
           </Text>

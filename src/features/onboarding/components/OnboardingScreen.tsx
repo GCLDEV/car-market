@@ -17,6 +17,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react-native';
 import { OnboardingSlide } from './OnboardingSlide';
 import { OnboardingPagination } from './OnboardingPagination';
 import { slides } from '../data';
+import { useColors } from '@/shared/theme';
 import type { OnboardingSlideData } from '../types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -29,6 +30,7 @@ interface OnboardingScreenProps {
 }
 
 export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
+  const colors = useColors();
   const scrollX = useSharedValue(0);
   const currentIndex = useSharedValue(0);
   const flatListRef = useRef<FlatList<OnboardingSlideData>>(null);
@@ -161,7 +163,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
                 {
                   height: 64,
                   borderRadius: 32,
-                  backgroundColor: '#0DA6F2',
+                  backgroundColor: colors.accent,
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexDirection: 'row',
@@ -169,7 +171,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
               ]}
             >
               <Animated.View style={arrowStyle}>
-                <ArrowRight size={24} color="#fff" strokeWidth={2} />
+                <ArrowRight size={24} color={colors.white} strokeWidth={2} />
               </Animated.View>
 
               <Animated.View style={buttonTextStyle}>
@@ -177,7 +179,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
                   <Text size="lg" className="text-white font-bold">
                     Começar
                   </Text>
-                  <ChevronRight size={20} color="#fff" strokeWidth={2.5} />
+                  <ChevronRight size={20} color={colors.white} strokeWidth={2.5} />
                 </HStack>
               </Animated.View>
             </Animated.View>

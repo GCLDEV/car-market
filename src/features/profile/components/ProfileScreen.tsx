@@ -9,9 +9,13 @@ import { VStack } from '@/shared/components/ui/vstack';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
-import { ArrowLeft, Mail, Phone, LogOut, Pencil } from 'lucide-react-native';
+import { ArrowLeft, Mail, Phone, LogOut, Pencil, Sun, Moon, Smartphone } from 'lucide-react-native';
+import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
+import { useThemeStore } from '@/features/theme/stores/themeStore';
+import type { ThemeMode } from '@/features/theme/stores/themeStore';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
+import { useColors } from '@/shared/theme';
 
 const ROLE_LABELS: Record<string, string> = {
   ADMIN: 'Administrador',
@@ -19,8 +23,17 @@ const ROLE_LABELS: Record<string, string> = {
   BUYER: 'Comprador',
 };
 
+const THEME_OPTIONS: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
+  { value: 'light', label: 'Claro', Icon: Sun },
+  { value: 'dark', label: 'Escuro', Icon: Moon },
+  { value: 'system', label: 'Sistema', Icon: Smartphone },
+];
+
 export function ProfileScreen() {
   const router = useRouter();
+  const colors = useColors();
+  const mode = useThemeStore((s) => s.mode);
+  const setMode = useThemeStore((s) => s.setMode);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
 
@@ -41,11 +54,12 @@ export function ProfileScreen() {
       <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
           <Pressable onPress={() => router.back()} className="p-2 mr-2">
-            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
-          <Text size="md" className="text-typography-950 font-semibold">
+          <Text size="md" className="text-typography-950 font-semibold flex-1">
             Meu perfil
           </Text>
+          <ThemeToggleButton />
         </HStack>
       </Animated.View>
 
@@ -61,7 +75,7 @@ export function ProfileScreen() {
             <Box className="items-center">
               <Box
                 className="w-24 h-24 rounded-full overflow-hidden items-center justify-center"
-                style={{ backgroundColor: user?.avatarUrl ? 'transparent' : '#0DA6F2' }}
+                style={{ backgroundColor: user?.avatarUrl ? 'transparent' : colors.accent }}
               >
                 {user?.avatarUrl ? (
                   <Image
@@ -87,13 +101,46 @@ export function ProfileScreen() {
             <Pressable
               onPress={() => router.push('/profile/edit')}
               className="py-3 rounded-xl items-center flex-row justify-center"
-              style={{ backgroundColor: '#0DA6F2' }}
+              style={{ backgroundColor: colors.accent }}
             >
-              <Pencil size={18} color="#fff" strokeWidth={2} />
+              <Pencil size={18} color={colors.white} strokeWidth={2} />
               <Text size="md" className="text-white font-bold ml-2">
                 Editar perfil
               </Text>
             </Pressable>
+
+            {/* Tema */}
+            <VStack space="xs">
+              <Text size="sm" className="text-typography-500 ml-1">
+                Aparência
+              </Text>
+              <HStack space="sm" className="flex-wrap">
+                {THEME_OPTIONS.map(({ value, label, Icon }) => (
+                  <Pressable
+                    key={value}
+                    onPress={() => setMode(value)}
+                    className="flex-1 min-w-[100px] py-3 rounded-xl items-center justify-center border"
+                    style={{
+                      borderColor: mode === value ? colors.accent : colors.background.tertiary,
+                      backgroundColor: mode === value ? colors.accentMuted : 'transparent',
+                    }}
+                  >
+                    <Icon
+                      size={20}
+                      color={mode === value ? colors.accent : colors.text.secondary}
+                      strokeWidth={2}
+                    />
+                    <Text
+                      size="sm"
+                      className="font-semibold mt-1"
+                      style={{ color: mode === value ? colors.accent : colors.text.secondary }}
+                    >
+                      {label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </HStack>
+            </VStack>
 
             {/* Info */}
             <VStack space="md">
@@ -103,9 +150,9 @@ export function ProfileScreen() {
               >
                 <Box
                   className="w-10 h-10 rounded-full items-center justify-center"
-                  style={{ backgroundColor: 'rgba(13, 166, 242, 0.2)' }}
+                  style={{ backgroundColor: colors.accentMuted }}
                 >
-                  <Mail size={20} color="#0DA6F2" strokeWidth={2} />
+                  <Mail size={20} color={colors.accent} strokeWidth={2} />
                 </Box>
                 <VStack space="xs">
                   <Text size="xs" className="text-typography-500">
@@ -123,9 +170,9 @@ export function ProfileScreen() {
               >
                 <Box
                   className="w-10 h-10 rounded-full items-center justify-center"
-                  style={{ backgroundColor: 'rgba(13, 166, 242, 0.2)' }}
+                  style={{ backgroundColor: colors.accentMuted }}
                 >
-                  <Phone size={20} color="#0DA6F2" strokeWidth={2} />
+                  <Phone size={20} color={colors.accent} strokeWidth={2} />
                 </Box>
                 <VStack space="xs">
                   <Text size="xs" className="text-typography-500">
@@ -143,7 +190,7 @@ export function ProfileScreen() {
               onPress={handleLogout}
               className="py-4 rounded-xl items-center flex-row justify-center border border-outline-200"
             >
-              <LogOut size={20} color="#A3A3A3" strokeWidth={2} />
+              <LogOut size={20} color={colors.text.secondary} strokeWidth={2} />
               <Text size="md" className="text-typography-600 font-semibold ml-2">
                 Sair da conta
               </Text>

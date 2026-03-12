@@ -11,6 +11,7 @@ import { Spinner } from '../spinner';
 import { ImagePlus } from 'lucide-react-native';
 import { uploadService } from '@/shared/services/uploadService';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
+import { useColors } from '@/shared/theme';
 
 export interface ImageUploadProps {
   value?: string;
@@ -35,6 +36,7 @@ export function ImageUpload({
   shape = 'circle',
   autoUpload = true,
 }: ImageUploadProps) {
+  const colors = useColors();
   const [uploading, setUploading] = useState(false);
   const dimension = SIZE_MAP[size];
 
@@ -155,10 +157,10 @@ export function ImageUpload({
             ) : (
               <VStack space="xs" className="items-center p-4">
                 {uploading ? (
-                  <Spinner size="large" color="#0DA6F2" />
+                  <Spinner size="large" color={colors.accent} />
                 ) : (
                   <>
-                    <ImagePlus size={32} color="#525252" strokeWidth={1.5} />
+                    <ImagePlus size={32} color={colors.text.placeholder} strokeWidth={1.5} />
                     <Text size="sm" className="text-typography-500 text-center">
                       {placeholder}
                     </Text>

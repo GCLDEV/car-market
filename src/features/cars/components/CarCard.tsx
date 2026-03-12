@@ -9,6 +9,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { Car } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
+import { useColors } from '@/shared/theme';
 import type { Car as CarType } from '../types';
 
 const STATUS_LABELS: Record<string, string> = {
@@ -31,6 +32,7 @@ export const CarCard = React.memo(function CarCard({
   index = 0,
   showStatusBadge = false,
 }: CarCardProps) {
+  const colors = useColors();
   const statusLabel = car.status && STATUS_LABELS[car.status];
   const showBadge = showStatusBadge && statusLabel && car.status !== 'ACTIVE';
 
@@ -46,7 +48,7 @@ export const CarCard = React.memo(function CarCard({
                 resizeMode="cover"
               />
             ) : (
-              <Car size={48} color="#525252" strokeWidth={1.5} />
+              <Car size={48} color={colors.text.placeholder} strokeWidth={1.5} />
             )}
             {showBadge && (
               <Box
@@ -73,7 +75,7 @@ export const CarCard = React.memo(function CarCard({
               <Text size="sm" className="text-typography-400">
                 {car.mileage.toLocaleString('pt-BR')} km
               </Text>
-              <Text size="lg" className="font-bold" style={{ color: '#0DA6F2' }}>
+              <Text size="lg" className="font-bold" style={{ color: colors.accent }}>
                 {formatPrice(car.price)}
               </Text>
             </HStack>

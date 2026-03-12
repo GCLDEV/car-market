@@ -13,9 +13,11 @@ import { ArrowLeft } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { authService } from '@/features/auth/services/authService';
 import { ImageUpload } from '@/shared/components/ui/image-upload';
+import { useColors } from '@/shared/theme';
 
 export function EditProfileScreen() {
   const router = useRouter();
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const setUser = useAuthStore((s) => s.setUser);
   const [form, setForm] = useState({
@@ -69,7 +71,7 @@ export function EditProfileScreen() {
       <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
           <Pressable onPress={() => router.back()} className="p-2 mr-2">
-            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
           <Text size="md" className="text-typography-950 font-semibold">
             Editar perfil
@@ -94,7 +96,7 @@ export function EditProfileScreen() {
                   placeholder="Seu nome"
                   value={form.name}
                   onChangeText={update('name')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </VStack>
@@ -110,7 +112,7 @@ export function EditProfileScreen() {
                   onChangeText={update('email')}
                   keyboardType="email-address"
                   autoCapitalize="none"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </VStack>
@@ -125,7 +127,7 @@ export function EditProfileScreen() {
                   value={form.phone}
                   onChangeText={update('phone')}
                   keyboardType="phone-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </VStack>
@@ -149,13 +151,13 @@ export function EditProfileScreen() {
               disabled={!isValid || isLoading}
               className="py-4 rounded-xl items-center mt-4"
               style={{
-                backgroundColor: isValid ? '#0DA6F2' : '#27272a',
+                backgroundColor: isValid ? colors.accent : colors.background.tertiary,
               }}
             >
               <Text
                 size="md"
                 className="font-bold"
-                style={{ color: isValid ? '#fff' : '#525252' }}
+                style={{ color: isValid ? colors.white : colors.text.placeholder }}
               >
                 {isLoading ? 'Salvando...' : 'Salvar alterações'}
               </Text>

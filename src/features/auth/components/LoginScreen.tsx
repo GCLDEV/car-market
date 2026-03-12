@@ -14,6 +14,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { Mail, Lock, Eye, EyeOff, Car } from 'lucide-react-native';
 import { useLogin, parseApiError } from '../hooks/useLogin';
 import { loginSchema, type LoginFormData } from '../schemas/loginSchema';
+import { useColors } from '@/shared/theme';
 
 interface LoginScreenProps {
   onSuccess: () => void;
@@ -21,6 +22,7 @@ interface LoginScreenProps {
 }
 
 export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
+  const colors = useColors();
   const [showPassword, setShowPassword] = useState(false);
   const [apiError, setApiError] = useState('');
   const loginMutation = useLogin();
@@ -65,10 +67,10 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                   style={{
                     width: 72,
                     height: 72,
-                    backgroundColor: 'rgba(13, 166, 242, 0.12)',
+                    backgroundColor: colors.accentMuted,
                   }}
                 >
-                  <Car size={36} color="#0DA6F2" strokeWidth={1.8} />
+                  <Car size={36} color={colors.accent} strokeWidth={1.8} />
                 </Box>
                 <Heading size="3xl" className="text-typography-950 font-bold">
                   Car Market
@@ -96,7 +98,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                         className="bg-background-50 border-outline-100 rounded-xl h-14"
                       >
                         <InputSlot className="pl-4">
-                          <Mail size={18} color="#8C8C8C" strokeWidth={1.8} />
+                          <Mail size={18} color={colors.text.muted} strokeWidth={1.8} />
                         </InputSlot>
                         <InputField
                           placeholder="seu@email.com"
@@ -107,7 +109,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                           autoCapitalize="none"
                           autoCorrect={false}
                           className="text-typography-900 pl-3"
-                          placeholderTextColor="#525252"
+                          placeholderTextColor={colors.text.placeholder}
                         />
                       </Input>
                     )}
@@ -134,7 +136,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                         className="bg-background-50 border-outline-100 rounded-xl h-14"
                       >
                         <InputSlot className="pl-4">
-                          <Lock size={18} color="#8C8C8C" strokeWidth={1.8} />
+                          <Lock size={18} color={colors.text.muted} strokeWidth={1.8} />
                         </InputSlot>
                         <InputField
                           placeholder="Sua senha"
@@ -143,16 +145,16 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                           onBlur={onBlur}
                           secureTextEntry={!showPassword}
                           className="text-typography-900 pl-3"
-                          placeholderTextColor="#525252"
+                          placeholderTextColor={colors.text.placeholder}
                         />
                         <InputSlot
                           className="pr-4"
                           onPress={() => setShowPassword((prev) => !prev)}
                         >
                           {showPassword ? (
-                            <EyeOff size={18} color="#8C8C8C" strokeWidth={1.8} />
+                            <EyeOff size={18} color={colors.text.muted} strokeWidth={1.8} />
                           ) : (
-                            <Eye size={18} color="#8C8C8C" strokeWidth={1.8} />
+                            <Eye size={18} color={colors.text.muted} strokeWidth={1.8} />
                           )}
                         </InputSlot>
                       </Input>
@@ -180,10 +182,10 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                   onPress={handleSubmit(onSubmit)}
                   disabled={loginMutation.isPending}
                   className="rounded-xl h-14 mt-2"
-                  style={{ backgroundColor: '#0DA6F2' }}
+                  style={{ backgroundColor: colors.accent }}
                 >
                   {loginMutation.isPending ? (
-                    <ButtonSpinner color="#fff" />
+                    <ButtonSpinner color={colors.white} />
                   ) : (
                     <ButtonText className="text-white font-bold text-lg">
                       Entrar
@@ -199,7 +201,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                   Não tem uma conta?
                 </Text>
                 <Pressable onPress={onGoToRegister}>
-                  <Text size="sm" className="font-bold" style={{ color: '#0DA6F2' }}>
+                  <Text size="sm" className="font-bold" style={{ color: colors.accent }}>
                     Criar conta
                   </Text>
                 </Pressable>

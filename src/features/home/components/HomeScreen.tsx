@@ -11,14 +11,17 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { LogOut } from 'lucide-react-native';
+import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCars } from '@/features/cars/hooks/useCars';
 import { CarCard } from '@/features/cars/components/CarCard';
+import { useColors } from '@/shared/theme';
 import type { Car } from '@/features/cars/types';
 
 export function HomeScreen() {
   const router = useRouter();
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const { data, isLoading, isError, refetch, isRefetching } = useCars({ limit: 20 });
@@ -59,7 +62,7 @@ export function HomeScreen() {
       >
         <Box
           className="w-12 h-12 rounded-full overflow-hidden items-center justify-center mr-3"
-          style={{ backgroundColor: user?.avatarUrl ? 'transparent' : '#0DA6F2' }}
+          style={{ backgroundColor: user?.avatarUrl ? 'transparent' : colors.accent }}
         >
           {user?.avatarUrl ? (
             <Image
@@ -82,9 +85,12 @@ export function HomeScreen() {
           </Heading>
         </VStack>
       </Pressable>
-      <Pressable onPress={handleLogout} className="p-2">
-        <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
-      </Pressable>
+      <HStack className="items-center">
+        <ThemeToggleButton />
+        <Pressable onPress={handleLogout} className="p-2">
+          <LogOut size={22} color={colors.text.secondary} strokeWidth={1.8} />
+        </Pressable>
+      </HStack>
     </HStack>
   );
 
@@ -93,7 +99,7 @@ export function HomeScreen() {
       <SafeAreaView className="flex-1 bg-background-0">
         <Header />
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando anúncios...
           </Text>
@@ -113,7 +119,7 @@ export function HomeScreen() {
           <Pressable
             onPress={() => refetch()}
             className="mt-4 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: '#0DA6F2' }}
+            style={{ backgroundColor: colors.accent }}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -151,7 +157,7 @@ export function HomeScreen() {
             <RefreshControl
               refreshing={isRefetching && !isLoading}
               onRefresh={refetch}
-              tintColor="#0DA6F2"
+              tintColor={colors.accent}
             />
           }
           ListEmptyComponent={

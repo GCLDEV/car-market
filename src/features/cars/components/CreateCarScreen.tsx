@@ -13,6 +13,7 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
 import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useColors } from '@/shared/theme';
 
 interface CreateCarScreenProps {
   onSuccess: () => void;
@@ -21,6 +22,7 @@ interface CreateCarScreenProps {
 
 export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
   const queryClient = useQueryClient();
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const [form, setForm] = useState({
     title: '',
@@ -96,7 +98,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
       >
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
           <Pressable onPress={onBack} className="p-2 mr-2">
-            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
           <Text size="md" className="text-typography-950 font-semibold">
             Novo anúncio
@@ -117,7 +119,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                 placeholder="Título do anúncio"
                 value={form.title}
                 onChangeText={update('title')}
-                placeholderTextColor="#525252"
+                placeholderTextColor={colors.text.placeholder}
               />
             </Input>
             <HStack space="sm">
@@ -126,7 +128,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   placeholder="Marca"
                   value={form.brand}
                   onChangeText={update('brand')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -134,7 +136,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   placeholder="Modelo"
                   value={form.model}
                   onChangeText={update('model')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -145,7 +147,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   value={form.year}
                   onChangeText={update('year')}
                   keyboardType="number-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -153,7 +155,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   placeholder="Cor"
                   value={form.color}
                   onChangeText={update('color')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -164,7 +166,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   value={form.price}
                   onChangeText={update('price')}
                   keyboardType="decimal-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -173,7 +175,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                   value={form.mileage}
                   onChangeText={update('mileage')}
                   keyboardType="number-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -184,7 +186,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
                 onChangeText={update('description')}
                 multiline
                 numberOfLines={3}
-                placeholderTextColor="#525252"
+                placeholderTextColor={colors.text.placeholder}
               />
             </Input>
             <VStack space="xs">
@@ -205,13 +207,13 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
               disabled={!isValid || createMutation.isPending}
               className="py-4 rounded-xl items-center mt-4"
               style={{
-                backgroundColor: isValid ? '#0DA6F2' : '#27272a',
+                backgroundColor: isValid ? colors.accent : colors.background.tertiary,
               }}
             >
               <Text
                 size="md"
                 className="font-bold"
-                style={{ color: isValid ? '#fff' : '#525252' }}
+                style={{ color: isValid ? colors.white : colors.text.placeholder }}
               >
                 {createMutation.isPending ? 'Salvando...' : 'Publicar anúncio'}
               </Text>

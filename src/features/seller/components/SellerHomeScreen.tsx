@@ -11,14 +11,17 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { LogOut, Plus } from 'lucide-react-native';
+import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useMyCars } from '@/features/cars/hooks/useMyCars';
 import { CarCard } from '@/features/cars/components/CarCard';
+import { useColors } from '@/shared/theme';
 import type { Car } from '@/features/cars/types';
 
 export function SellerHomeScreen() {
   const router = useRouter();
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const { data, isLoading, isError, refetch, isRefetching } = useMyCars({
@@ -68,7 +71,7 @@ export function SellerHomeScreen() {
       >
         <Box
           className="w-12 h-12 rounded-full overflow-hidden items-center justify-center mr-3"
-          style={{ backgroundColor: user?.avatarUrl ? 'transparent' : '#0DA6F2' }}
+          style={{ backgroundColor: user?.avatarUrl ? 'transparent' : colors.accent }}
         >
           {user?.avatarUrl ? (
             <Image
@@ -91,9 +94,12 @@ export function SellerHomeScreen() {
           </Heading>
         </VStack>
       </Pressable>
-      <Pressable onPress={handleLogout} className="p-2">
-        <LogOut size={22} color="#A3A3A3" strokeWidth={1.8} />
-      </Pressable>
+      <HStack className="items-center">
+        <ThemeToggleButton />
+        <Pressable onPress={handleLogout} className="p-2">
+          <LogOut size={22} color={colors.text.secondary} strokeWidth={1.8} />
+        </Pressable>
+      </HStack>
     </HStack>
   );
 
@@ -102,7 +108,7 @@ export function SellerHomeScreen() {
       <SafeAreaView className="flex-1 bg-background-0">
         <Header />
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando seus anúncios...
           </Text>
@@ -122,7 +128,7 @@ export function SellerHomeScreen() {
           <Pressable
             onPress={() => refetch()}
             className="mt-4 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: '#0DA6F2' }}
+            style={{ backgroundColor: colors.accent }}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -155,7 +161,7 @@ export function SellerHomeScreen() {
             <RefreshControl
               refreshing={isRefetching && !isLoading}
               onRefresh={refetch}
-              tintColor="#0DA6F2"
+              tintColor={colors.accent}
             />
           }
           ListEmptyComponent={
@@ -167,7 +173,7 @@ export function SellerHomeScreen() {
                 <Pressable
                   onPress={() => router.push('/car/new')}
                   className="px-6 py-3 rounded-xl"
-                  style={{ backgroundColor: '#0DA6F2' }}
+                  style={{ backgroundColor: colors.accent }}
                 >
                   <Text className="text-white font-bold">Criar primeiro anúncio</Text>
                 </Pressable>
@@ -190,9 +196,9 @@ export function SellerHomeScreen() {
                 <Pressable
                   onPress={() => router.push('/car/new')}
                   className="flex-row items-center px-4 py-2 rounded-xl"
-                  style={{ backgroundColor: '#0DA6F2' }}
+                  style={{ backgroundColor: colors.accent }}
                 >
-                  <Plus size={18} color="#fff" strokeWidth={2} />
+                  <Plus size={18} color={colors.white} strokeWidth={2} />
                   <Text size="sm" className="text-white font-bold ml-2">
                     Novo
                   </Text>

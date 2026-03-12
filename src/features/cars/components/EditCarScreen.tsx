@@ -12,6 +12,7 @@ import { ArrowLeft } from 'lucide-react-native';
 import { carsService } from '../services/carsService';
 import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useColors } from '@/shared/theme';
 import type { Car } from '../types';
 
 interface EditCarScreenProps {
@@ -22,6 +23,7 @@ interface EditCarScreenProps {
 
 export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
   const queryClient = useQueryClient();
+  const colors = useColors();
   const [form, setForm] = useState({
     title: '',
     brand: '',
@@ -120,7 +122,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
       >
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
           <Pressable onPress={onBack} className="p-2 mr-2">
-            <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
           <Text size="md" className="text-typography-950 font-semibold">
             Editar anúncio
@@ -141,7 +143,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                 placeholder="Título do anúncio"
                 value={form.title}
                 onChangeText={update('title')}
-                placeholderTextColor="#525252"
+                placeholderTextColor={colors.text.placeholder}
               />
             </Input>
             <HStack space="sm">
@@ -150,7 +152,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   placeholder="Marca"
                   value={form.brand}
                   onChangeText={update('brand')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -158,7 +160,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   placeholder="Modelo"
                   value={form.model}
                   onChangeText={update('model')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -169,7 +171,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   value={form.year}
                   onChangeText={update('year')}
                   keyboardType="number-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -177,7 +179,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   placeholder="Cor"
                   value={form.color}
                   onChangeText={update('color')}
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -188,7 +190,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   value={form.price}
                   onChangeText={update('price')}
                   keyboardType="decimal-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
               <Input size="lg" variant="outline" className="flex-1 rounded-xl">
@@ -197,7 +199,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                   value={form.mileage}
                   onChangeText={update('mileage')}
                   keyboardType="number-pad"
-                  placeholderTextColor="#525252"
+                  placeholderTextColor={colors.text.placeholder}
                 />
               </Input>
             </HStack>
@@ -208,7 +210,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
                 onChangeText={update('description')}
                 multiline
                 numberOfLines={3}
-                placeholderTextColor="#525252"
+                placeholderTextColor={colors.text.placeholder}
               />
             </Input>
             <VStack space="xs">
@@ -229,13 +231,13 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
               disabled={!isValid || updateMutation.isPending}
               className="py-4 rounded-xl items-center mt-4"
               style={{
-                backgroundColor: isValid ? '#0DA6F2' : '#27272a',
+                backgroundColor: isValid ? colors.accent : colors.background.tertiary,
               }}
             >
               <Text
                 size="md"
                 className="font-bold"
-                style={{ color: isValid ? '#fff' : '#525252' }}
+                style={{ color: isValid ? colors.white : colors.text.placeholder }}
               >
                 {updateMutation.isPending ? 'Salvando...' : 'Salvar alterações'}
               </Text>

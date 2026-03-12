@@ -12,10 +12,12 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, Search, SlidersHorizontal } from 'lucide-react-native';
+import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useCars } from '../hooks/useCars';
 import { CarCard } from './CarCard';
 import { CarFiltersModal } from './CarFiltersModal';
+import { useColors } from '@/shared/theme';
 import type { Car } from '../types';
 import type { CarFilters } from '../types';
 
@@ -27,6 +29,7 @@ interface SearchScreenProps {
 
 export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   const router = useRouter();
+  const colors = useColors();
   const [filters, setFilters] = useState<CarFilters>({ limit: 20 });
   const [searchQuery, setSearchQuery] = useState('');
   const [filtersModalOpen, setFiltersModalOpen] = useState(false);
@@ -86,7 +89,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Buscando...
           </Text>
@@ -105,7 +108,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
             {showBackButton && (
               <Pressable onPress={() => router.back()} className="p-2 mr-2">
-                <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+                <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
               </Pressable>
             )}
 
@@ -115,7 +118,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
               className="flex-1 bg-background-50 border-outline-100 rounded-xl h-12"
             >
               <InputSlot className="pl-4">
-                <Search size={18} color="#8C8C8C" strokeWidth={1.8} />
+                <Search size={18} color={colors.text.muted} strokeWidth={1.8} />
               </InputSlot>
               <InputField
                 placeholder="Marca ou modelo"
@@ -123,20 +126,21 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
                 onChangeText={setSearchQuery}
                 returnKeyType="search"
                 className="text-typography-900 pl-3"
-                placeholderTextColor="#525252"
+                placeholderTextColor={colors.text.placeholder}
               />
             </Input>
 
+            <ThemeToggleButton />
             <Pressable
               onPress={() => setFiltersModalOpen(true)}
               className="ml-2 p-3 rounded-xl bg-background-50"
             >
               <HStack space="xs" className="items-center">
-                <SlidersHorizontal size={20} color="#0DA6F2" strokeWidth={1.8} />
+                <SlidersHorizontal size={20} color={colors.accent} strokeWidth={1.8} />
                 {activeFiltersCount > 0 && (
                   <Box
                     className="rounded-full min-w-[20px] h-5 items-center justify-center px-1"
-                    style={{ backgroundColor: '#0DA6F2' }}
+                    style={{ backgroundColor: colors.accent }}
                   >
                     <Text size="xs" className="text-white font-bold">
                       {activeFiltersCount}
@@ -157,7 +161,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             <Pressable
               onPress={() => refetch()}
               className="mt-4 px-6 py-3 rounded-xl"
-              style={{ backgroundColor: '#0DA6F2' }}
+              style={{ backgroundColor: colors.accent }}
             >
               <Text className="text-white font-bold">Tentar novamente</Text>
             </Pressable>
@@ -173,12 +177,12 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
               <RefreshControl
                 refreshing={manualRefreshing && isRefetching}
                 onRefresh={handleRefresh}
-                tintColor="#0DA6F2"
+                tintColor={colors.accent}
               />
             }
             ListEmptyComponent={
               <Box className="items-center justify-center py-20">
-                <Search size={48} color="#525252" strokeWidth={1.5} />
+                <Search size={48} color={colors.text.placeholder} strokeWidth={1.5} />
                 <Text size="md" className="text-typography-400 text-center mt-4">
                   Nenhum carro encontrado
                 </Text>

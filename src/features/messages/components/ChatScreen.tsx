@@ -17,6 +17,7 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '@/features/cars/hooks/useCar';
 import { useMessages } from '../hooks/useMessages';
 import { useSendMessage } from '../hooks/useSendMessage';
+import { useColors } from '@/shared/theme';
 import type { Message } from '../types';
 
 interface ChatScreenProps {
@@ -33,6 +34,8 @@ function MessageBubble({
   message: Message;
   isOwn: boolean;
 }) {
+  const colors = useColors();
+
   return (
     <HStack
       className={`mb-3 ${isOwn ? 'justify-end' : 'justify-start'}`}
@@ -40,7 +43,7 @@ function MessageBubble({
       <Box
         className="max-w-[80%] px-4 py-3 rounded-2xl"
         style={{
-          backgroundColor: isOwn ? '#0DA6F2' : '#27272a',
+          backgroundColor: isOwn ? colors.accent : colors.background.tertiary,
           borderBottomRightRadius: isOwn ? 4 : 16,
           borderBottomLeftRadius: isOwn ? 16 : 4,
         }}
@@ -71,6 +74,7 @@ export function ChatScreen({
   otherUserName,
   onBack,
 }: ChatScreenProps) {
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const [inputText, setInputText] = useState('');
 
@@ -122,7 +126,7 @@ export function ChatScreen({
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando...
           </Text>
@@ -154,7 +158,7 @@ export function ChatScreen({
         <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
             <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
             <Box className="flex-1">
               <Text size="md" className="text-typography-950 font-semibold">
@@ -170,7 +174,7 @@ export function ChatScreen({
         {/* Messages */}
         {messagesLoading ? (
           <Box className="flex-1 items-center justify-center">
-            <Spinner size="large" color="#0DA6F2" />
+            <Spinner size="large" color={colors.accent} />
           </Box>
         ) : messages.length === 0 ? (
           <Box className="flex-1 justify-center px-8">
@@ -202,7 +206,7 @@ export function ChatScreen({
               value={inputText}
               onChangeText={setInputText}
               placeholder="Digite sua mensagem..."
-              placeholderTextColor="#525252"
+              placeholderTextColor={colors.text.placeholder}
               multiline
               maxLength={2000}
               className="flex-1 bg-background-50 rounded-xl px-4 py-3 text-typography-950 min-h-[44px] max-h-[120px]"
@@ -216,10 +220,10 @@ export function ChatScreen({
               disabled={!inputText.trim() || sendMessage.isPending}
               className="w-12 h-12 rounded-full items-center justify-center"
               style={{
-                backgroundColor: inputText.trim() ? '#0DA6F2' : '#27272a',
+                backgroundColor: inputText.trim() ? colors.accent : colors.background.tertiary,
               }}
             >
-              <Send size={20} color="#fff" strokeWidth={2} />
+              <Send size={20} color={colors.white} strokeWidth={2} />
             </Pressable>
           </HStack>
         </Animated.View>

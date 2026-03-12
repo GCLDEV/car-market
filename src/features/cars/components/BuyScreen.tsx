@@ -13,6 +13,7 @@ import { ArrowLeft, Car, CheckCircle, User } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCar } from '../hooks/useCar';
+import { useColors } from '@/shared/theme';
 
 interface BuyScreenProps {
   carId: string | undefined;
@@ -20,6 +21,7 @@ interface BuyScreenProps {
 }
 
 export function BuyScreen({ carId, onBack }: BuyScreenProps) {
+  const colors = useColors();
   const { data: car, isLoading, isError, refetch } = useCar(carId);
 
   const handleConfirmPurchase = () => {
@@ -31,7 +33,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando...
           </Text>
@@ -50,7 +52,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
           <Pressable
             onPress={() => refetch()}
             className="mt-4 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: '#0DA6F2' }}
+            style={{ backgroundColor: colors.accent }}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -76,7 +78,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
         <Animated.View entering={anim.header}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
             <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
             <Text size="sm" className="text-typography-400 flex-1">
               Finalizar compra
@@ -99,7 +101,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
                     resizeMode="cover"
                   />
                 ) : (
-                  <Car size={32} color="#525252" strokeWidth={1.5} />
+                  <Car size={32} color={colors.text.placeholder} strokeWidth={1.5} />
                 )}
               </Box>
               <VStack className="flex-1 p-3 justify-center" space="xs">
@@ -109,7 +111,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
                 <Text size="sm" className="text-typography-500">
                   {car.brand} {car.model} • {car.year}
                 </Text>
-                <Text size="lg" className="font-bold" style={{ color: '#0DA6F2' }}>
+                <Text size="lg" className="font-bold" style={{ color: colors.accent }}>
                   {formatPrice(car.price)}
                 </Text>
               </VStack>
@@ -123,9 +125,9 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
             <HStack space="sm" className="items-center p-3 rounded-xl bg-background-50 border border-outline-100">
               <Box
                 className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: '#0DA6F2' }}
+                style={{ backgroundColor: colors.accent }}
               >
-                <User size={20} color="#fff" strokeWidth={2} />
+                <User size={20} color={colors.white} strokeWidth={2} />
               </Box>
               <VStack space="xs">
                 <Text size="xs" className="text-typography-500">
@@ -157,9 +159,9 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
             <Pressable
               onPress={handleConfirmPurchase}
               className="py-4 rounded-xl items-center flex-row justify-center"
-              style={{ backgroundColor: '#0DA6F2' }}
+              style={{ backgroundColor: colors.accent }}
             >
-              <CheckCircle size={22} color="#fff" strokeWidth={2} />
+              <CheckCircle size={22} color={colors.white} strokeWidth={2} />
               <Text size="md" className="text-white font-bold ml-2">
                 Confirmar interesse na compra
               </Text>

@@ -7,6 +7,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { HStack } from '@/shared/components/ui/hstack';
+import { useColors } from '@/shared/theme';
 import type { OnboardingSlideData } from '../types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -20,10 +21,12 @@ function Dot({
   index,
   scrollX,
   accentColor,
+  placeholderColor,
 }: {
   index: number;
   scrollX: SharedValue<number>;
   accentColor: string;
+  placeholderColor: string;
 }) {
   const style = useAnimatedStyle(() => {
     const inputRange = [
@@ -38,7 +41,7 @@ function Dot({
       backgroundColor: interpolateColor(
         scrollX.value,
         inputRange,
-        ['#525252', accentColor, '#525252']
+        [placeholderColor, accentColor, placeholderColor]
       ),
     };
   });
@@ -57,6 +60,8 @@ function Dot({
 }
 
 export function OnboardingPagination({ slides, scrollX }: OnboardingPaginationProps) {
+  const colors = useColors();
+
   return (
     <HStack space="sm" className="items-center justify-center">
       {slides.map((slide, index) => (
@@ -65,6 +70,7 @@ export function OnboardingPagination({ slides, scrollX }: OnboardingPaginationPr
           index={index}
           scrollX={scrollX}
           accentColor={slide.accentColor}
+          placeholderColor={colors.text.placeholder}
         />
       ))}
     </HStack>

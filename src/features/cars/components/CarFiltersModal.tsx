@@ -10,6 +10,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { X, Search, Calendar, DollarSign } from 'lucide-react-native';
 import { maskMoney } from '@/shared/utils/masks';
 import { parsePriceToNumber } from '@/shared/utils/formatPrice';
+import { useColors } from '@/shared/theme';
 import type { CarFilters } from '../types';
 
 const STATUS_OPTIONS: { value: CarFilters['status']; label: string }[] = [
@@ -35,6 +36,7 @@ export function CarFiltersModal({
   filters,
   onApply,
 }: CarFiltersModalProps) {
+  const colors = useColors();
   const [brand, setBrand] = React.useState(filters.brand ?? '');
   const [model, setModel] = React.useState(filters.model ?? '');
   const [yearMin, setYearMin] = React.useState(
@@ -108,7 +110,7 @@ export function CarFiltersModal({
     >
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={{ flex: 1, backgroundColor: '#121212' }}
+        style={{ flex: 1, backgroundColor: colors.background.primary }}
       >
         <Box className="flex-1 bg-background-0">
           <HStack className="justify-between items-center px-4 py-4 border-b border-outline-100">
@@ -116,7 +118,7 @@ export function CarFiltersModal({
               Filtros avançados
             </Text>
             <Pressable onPress={onClose} className="p-2">
-              <X size={24} color="#A3A3A3" strokeWidth={2} />
+              <X size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
           </HStack>
 
@@ -136,14 +138,14 @@ export function CarFiltersModal({
                   className="bg-background-50 border-outline-100 rounded-xl h-14"
                 >
                   <InputSlot className="pl-4">
-                    <Search size={18} color="#8C8C8C" strokeWidth={1.8} />
+                    <Search size={18} color={colors.text.muted} strokeWidth={1.8} />
                   </InputSlot>
                   <InputField
                     placeholder="Ex: Honda, Toyota"
                     value={brand}
                     onChangeText={setBrand}
                     className="text-typography-900 pl-3"
-                    placeholderTextColor="#525252"
+                    placeholderTextColor={colors.text.placeholder}
                   />
                 </Input>
               </VStack>
@@ -158,14 +160,14 @@ export function CarFiltersModal({
                   className="bg-background-50 border-outline-100 rounded-xl h-14"
                 >
                   <InputSlot className="pl-4">
-                    <Search size={18} color="#8C8C8C" strokeWidth={1.8} />
+                    <Search size={18} color={colors.text.muted} strokeWidth={1.8} />
                   </InputSlot>
                   <InputField
                     placeholder="Ex: Civic, Corolla"
                     value={model}
                     onChangeText={setModel}
                     className="text-typography-900 pl-3"
-                    placeholderTextColor="#525252"
+                    placeholderTextColor={colors.text.placeholder}
                   />
                 </Input>
               </VStack>
@@ -181,7 +183,7 @@ export function CarFiltersModal({
                     className="flex-1 bg-background-50 border-outline-100 rounded-xl h-14"
                   >
                     <InputSlot className="pl-4">
-                      <Calendar size={18} color="#8C8C8C" strokeWidth={1.8} />
+                      <Calendar size={18} color={colors.text.muted} strokeWidth={1.8} />
                     </InputSlot>
                     <InputField
                       placeholder="Mín (ex: 2018)"
@@ -189,7 +191,7 @@ export function CarFiltersModal({
                       onChangeText={(t) => setYearMin(t.replace(/\D/g, '').slice(0, 4))}
                       keyboardType="number-pad"
                       className="text-typography-900 pl-3"
-                      placeholderTextColor="#525252"
+                      placeholderTextColor={colors.text.placeholder}
                     />
                   </Input>
                   <Input
@@ -198,7 +200,7 @@ export function CarFiltersModal({
                     className="flex-1 bg-background-50 border-outline-100 rounded-xl h-14"
                   >
                     <InputSlot className="pl-4">
-                      <Calendar size={18} color="#8C8C8C" strokeWidth={1.8} />
+                      <Calendar size={18} color={colors.text.muted} strokeWidth={1.8} />
                     </InputSlot>
                     <InputField
                       placeholder="Máx (ex: 2025)"
@@ -206,7 +208,7 @@ export function CarFiltersModal({
                       onChangeText={(t) => setYearMax(t.replace(/\D/g, '').slice(0, 4))}
                       keyboardType="number-pad"
                       className="text-typography-900 pl-3"
-                      placeholderTextColor="#525252"
+                      placeholderTextColor={colors.text.placeholder}
                     />
                   </Input>
                 </HStack>
@@ -223,7 +225,7 @@ export function CarFiltersModal({
                     className="flex-1 bg-background-50 border-outline-100 rounded-xl h-14"
                   >
                     <InputSlot className="pl-4">
-                      <DollarSign size={18} color="#8C8C8C" strokeWidth={1.8} />
+                      <DollarSign size={18} color={colors.text.muted} strokeWidth={1.8} />
                     </InputSlot>
                     <InputField
                       placeholder="Mín"
@@ -231,7 +233,7 @@ export function CarFiltersModal({
                       onChangeText={(t) => setPriceMin(maskMoney(t))}
                       keyboardType="numeric"
                       className="text-typography-900 pl-3"
-                      placeholderTextColor="#525252"
+                      placeholderTextColor={colors.text.placeholder}
                     />
                   </Input>
                   <Input
@@ -240,7 +242,7 @@ export function CarFiltersModal({
                     className="flex-1 bg-background-50 border-outline-100 rounded-xl h-14"
                   >
                     <InputSlot className="pl-4">
-                      <DollarSign size={18} color="#8C8C8C" strokeWidth={1.8} />
+                      <DollarSign size={18} color={colors.text.muted} strokeWidth={1.8} />
                     </InputSlot>
                     <InputField
                       placeholder="Máx"
@@ -248,7 +250,7 @@ export function CarFiltersModal({
                       onChangeText={(t) => setPriceMax(maskMoney(t))}
                       keyboardType="numeric"
                       className="text-typography-900 pl-3"
-                      placeholderTextColor="#525252"
+                      placeholderTextColor={colors.text.placeholder}
                     />
                   </Input>
                 </HStack>
@@ -302,7 +304,7 @@ export function CarFiltersModal({
               size="lg"
               onPress={handleApply}
               className="flex-1 rounded-xl h-14"
-              style={{ backgroundColor: '#0DA6F2' }}
+              style={{ backgroundColor: colors.accent }}
             >
               <ButtonText className="text-white font-bold">Aplicar</ButtonText>
             </Button>

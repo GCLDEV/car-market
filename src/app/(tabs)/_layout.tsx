@@ -1,16 +1,19 @@
 import { Tabs } from 'expo-router';
 import { Home, MessageCircle, Search } from 'lucide-react-native';
+import { useColors } from '@/shared/theme';
 
 export default function TabsLayout() {
+  const colors = useColors();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#0DA6F2',
-        tabBarInactiveTintColor: '#525252',
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.text.placeholder,
         tabBarStyle: {
-          backgroundColor: '#18181b',
-          borderTopColor: '#27272a',
+          backgroundColor: colors.background.secondary,
+          borderTopColor: colors.background.tertiary,
         },
       }}
     >

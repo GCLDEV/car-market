@@ -16,6 +16,7 @@ import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '../hooks/useCar';
+import { useColors } from '@/shared/theme';
 
 interface CarDetailScreenProps {
   carId: string | undefined;
@@ -34,6 +35,7 @@ export function CarDetailScreen({
   onConversations,
   onEdit,
 }: CarDetailScreenProps) {
+  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
   const { data: car, isLoading, isError, refetch } = useCar(carId);
@@ -90,7 +92,7 @@ export function CarDetailScreen({
     return (
       <SafeAreaView className="flex-1 bg-background-0">
         <Box className="flex-1 items-center justify-center">
-          <Spinner size="large" color="#0DA6F2" />
+          <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
             Carregando anúncio...
           </Text>
@@ -109,7 +111,7 @@ export function CarDetailScreen({
           <Pressable
             onPress={() => refetch()}
             className="mt-4 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: '#0DA6F2' }}
+            style={{ backgroundColor: colors.accent }}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -135,7 +137,7 @@ export function CarDetailScreen({
         <Animated.View entering={anim.header}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
             <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color="#A3A3A3" strokeWidth={2} />
+              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
             <Text size="sm" className="text-typography-400 flex-1">
               Detalhes do anúncio
@@ -154,7 +156,7 @@ export function CarDetailScreen({
                 resizeMode="cover"
               />
             ) : (
-              <Car size={64} color="#525252" strokeWidth={1.5} />
+              <Car size={64} color={colors.text.placeholder} strokeWidth={1.5} />
             )}
           </Box>
         </Animated.View>
@@ -169,7 +171,7 @@ export function CarDetailScreen({
               <Text size="md" className="text-typography-500">
                 {car.brand} {car.model} • {car.year}
               </Text>
-              <Text size="2xl" className="font-bold" style={{ color: '#0DA6F2' }}>
+              <Text size="2xl" className="font-bold" style={{ color: colors.accent }}>
                 {formatPrice(car.price)}
               </Text>
             </VStack>
@@ -206,9 +208,9 @@ export function CarDetailScreen({
             <HStack space="sm" className="items-center mb-3">
               <Box
                 className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: '#0DA6F2' }}
+                style={{ backgroundColor: colors.accent }}
               >
-                <User size={20} color="#fff" strokeWidth={2} />
+                <User size={20} color={colors.white} strokeWidth={2} />
               </Box>
               <VStack space="2xs">
                 <Text size="xs" className="text-typography-500">
@@ -232,7 +234,7 @@ export function CarDetailScreen({
                     onPress={() => onEdit(car.id)}
                     className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
                   >
-                    <Pencil size={20} color="#0DA6F2" strokeWidth={2} />
+                    <Pencil size={20} color={colors.accent} strokeWidth={2} />
                     <Text size="md" className="text-typography-600 font-bold ml-2">
                       Editar anúncio
                     </Text>
@@ -250,14 +252,14 @@ export function CarDetailScreen({
                   >
                     {car.status === 'ACTIVE' ? (
                       <>
-                        <Pause size={20} color="#0DA6F2" strokeWidth={2} />
+                        <Pause size={20} color={colors.accent} strokeWidth={2} />
                         <Text size="md" className="text-typography-600 font-bold ml-2">
                           Pausar anúncio
                         </Text>
                       </>
                     ) : (
                       <>
-                        <Play size={20} color="#0DA6F2" strokeWidth={2} />
+                        <Play size={20} color={colors.accent} strokeWidth={2} />
                         <Text size="md" className="text-typography-600 font-bold ml-2">
                           Ativar anúncio
                         </Text>
@@ -270,7 +272,7 @@ export function CarDetailScreen({
                     onPress={() => markSoldMutation.mutate()}
                     disabled={markSoldMutation.isPending}
                     className="py-3 rounded-xl items-center flex-row justify-center"
-                    style={{ backgroundColor: '#22c55e' }}
+                    style={{ backgroundColor: colors.success }}
                   >
                     <Text size="md" className="text-white font-bold">
                       Marcar como vendido
@@ -282,7 +284,7 @@ export function CarDetailScreen({
                   disabled={deleteMutation.isPending}
                   className="py-3 rounded-xl items-center flex-row justify-center border border-error-500"
                 >
-                  <Trash2 size={20} color="#ef4444" strokeWidth={2} />
+                  <Trash2 size={20} color={colors.error} strokeWidth={2} />
                   <Text size="md" className="text-error-500 font-bold ml-2">
                     Excluir anúncio
                   </Text>
@@ -292,7 +294,7 @@ export function CarDetailScreen({
                     onPress={onConversations}
                     className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
                   >
-                    <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+                    <MessageCircle size={20} color={colors.accent} strokeWidth={2} />
                     <Text size="md" className="text-typography-600 font-bold ml-2">
                       Ver conversas
                     </Text>
@@ -304,7 +306,7 @@ export function CarDetailScreen({
                 <Pressable
                   onPress={() => onBuy(car.id)}
                   className="py-4 rounded-xl items-center flex-row justify-center"
-                  style={{ backgroundColor: '#0DA6F2' }}
+                  style={{ backgroundColor: colors.accent }}
                 >
                   <Text size="md" className="text-white font-bold">
                     Comprar
@@ -314,7 +316,7 @@ export function CarDetailScreen({
                   onPress={() => onChat(car.id)}
                   className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
                 >
-                  <MessageCircle size={20} color="#0DA6F2" strokeWidth={2} />
+                  <MessageCircle size={20} color={colors.accent} strokeWidth={2} />
                   <Text size="sm" className="text-typography-600 ml-2">
                     Tirar dúvidas com o vendedor
                   </Text>
