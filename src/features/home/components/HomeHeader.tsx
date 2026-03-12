@@ -18,7 +18,7 @@ export function HomeHeader() {
         className="text-typography-950 font-bold"
         style={{ color: colors.accent }}
       >
-        CarStore
+        Car Market
       </Heading>
       <Pressable onPress={() => {}} className="p-2" style={{ marginLeft: 24 }}>
         <Bell size={24} color={colors.text.secondary} strokeWidth={2} />
