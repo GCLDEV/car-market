@@ -120,7 +120,7 @@ export function AppSidebar(props: DrawerContentComponentProps) {
           icon={({ color, size }) => <User size={size} color={color} strokeWidth={2} />}
           onPress={() => {
             props.navigation.closeDrawer();
-            router.push('/profile');
+            router.push('/(drawer)/(tabs)/profile');
           }}
           activeTintColor={colors.accent}
           inactiveTintColor={colors.text.secondary}

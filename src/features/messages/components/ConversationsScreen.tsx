@@ -169,6 +169,7 @@ export function ConversationsScreen({
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 132 }}
         />
       )}
     </SafeAreaView>

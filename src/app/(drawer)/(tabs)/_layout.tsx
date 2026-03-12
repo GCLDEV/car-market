@@ -1,48 +1,30 @@
 import { Tabs } from 'expo-router';
-import { Home, MessageCircle, Search, Heart } from 'lucide-react-native';
-import { useColors } from '@/shared/theme';
+import { FloatingTabBar } from '@/shared/components/FloatingTabBar';
 
 export default function TabsLayout() {
-  const colors = useColors();
-
   return (
     <Tabs
+      tabBar={(props) => <FloatingTabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.text.placeholder,
-        tabBarStyle: {
-          backgroundColor: colors.background.secondary,
-          borderTopColor: colors.background.tertiary,
-        },
+        tabBarHideOnKeyboard: true,
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Início',
-          tabBarIcon: ({ color, size }) => <Home size={size} color={color} strokeWidth={1.8} />,
-        }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Home' }} />
+      <Tabs.Screen name="favorites" options={{ title: 'Favoritos' }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
       <Tabs.Screen
         name="search"
         options={{
+          href: null,
           title: 'Buscar',
-          tabBarIcon: ({ color, size }) => <Search size={size} color={color} strokeWidth={1.8} />,
-        }}
-      />
-      <Tabs.Screen
-        name="favorites"
-        options={{
-          title: 'Favoritos',
-          tabBarIcon: ({ color, size }) => <Heart size={size} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen
         name="conversations"
         options={{
+          href: null,
           title: 'Conversas',
-          tabBarIcon: ({ color, size }) => <MessageCircle size={size} color={color} strokeWidth={1.8} />,
         }}
       />
     </Tabs>

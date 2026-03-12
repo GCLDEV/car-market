@@ -11,6 +11,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { ArrowLeft, Mail, Phone, LogOut, Pencil, Sun, Moon, Smartphone } from 'lucide-react-native';
 import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
+import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useThemeStore } from '@/features/theme/stores/themeStore';
 import type { ThemeMode } from '@/features/theme/stores/themeStore';
@@ -29,7 +30,11 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
   { value: 'system', label: 'Sistema', Icon: Smartphone },
 ];
 
-export function ProfileScreen() {
+type ProfileScreenProps = {
+  inTabLayout?: boolean;
+};
+
+export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
   const router = useRouter();
   const colors = useColors();
   const mode = useThemeStore((s) => s.mode);
@@ -53,9 +58,13 @@ export function ProfileScreen() {
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
-          <Pressable onPress={() => router.back()} className="p-2 mr-2">
-            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-          </Pressable>
+          {inTabLayout ? (
+            <DrawerMenuButton />
+          ) : (
+            <Pressable onPress={() => router.back()} className="p-2 mr-2">
+              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
+            </Pressable>
+          )}
           <Text size="md" className="text-typography-950 font-semibold flex-1">
             Meu perfil
           </Text>
@@ -65,7 +74,7 @@ export function ProfileScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: 24, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 24, paddingBottom: 132 }}
       >
         <Animated.View
           entering={FadeInUp.duration(400).delay(100).springify().damping(18)}
