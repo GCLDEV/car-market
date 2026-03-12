@@ -4,7 +4,7 @@ import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { MapPin, Car, CreditCard, Check } from 'lucide-react-native';
+import { MapPin, Car, CreditCard, Check, MessageCircle } from 'lucide-react-native';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { useColors } from '@/shared/theme';
 import type { Car as CarType } from '../types';
@@ -91,7 +91,7 @@ export function CarDetailInfoCard({
           onPress={onContactDealer}
           className="w-1/2 items-center py-4"
         >
-          <MapPin size={24} color={colors.text.primary} strokeWidth={2} />
+          <MessageCircle size={24} color={colors.text.primary} strokeWidth={2} />
           <Text size="xs" className="text-typography-500 mt-1 text-center">
             Contatar vendedor
           </Text>
