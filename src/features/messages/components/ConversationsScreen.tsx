@@ -9,7 +9,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, MessageCircle, User } from 'lucide-react-native';
-import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
+import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useConversations } from '../hooks/useConversations';
 import { useColors } from '@/shared/theme';
@@ -140,15 +140,16 @@ export function ConversationsScreen({
         entering={FadeInDown.duration(400).springify().damping(18)}
       >
         <HStack className="items-center px-4 py-4 border-b border-outline-100">
-          {showBackButton && onBack && (
+          {showBackButton && onBack ? (
             <Pressable onPress={onBack} className="p-2 mr-2">
               <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
             </Pressable>
+          ) : (
+            <DrawerMenuButton />
           )}
           <Text size="md" className="text-typography-950 font-semibold flex-1">
             Conversas
           </Text>
-          <ThemeToggleButton />
         </HStack>
       </Animated.View>
 

@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Home, MessageCircle, Search } from 'lucide-react-native';
+import { Home, MessageCircle, Search, Heart } from 'lucide-react-native';
 import { useColors } from '@/shared/theme';
 
 export default function TabsLayout() {
@@ -29,6 +29,13 @@ export default function TabsLayout() {
         options={{
           title: 'Buscar',
           tabBarIcon: ({ color, size }) => <Search size={size} color={color} strokeWidth={1.8} />,
+        }}
+      />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: 'Favoritos',
+          tabBarIcon: ({ color, size }) => <Heart size={size} color={color} strokeWidth={1.8} />,
         }}
       />
       <Tabs.Screen

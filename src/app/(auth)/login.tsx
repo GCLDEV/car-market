@@ -6,7 +6,7 @@ export default function Login() {
   const router = useRouter();
 
   const handleSuccess = useCallback(() => {
-    router.replace('/(tabs)');
+    router.replace('/(drawer)/(tabs)');
   }, [router]);
 
   const handleGoToRegister = useCallback(() => {

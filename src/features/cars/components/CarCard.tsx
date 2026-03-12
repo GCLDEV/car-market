@@ -1,12 +1,13 @@
 import React from 'react';
-import { Image } from 'react-native';
+import { Image, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { Car } from 'lucide-react-native';
+import { Car, Heart } from 'lucide-react-native';
+import { useFavoritesStore } from '@/features/favorites/stores/favoritesStore';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useColors } from '@/shared/theme';
@@ -24,6 +25,7 @@ interface CarCardProps {
   onPress: (id: string) => void;
   index?: number;
   showStatusBadge?: boolean;
+  showFavoriteButton?: boolean;
 }
 
 export const CarCard = React.memo(function CarCard({
@@ -31,28 +33,33 @@ export const CarCard = React.memo(function CarCard({
   onPress,
   index = 0,
   showStatusBadge = false,
+  showFavoriteButton,
 }: CarCardProps) {
+  const showFavorite = showFavoriteButton ?? !showStatusBadge;
   const colors = useColors();
+  const isFavorite = useFavoritesStore((s) => s.isFavorite(car.id));
+  const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
   const statusLabel = car.status && STATUS_LABELS[car.status];
   const showBadge = showStatusBadge && statusLabel && car.status !== 'ACTIVE';
 
   return (
     <Animated.View entering={FadeInDown.duration(450).delay(index * 80).springify().damping(18)}>
-      <Pressable onPress={() => onPress(car.id)}>
-        <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
-          <Box className="h-40 bg-background-200 items-center justify-center relative">
-            {car.imageUrl ? (
-              <Image
-                source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
-                className="w-full h-full"
-                resizeMode="cover"
-              />
-            ) : (
-              <Car size={48} color={colors.text.placeholder} strokeWidth={1.5} />
-            )}
+      <View className="relative">
+        <Pressable onPress={() => onPress(car.id)}>
+          <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
+            <Box className="h-40 bg-background-200 items-center justify-center relative">
+              {car.imageUrl ? (
+                <Image
+                  source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
+                  className="w-full h-full"
+                  resizeMode="cover"
+                />
+              ) : (
+                <Car size={48} color={colors.text.placeholder} strokeWidth={1.5} />
+              )}
             {showBadge && (
               <Box
-                className="absolute top-2 right-2 px-2 py-1 rounded-md"
+                className="absolute top-2 left-2 px-2 py-1 rounded-md"
                 style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
               >
                 <Text size="xs" className="text-typography-0 font-semibold">
@@ -60,9 +67,9 @@ export const CarCard = React.memo(function CarCard({
                 </Text>
               </Box>
             )}
-          </Box>
+            </Box>
 
-          <VStack space="xs" className="p-4">
+            <VStack space="xs" className="p-4">
             <Text size="lg" className="text-typography-950 font-bold" numberOfLines={2}>
               {car.title}
             </Text>
@@ -79,9 +86,24 @@ export const CarCard = React.memo(function CarCard({
                 {formatPrice(car.price)}
               </Text>
             </HStack>
-          </VStack>
-        </Box>
-      </Pressable>
+            </VStack>
+          </Box>
+        </Pressable>
+        {showFavorite && (
+          <Pressable
+            onPress={() => toggleFavorite(car.id)}
+            className="absolute top-2 right-2 p-2 rounded-full z-10"
+            style={{ backgroundColor: 'rgba(0,0,0,0.4)' }}
+          >
+            <Heart
+              size={20}
+              color={isFavorite ? colors.error : colors.white}
+              strokeWidth={2}
+              fill={isFavorite ? colors.error : 'transparent'}
+            />
+          </Pressable>
+        )}
+      </View>
     </Animated.View>
   );
 });

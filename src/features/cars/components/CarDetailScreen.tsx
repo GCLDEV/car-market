@@ -9,7 +9,8 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { ArrowLeft, Car, MessageCircle, User, Pencil, Pause, Play, Trash2 } from 'lucide-react-native';
+import { ArrowLeft, Car, MessageCircle, User, Pencil, Pause, Play, Trash2, Heart } from 'lucide-react-native';
+import { useFavoritesStore } from '@/features/favorites/stores/favoritesStore';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { carsService } from '../services/carsService';
 import { formatPrice } from '@/shared/utils/formatPrice';
@@ -37,6 +38,8 @@ export function CarDetailScreen({
 }: CarDetailScreenProps) {
   const colors = useColors();
   const user = useAuthStore((s) => s.user);
+  const isFavorite = useFavoritesStore((s) => carId ? s.isFavorite(carId) : false);
+  const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
   const queryClient = useQueryClient();
   const { data: car, isLoading, isError, refetch } = useCar(carId);
   const isOwner = car && user && car.userId === user.id;
@@ -142,6 +145,16 @@ export function CarDetailScreen({
             <Text size="sm" className="text-typography-400 flex-1">
               Detalhes do anúncio
             </Text>
+            {carId && (
+              <Pressable onPress={() => toggleFavorite(carId)} className="p-2">
+                <Heart
+                  size={24}
+                  color={isFavorite ? colors.error : colors.text.secondary}
+                  strokeWidth={2}
+                  fill={isFavorite ? colors.error : 'transparent'}
+                />
+              </Pressable>
+            )}
           </HStack>
         </Animated.View>
 

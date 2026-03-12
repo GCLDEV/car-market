@@ -10,8 +10,7 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { LogOut } from 'lucide-react-native';
-import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
+import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCars } from '@/features/cars/hooks/useCars';
@@ -55,7 +54,8 @@ export function HomeScreen() {
     .toUpperCase() ?? '?';
 
   const Header = () => (
-    <HStack className="justify-between items-center px-6 py-4 border-b border-outline-100">
+    <HStack className="justify-between items-center px-4 py-4 border-b border-outline-100">
+      <DrawerMenuButton />
       <Pressable
         onPress={() => router.push('/profile')}
         className="flex-row items-center flex-1"
@@ -85,12 +85,6 @@ export function HomeScreen() {
           </Heading>
         </VStack>
       </Pressable>
-      <HStack className="items-center">
-        <ThemeToggleButton />
-        <Pressable onPress={handleLogout} className="p-2">
-          <LogOut size={22} color={colors.text.secondary} strokeWidth={1.8} />
-        </Pressable>
-      </HStack>
     </HStack>
   );
 

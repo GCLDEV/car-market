@@ -12,7 +12,7 @@ import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { ArrowLeft, Search, SlidersHorizontal } from 'lucide-react-native';
-import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
+import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useCars } from '../hooks/useCars';
 import { CarCard } from './CarCard';
@@ -106,10 +106,12 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
         {/* Header */}
         <Animated.View entering={FadeInDown.duration(400)}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">
-            {showBackButton && (
+            {showBackButton ? (
               <Pressable onPress={() => router.back()} className="p-2 mr-2">
                 <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
               </Pressable>
+            ) : (
+              <DrawerMenuButton />
             )}
 
             <Input
@@ -130,7 +132,6 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
               />
             </Input>
 
-            <ThemeToggleButton />
             <Pressable
               onPress={() => setFiltersModalOpen(true)}
               className="ml-2 p-3 rounded-xl bg-background-50"
