@@ -23,6 +23,7 @@ interface CarDetailScreenProps {
   onBack: () => void;
   onBuy: (carId: string) => void;
   onChat: (carId: string) => void;
+  onPlayVideo?: (carId: string) => void;
   onConversations?: () => void;
   onEdit?: (carId: string) => void;
 }
@@ -32,6 +33,7 @@ export function CarDetailScreen({
   onBack,
   onBuy,
   onChat,
+  onPlayVideo,
   onConversations,
   onEdit,
 }: CarDetailScreenProps) {
@@ -212,7 +214,7 @@ export function CarDetailScreen({
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
         <Animated.View entering={anim.image}>
-          <CarDetailImageGallery car={car} />
+          <CarDetailImageGallery car={car} onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined} />
         </Animated.View>
 
         <Animated.View entering={anim.info}>

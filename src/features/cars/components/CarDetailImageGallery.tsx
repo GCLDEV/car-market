@@ -9,9 +9,10 @@ import type { Car as CarType } from '../types';
 
 interface CarDetailImageGalleryProps {
   car: CarType;
+  onPlayPress?: () => void;
 }
 
-export function CarDetailImageGallery({ car }: CarDetailImageGalleryProps) {
+export function CarDetailImageGallery({ car, onPlayPress }: CarDetailImageGalleryProps) {
   const colors = useColors();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -39,6 +40,7 @@ export function CarDetailImageGallery({ car }: CarDetailImageGalleryProps) {
           )}
         </Box>
         <Pressable
+          onPress={onPlayPress}
           className="absolute top-3 right-3 w-10 h-10 rounded-full items-center justify-center"
           style={{ backgroundColor: colors.onboarding.orange }}
         >
