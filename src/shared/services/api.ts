@@ -45,6 +45,10 @@ api.interceptors.request.use((config) => {
   console.log(`[API] → ${method} ${url}`);
   if (config.data !== undefined) {
     logPayload(config.data);
+    // FormData: remove Content-Type para o RN definir multipart com boundary
+    if (config.data instanceof FormData) {
+      delete config.headers['Content-Type'];
+    }
   } else if (config.params && Object.keys(config.params).length > 0) {
     console.log(`[API] Params:`, config.params);
   }
@@ -65,7 +69,10 @@ api.interceptors.response.use(
     const url = error.config?.url ?? '';
     const msg = error.response?.data?.message ?? error.message;
     const msgStr = Array.isArray(msg) ? msg.join('; ') : String(msg);
+    const code = error.code ?? '';
     console.log(`[API] ✗ ${status ?? 'NETWORK'} ${url} — ${msgStr}`);
+    if (code) console.log(`[API] Error code: ${code}`);
+    if (error.message) console.log(`[API] Error message: ${error.message}`);
     if (error.response?.data) {
       logResponse(error.response.data);
     }

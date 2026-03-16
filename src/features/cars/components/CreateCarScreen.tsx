@@ -69,7 +69,6 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
         color: form.color.trim(),
         description: fullDescription || undefined,
         imageUrl: form.imageUrl.trim() || undefined,
-        userId: user.id,
       });
       return data.data;
     },
