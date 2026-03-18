@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlatList, RefreshControl } from 'react-native';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
@@ -7,7 +8,7 @@ import { Spinner } from '@/shared/components/ui/spinner';
 import { Bell } from 'lucide-react-native';
 import { NotificationsHeader } from './NotificationsHeader';
 import { NotificationItem } from './NotificationItem';
-import { useNotifications } from '../hooks/useNotifications';
+import { useNotifications, useMarkNotificationAsRead, useMarkAllNotificationsAsRead } from '../hooks/useNotifications';
 import { useColors } from '@/shared/theme';
 import type { Notification } from '../types';
 
@@ -39,24 +40,66 @@ function EmptyState() {
 }
 
 export function NotificationsScreen() {
+  const router = useRouter();
   const { data, isLoading, refetch, isRefetching } = useNotifications({
     page: 1,
     limit: 20,
   });
+  const markAsRead = useMarkNotificationAsRead();
+  const markAllAsRead = useMarkAllNotificationsAsRead();
   const notifications: Notification[] = data?.data ?? [];
+  const unreadCount = notifications.filter((n) => !n.readAt).length;
 
   const onRefresh = React.useCallback(() => {
     refetch();
   }, [refetch]);
 
-  const onNotificationPress = React.useCallback((_notification: Notification) => {
-    // TODO: navegar para conversa/carro conforme notification.type e data
-  }, []);
+  useFocusEffect(
+    React.useCallback(() => {
+      refetch();
+    }, [refetch]),
+  );
+
+  const onNotificationPress = React.useCallback(
+    (notification: Notification) => {
+      if (!notification.readAt) {
+        markAsRead.mutate(notification.id);
+      }
+
+      const data = notification.data as { carId?: string; senderId?: string } | undefined;
+      const carId = data?.carId;
+      const senderId = data?.senderId;
+
+      switch (notification.type) {
+        case 'MESSAGE':
+          if (carId && senderId) {
+            const params = new URLSearchParams({
+              otherUserId: senderId,
+              otherUserName: 'Usuário',
+            });
+            router.push(`/car/${carId}/chat?${params.toString()}`);
+          } else if (carId) {
+            router.push(`/car/${carId}`);
+          }
+          break;
+        case 'FAVORITE':
+        case 'CAR_UPDATE':
+          if (carId) {
+            router.push(`/car/${carId}`);
+          }
+          break;
+        case 'OTHER':
+        default:
+          break;
+      }
+    },
+    [router, markAsRead],
+  );
 
   if (isLoading) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
-        <NotificationsHeader />
+        <NotificationsHeader unreadCount={0} />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" />
         </Box>
@@ -66,7 +109,11 @@ export function NotificationsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <NotificationsHeader />
+      <NotificationsHeader
+        unreadCount={unreadCount}
+        onMarkAllAsRead={() => markAllAsRead.mutate()}
+        isMarkingAll={markAllAsRead.isPending}
+      />
       <FlatList
         data={notifications}
         keyExtractor={(item) => item.id}

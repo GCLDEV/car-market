@@ -52,12 +52,29 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
           minHeight: ICON_BOX_SIZE + 24,
           borderRadius: 20,
           overflow: 'hidden',
-          backgroundColor: colors.background.secondary,
+          backgroundColor: isUnread ? colors.accentMuted : colors.background.tertiary,
           borderWidth: 1,
-          borderColor: colors.background.tertiary,
-          opacity: isUnread ? 1 : 0.85,
+          borderColor: isUnread ? colors.accent : colors.background.tertiary,
+          borderLeftWidth: isUnread ? 4 : 1,
+          borderLeftColor: isUnread ? colors.accent : colors.background.tertiary,
         }}
       >
+        {/* Indicador de não lida */}
+        {isUnread && (
+          <View
+            style={{
+              position: 'absolute',
+              top: 12,
+              right: 44,
+              width: 8,
+              height: 8,
+              borderRadius: 4,
+              backgroundColor: colors.accent,
+              zIndex: 1,
+            }}
+          />
+        )}
+
         {/* Ícone */}
         <View
           style={{
@@ -65,12 +82,16 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
             height: ICON_BOX_SIZE,
             margin: 12,
             borderRadius: 14,
-            backgroundColor: colors.accentMuted,
+            backgroundColor: isUnread ? colors.accent : colors.accentMuted,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Icon size={ICON_SIZE} color={colors.accent} strokeWidth={1.5} />
+          <Icon
+            size={ICON_SIZE}
+            color={isUnread ? colors.white : colors.accent}
+            strokeWidth={1.5}
+          />
         </View>
 
         {/* Conteúdo */}
@@ -86,17 +107,21 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
             <Text
               size="md"
-              className="text-typography-950 font-bold"
+              className={isUnread ? 'text-typography-950 font-bold' : 'text-typography-700 font-medium'}
               numberOfLines={1}
               style={{ flex: 1, minWidth: 0 }}
             >
               {notification.title}
             </Text>
-            <Text size="xs" className="text-typography-500">
+            <Text size="xs" className={isUnread ? 'text-typography-600' : 'text-typography-500'}>
               {formatTimeAgo(notification.createdAt)}
             </Text>
           </View>
-          <Text size="sm" className="text-typography-500" numberOfLines={2}>
+          <Text
+            size="sm"
+            className={isUnread ? 'text-typography-600' : 'text-typography-500'}
+            numberOfLines={2}
+          >
             {notification.message}
           </Text>
         </View>

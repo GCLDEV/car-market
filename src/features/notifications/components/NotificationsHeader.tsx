@@ -10,11 +10,20 @@ import { useColors } from '@/shared/theme';
 
 interface NotificationsHeaderProps {
   title?: string;
+  unreadCount?: number;
+  onMarkAllAsRead?: () => void;
+  isMarkingAll?: boolean;
 }
 
-export function NotificationsHeader({ title = 'Notificações' }: NotificationsHeaderProps) {
+export function NotificationsHeader({
+  title = 'Notificações',
+  unreadCount = 0,
+  onMarkAllAsRead,
+  isMarkingAll = false,
+}: NotificationsHeaderProps) {
   const router = useRouter();
   const colors = useColors();
+  const showMarkAll = unreadCount > 0 && onMarkAllAsRead;
 
   return (
     <Box className="overflow-hidden">
@@ -57,6 +66,26 @@ export function NotificationsHeader({ title = 'Notificações' }: NotificationsH
 
           <Box style={{ width: 40 }} />
         </HStack>
+
+        {showMarkAll && (
+          <HStack className="px-4 pb-2 justify-end">
+            <Pressable
+              onPress={onMarkAllAsRead}
+              disabled={isMarkingAll}
+              style={({ pressed }) => ({
+                paddingVertical: 8,
+                paddingHorizontal: 14,
+                borderRadius: 12,
+                backgroundColor: 'rgba(255,255,255,0.25)',
+                opacity: pressed || isMarkingAll ? 0.8 : 1,
+              })}
+            >
+              <Text size="sm" className="text-white font-semibold">
+                {isMarkingAll ? 'Marcando...' : 'Marcar todas como lidas'}
+              </Text>
+            </Pressable>
+          </HStack>
+        )}
       </LinearGradient>
     </Box>
   );
