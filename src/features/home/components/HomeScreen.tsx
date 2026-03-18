@@ -21,7 +21,7 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const PADDING_H = 20;
 const CARD_GAP = 12;
 const CARD_WIDTH = (SCREEN_WIDTH - PADDING_H * 2 - CARD_GAP) / 2;
-const SEARCH_DEBOUNCE_MS = 500;
+const SEARCH_DEBOUNCE_MS = 600;
 
 export function HomeScreen() {
   const router = useRouter();
@@ -155,8 +155,24 @@ export function HomeScreen() {
     <SafeAreaView className="flex-1 bg-background-0">
       <HomeHeader />
 
+      {/* Search fixo fora do ScrollView - evita perda de foco ao atualizar lista */}
+      <HomeSearchWithFilter
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onFiltersPress={() => setFiltersModalOpen(true)}
+        activeFiltersCount={activeFiltersCount}
+      />
+
+      <SearchActiveFilters
+        filters={filters}
+        onRemove={handleRemoveFilter}
+        onClearAll={handleClearFilters}
+      />
+
       <ScrollView
+        style={{ flex: 1 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 132 }}
         refreshControl={
           <RefreshControl
@@ -166,20 +182,6 @@ export function HomeScreen() {
           />
         }
       >
-        {/* Search com filtro */}
-        <HomeSearchWithFilter
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onFiltersPress={() => setFiltersModalOpen(true)}
-          activeFiltersCount={activeFiltersCount}
-        />
-
-        <SearchActiveFilters
-          filters={filters}
-          onRemove={handleRemoveFilter}
-          onClearAll={handleClearFilters}
-        />
-
         {/* Grid: Recomendados */}
         <View style={{ marginTop: 24, marginBottom: 32 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 16, gap: 12 }}>
@@ -202,7 +204,7 @@ export function HomeScreen() {
                 Recomendados
               </Text>
               <Text size="xs" style={{ color: colors.text.muted, marginTop: 2 }}>
-                {searchQuery || activeFiltersCount > 0
+                {filters.search || activeFiltersCount > 0
                   ? 'Resultados da sua busca'
                   : 'Para você'}
               </Text>
