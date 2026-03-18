@@ -3,7 +3,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
-import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { ArrowLeft, Bell, Pencil } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -25,27 +24,35 @@ export function EditProfileHeader() {
           <Pressable onPress={() => router.back()} className="p-2 -ml-2">
             <ArrowLeft size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
           </Pressable>
-          <HStack space="sm" className="items-center flex-1 justify-center">
+          <HStack className="items-center flex-1 justify-center" style={{ gap: 12 }}>
             <Box
-              className="w-10 h-10 rounded-xl items-center justify-center"
-              style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 14,
+                backgroundColor: 'rgba(255,255,255,0.2)',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
               <Pencil size={22} color="white" strokeWidth={2} />
             </Box>
-            <Text size="xl" className="text-white font-bold">
-              Editar perfil
-            </Text>
+            <Box>
+              <Text size="xl" className="text-white font-bold">
+                Editar perfil
+              </Text>
+              <Text size="sm" className="text-white/80 mt-0.5">
+                Atualize suas informações
+              </Text>
+            </Box>
           </HStack>
-          <Pressable className="p-2 relative" onPress={() => {}}>
-            <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
-            <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
-          </Pressable>
+          <Box style={{ width: 40, alignItems: 'flex-end' }}>
+            <Pressable className="p-2 relative -mr-2" onPress={() => {}}>
+              <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
+              <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
+            </Pressable>
+          </Box>
         </HStack>
-        <VStack className="px-4" space="xs">
-          <Text size="sm" className="text-white/80">
-            Atualize suas informações
-          </Text>
-        </VStack>
       </LinearGradient>
     </Box>
   );

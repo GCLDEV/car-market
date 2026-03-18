@@ -18,7 +18,7 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 import { authService } from '@/features/auth/services/authService';
 import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useColors } from '@/shared/theme';
-import { User, Mail, Phone, Camera, ImageIcon } from 'lucide-react-native';
+import { User, Mail, Phone, Camera, ImageIcon, AlertCircle } from 'lucide-react-native';
 import { Spinner } from '@/shared/components/ui/spinner';
 
 function SectionHeader({
@@ -35,11 +35,19 @@ function SectionHeader({
   first?: boolean;
 }) {
   return (
-    <View style={[styles.sectionHeader, { marginTop: first ? 24 : 28 }]}>
-      <HStack className="items-center" space="sm">
+    <View style={{ marginTop: first ? 20 : 24, marginBottom: 16 }}>
+      <HStack className="items-center" style={{ gap: 12 }}>
         <Box
-          className="w-10 h-10 rounded-2xl items-center justify-center"
-          style={{ backgroundColor: colors.accentMuted }}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 14,
+            backgroundColor: colors.accentMuted,
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
           <Icon size={20} color={colors.accent} strokeWidth={2} />
         </Box>
@@ -161,11 +169,11 @@ export function EditProfileScreen() {
             icon={ImageIcon}
             first
             title="Foto do perfil"
-            subtitle="Toque para alterar"
+            subtitle="Toque para alterar ou remover"
             colors={colors}
           />
           <Box style={cardStyle}>
-            <Box className="items-center">
+            <Box className="items-center py-2">
               <Box className="relative">
                 <ImageUpload
                   value={form.avatarUrl}
@@ -176,11 +184,18 @@ export function EditProfileScreen() {
                 />
                 <Box
                   pointerEvents="none"
-                  className="absolute bottom-0 right-0 w-11 h-11 rounded-full items-center justify-center"
                   style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    right: 0,
+                    width: 44,
+                    height: 44,
+                    borderRadius: 22,
                     backgroundColor: colors.accent,
                     borderWidth: 3,
-                    borderColor: colors.background.primary,
+                    borderColor: colors.background.secondary,
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                 >
                   <Camera size={20} color={colors.white} strokeWidth={2} />
@@ -244,27 +259,47 @@ export function EditProfileScreen() {
           </Box>
 
           {error && (
-            <Box
-              className="mt-4 px-5 py-4 rounded-2xl"
+            <View
               style={{
+                marginTop: 24,
+                flexDirection: 'row',
+                alignItems: 'center',
+                padding: 16,
+                borderRadius: 20,
                 backgroundColor: 'rgba(239, 68, 68, 0.08)',
                 borderWidth: 1,
                 borderColor: 'rgba(239, 68, 68, 0.2)',
+                gap: 12,
               }}
             >
-              <Text size="sm" className="text-error-500 text-center">{error}</Text>
-            </Box>
+              <Box
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 12,
+                  backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <AlertCircle size={20} color={colors.error} strokeWidth={2} />
+              </Box>
+              <Text size="sm" className="flex-1" style={{ color: colors.error }}>
+                {error}
+              </Text>
+            </View>
           )}
 
           <Pressable
             onPress={handleSubmit}
             disabled={!isValid || isLoading}
-            style={[
+            style={({ pressed }) => [
               styles.cta,
               {
                 backgroundColor: isValid ? colors.accent : colors.background.tertiary,
                 borderWidth: 1,
                 borderColor: isValid ? colors.accent : colors.background.tertiary,
+                opacity: pressed && isValid ? 0.95 : 1,
               },
             ]}
           >
@@ -290,9 +325,6 @@ export function EditProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  sectionHeader: {
-    marginBottom: 16,
-  },
   field: {
     marginBottom: 20,
   },
