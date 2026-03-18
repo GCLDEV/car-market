@@ -1,8 +1,9 @@
 import React, { useCallback } from 'react';
-import { FlatList, RefreshControl } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
+import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
@@ -58,7 +59,11 @@ export function FavoritesScreen() {
         <Box className="flex-1 items-center justify-center px-8">
           <Box
             className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
-            style={{ backgroundColor: 'rgba(239, 68, 68, 0.12)' }}
+            style={{
+              backgroundColor: 'rgba(239, 68, 68, 0.12)',
+              borderWidth: 1,
+              borderColor: 'rgba(239, 68, 68, 0.2)',
+            }}
           >
             <Heart size={40} color={colors.error} strokeWidth={1.5} />
           </Box>
@@ -70,8 +75,16 @@ export function FavoritesScreen() {
           </Text>
           <Pressable
             onPress={() => refetch()}
-            className="mt-8 px-8 py-4 rounded-2xl"
-            style={{ backgroundColor: colors.accent }}
+            style={({ pressed }) => ({
+              marginTop: 32,
+              paddingHorizontal: 32,
+              paddingVertical: 16,
+              borderRadius: 20,
+              backgroundColor: colors.accent,
+              borderWidth: 1,
+              borderColor: colors.accent,
+              opacity: pressed ? 0.95 : 1,
+            })}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -80,7 +93,11 @@ export function FavoritesScreen() {
         <Box className="flex-1 items-center justify-center px-10">
           <Box
             className="w-28 h-28 rounded-3xl items-center justify-center mb-6"
-            style={{ backgroundColor: colors.accentMuted }}
+            style={{
+              backgroundColor: colors.accentMuted,
+              borderWidth: 1,
+              borderColor: colors.background.tertiary,
+            }}
           >
             <Heart size={56} color={colors.accent} strokeWidth={1.5} />
           </Box>
@@ -92,15 +109,18 @@ export function FavoritesScreen() {
           </Text>
           <Pressable
             onPress={handleBrowsePress}
-            className="mt-10 flex-row items-center px-8 py-4 rounded-2xl"
-            style={{
+            style={({ pressed }) => ({
+              marginTop: 40,
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingHorizontal: 24,
+              paddingVertical: 16,
+              borderRadius: 20,
               backgroundColor: colors.accent,
-              shadowColor: colors.black,
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.15,
-              shadowRadius: 8,
-              elevation: 6,
-            }}
+              borderWidth: 1,
+              borderColor: colors.accent,
+              opacity: pressed ? 0.95 : 1,
+            })}
           >
             <Search size={22} color={colors.white} strokeWidth={2} />
             <Text size="md" className="text-white font-bold ml-3">
@@ -113,12 +133,36 @@ export function FavoritesScreen() {
           data={cars}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          contentContainerStyle={{ padding: 16, paddingBottom: 132 }}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: 140 }}
+          ItemSeparatorComponent={() => <View style={{ height: 24 }} />}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
-            <Text size="sm" className="text-typography-500 mb-4">
-              Toque em um anúncio para ver os detalhes
-            </Text>
+            <View style={{ marginBottom: 20 }}>
+              <HStack className="items-center" style={{ gap: 12 }}>
+                <Box
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 14,
+                    backgroundColor: colors.accentMuted,
+                    borderWidth: 1,
+                    borderColor: colors.background.tertiary,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Heart size={20} color={colors.accent} strokeWidth={2} />
+                </Box>
+                <Box>
+                  <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+                    Seus favoritos
+                  </Text>
+                  <Text size="xs" className="text-typography-500 mt-1">
+                    Toque em um anúncio para ver os detalhes
+                  </Text>
+                </Box>
+              </HStack>
+            </View>
           }
           refreshControl={
             <RefreshControl

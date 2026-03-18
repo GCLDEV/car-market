@@ -1,8 +1,6 @@
 import React from 'react';
-import { Image } from 'react-native';
-import { Box } from '@/shared/components/ui/box';
+import { Image, View } from 'react-native';
 import { Text } from '@/shared/components/ui/text';
-import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Car, ChevronRight, Heart } from 'lucide-react-native';
 import { useFavoritesStore } from '../stores/favoritesStore';
@@ -17,85 +15,106 @@ interface FavoriteCarRowProps {
   index: number;
 }
 
-const IMAGE_SIZE = 100;
+const IMAGE_SIZE = 108;
 
-export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
+export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
   const colors = useColors();
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
 
   return (
     <Pressable
-        onPress={() => onPress(car.id)}
-        className="flex-row rounded-2xl overflow-hidden mb-4"
+      onPress={() => onPress(car.id)}
+      style={({ pressed }) => ({
+        opacity: pressed ? 0.95 : 1,
+      })}
+    >
+      <View
         style={{
+          flexDirection: 'row',
+          alignItems: 'stretch',
+          minHeight: IMAGE_SIZE,
+          borderRadius: 20,
+          overflow: 'hidden',
           backgroundColor: colors.background.secondary,
           borderWidth: 1,
           borderColor: colors.background.tertiary,
-          shadowColor: colors.black,
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: 0.06,
-          shadowRadius: 8,
-          elevation: 4,
         }}
       >
-        <Box
-          className="overflow-hidden"
+        {/* Imagem - altura total do card */}
+        <View
           style={{
             width: IMAGE_SIZE,
             height: IMAGE_SIZE,
             backgroundColor: colors.background.tertiary,
+            borderTopLeftRadius: 20,
+            borderBottomLeftRadius: 20,
+            overflow: 'hidden',
           }}
         >
           {car.imageUrl ? (
             <Image
               source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
-              className="w-full h-full"
+              style={{ width: '100%', height: '100%' }}
               resizeMode="cover"
             />
           ) : (
-            <Box className="flex-1 items-center justify-center">
-              <Car size={32} color={colors.text.placeholder} strokeWidth={1.5} />
-            </Box>
+            <View style={{ width: IMAGE_SIZE, height: IMAGE_SIZE, alignItems: 'center', justifyContent: 'center' }}>
+              <Car size={36} color={colors.text.placeholder} strokeWidth={1.5} />
+            </View>
           )}
-        </Box>
+        </View>
 
-        <Box className="flex-1 px-4 py-3 justify-between min-w-0">
-          <HStack className="justify-between items-start">
+        {/* Conteúdo central */}
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            justifyContent: 'space-between',
+            minWidth: 0,
+          }}
+        >
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
             <Text
               size="md"
-              className="text-typography-950 font-bold flex-1"
+              className="text-typography-950 font-bold"
               numberOfLines={2}
+              style={{ flex: 1, minWidth: 0 }}
             >
               {car.title}
             </Text>
             <Pressable
               onPress={() => toggleFavorite(car.id)}
-              className="p-2 -mt-1 -mr-2"
+              hitSlop={8}
+              style={{ padding: 4, marginTop: -2, marginRight: -2 }}
             >
-              <Heart
-                size={22}
-                color={colors.error}
-                strokeWidth={2}
-                fill={colors.error}
-              />
+              <Heart size={22} color={colors.error} strokeWidth={2} fill={colors.error} />
             </Pressable>
-          </HStack>
+          </View>
           <Text size="sm" className="text-typography-500" numberOfLines={1}>
             {car.brand} {car.model} • {car.year}
           </Text>
-          <HStack className="justify-between items-center mt-1">
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
             <Text size="xs" className="text-typography-500">
               {car.mileage.toLocaleString('pt-BR')} km
             </Text>
             <Text size="md" className="font-bold" style={{ color: colors.accent }}>
               {formatPrice(car.price)}
             </Text>
-          </HStack>
-        </Box>
+          </View>
+        </View>
 
-        <Box className="justify-center pr-3">
+        {/* Chevron à direita */}
+        <View
+          style={{
+            justifyContent: 'center',
+            paddingHorizontal: 12,
+            paddingVertical: 16,
+          }}
+        >
           <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
-        </Box>
-      </Pressable>
+        </View>
+      </View>
+    </Pressable>
   );
 }

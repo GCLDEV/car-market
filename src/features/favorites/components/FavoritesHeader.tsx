@@ -47,7 +47,7 @@ export function FavoritesHeader({ count = 0 }: FavoritesHeaderProps) {
             <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
           </Pressable>
         </HStack>
-        <VStack className="px-4" space="2xs">
+        <VStack className="px-4" space="xs">
           <Text size="sm" className="text-white/80">
             {count === 0
               ? 'Nenhum anúncio salvo'
