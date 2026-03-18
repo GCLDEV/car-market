@@ -5,7 +5,7 @@ import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { ArrowLeft, Bell, MessageCircle } from 'lucide-react-native';
+import { ArrowLeft, MessageCircle } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/shared/theme';
 
@@ -27,18 +27,32 @@ export function ChatHeader({ title, subtitle, onBack }: ChatHeaderProps) {
         colors={[colors.accent, '#0a8cd4', '#0873a8']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={{ paddingBottom: 24 }}
+        style={{ paddingBottom: 20, paddingTop: 8 }}
       >
-        <HStack className="items-center justify-between px-4 py-4">
-          <Pressable onPress={handleBack} className="p-2 -ml-2">
-            <ArrowLeft size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
+        <HStack className="items-center justify-between px-4 py-3">
+          <Pressable
+            onPress={handleBack}
+            style={({ pressed }) => ({
+              padding: 8,
+              marginLeft: -8,
+              borderRadius: 12,
+              opacity: pressed ? 0.9 : 1,
+            })}
+          >
+            <ArrowLeft size={24} color="rgba(255,255,255,0.95)" strokeWidth={2} />
           </Pressable>
 
-          <Box className="flex-1 mx-3">
+          <Box className="flex-1 mx-3 min-w-0">
             <HStack space="sm" className="items-center">
               <Box
-                className="w-9 h-9 rounded-xl items-center justify-center"
-                style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 14,
+                  backgroundColor: 'rgba(255,255,255,0.2)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
               >
                 <MessageCircle size={20} color="white" strokeWidth={2} />
               </Box>
@@ -55,16 +69,8 @@ export function ChatHeader({ title, subtitle, onBack }: ChatHeaderProps) {
             </HStack>
           </Box>
 
-          <Pressable className="p-2 relative" onPress={() => {}}>
-            <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
-            <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
-          </Pressable>
+          <Box style={{ width: 40 }} />
         </HStack>
-        <VStack className="px-4" space="xs">
-          <Text size="sm" className="text-white/80">
-            Envie uma mensagem para iniciar a conversa
-          </Text>
-        </VStack>
       </LinearGradient>
     </Box>
   );

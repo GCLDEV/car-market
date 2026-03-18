@@ -1,19 +1,22 @@
 import React, { useCallback, useState } from 'react';
 import {
+  Dimensions,
   FlatList,
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
   TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
-import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { MessageCircle, Send } from 'lucide-react-native';
 import { ChatHeader } from './ChatHeader';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '@/features/cars/hooks/useCar';
 import { useMessages } from '../hooks/useMessages';
@@ -34,26 +37,31 @@ function MessageBubble({ message, isOwn }: { message: Message; isOwn: boolean })
   return (
     <HStack className={`mb-3 ${isOwn ? 'justify-end' : 'justify-start'}`}>
       <Box
-        className="max-w-[80%] px-4 py-3 rounded-2xl"
+        className="max-w-[80%] px-3 py-2"
         style={{
           backgroundColor: isOwn ? colors.accent : colors.background.secondary,
-          borderBottomRightRadius: isOwn ? 8 : 20,
-          borderBottomLeftRadius: isOwn ? 20 : 8,
+          borderTopLeftRadius: 8,
+          borderTopRightRadius: 8,
+          borderBottomLeftRadius: 8,
+          borderBottomRightRadius: isOwn ? 0 : 8,
           borderWidth: 1,
-          borderColor: isOwn ? 'transparent' : colors.background.tertiary,
-          shadowColor: colors.black,
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: isOwn ? 0.15 : 0.05,
-          shadowRadius: isOwn ? 4 : 2,
-          elevation: isOwn ? 4 : 1,
+          borderColor: isOwn ? colors.accent : colors.background.tertiary,
         }}
       >
-        <Text size="sm" className={isOwn ? 'text-white' : 'text-typography-100'}>
+        <Text
+          size="sm"
+          style={{
+            color: isOwn ? colors.white : colors.text.primary,
+          }}
+        >
           {message.content}
         </Text>
         <Text
           size="xs"
-          className={`mt-1 ${isOwn ? 'text-white/80' : 'text-typography-500'}`}
+          style={{
+            marginTop: 4,
+            color: isOwn ? 'rgba(255,255,255,0.8)' : colors.text.muted,
+          }}
         >
           {new Date(message.createdAt).toLocaleTimeString('pt-BR', {
             hour: '2-digit',
@@ -72,6 +80,9 @@ export function ChatScreen({
   onBack,
 }: ChatScreenProps) {
   const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const screenWidth = Dimensions.get('window').width;
+  const inputWidth = screenWidth - 32 - 48 - 12;
   const user = useAuthStore((s) => s.user);
   const [inputText, setInputText] = useState('');
 
@@ -152,18 +163,19 @@ export function ChatScreen({
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-background-0">
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background.primary }}>
       <KeyboardAvoidingView
-        className="flex-1"
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
         <ChatHeader
-            title={displayName}
-            subtitle={carTitle}
-            onBack={onBack}
-          />
+          title={displayName}
+          subtitle={carTitle}
+          onBack={onBack}
+        />
 
+        <View style={{ flex: 1 }}>
         {messagesLoading ? (
           <Box className="flex-1 items-center justify-center">
             <Spinner size="large" color={colors.accent} />
@@ -180,6 +192,8 @@ export function ChatScreen({
                 height: 80,
                 borderRadius: 24,
                 backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
               }}
             >
               <MessageCircle size={40} color={colors.accent} strokeWidth={1.5} />
@@ -208,53 +222,74 @@ export function ChatScreen({
             }
           />
         )}
+        </View>
 
-        <Box
-            className="px-4 py-3"
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 16,
+            paddingTop: 12,
+            paddingBottom: Math.max(12, insets.bottom),
+            borderTopWidth: 1,
+            borderTopColor: colors.background.tertiary,
+            backgroundColor: colors.background.primary,
+          }}
+        >
+          <TextInput
+            value={inputText}
+            onChangeText={setInputText}
+            placeholder="Digite sua mensagem..."
+            placeholderTextColor={colors.text.placeholder}
+            multiline
+            maxLength={2000}
+            onSubmitEditing={handleSend}
+            returnKeyType="send"
+            blurOnSubmit={false}
             style={{
-              borderTopWidth: 1,
-              borderTopColor: colors.background.tertiary,
-              backgroundColor: colors.background.primary,
+              width: Math.max(0, inputWidth),
+              fontSize: 16,
+              color: colors.text.primary,
+              backgroundColor: colors.background.tertiary,
+              borderWidth: 1,
+              borderColor: colors.background.tertiary,
+              borderRadius: 24,
+              paddingHorizontal: 16,
+              paddingVertical: 12,
+              minHeight: 48,
+              maxHeight: 120,
+            }}
+          />
+          <TouchableOpacity
+            onPress={handleSend}
+            disabled={!inputText.trim() || sendMessage.isPending}
+            activeOpacity={0.8}
+            style={{
+              width: 48,
+              height: 48,
+              minWidth: 48,
+              marginLeft: 12,
+              borderRadius: 24,
+              backgroundColor: inputText.trim()
+                ? colors.accent
+                : colors.background.tertiary,
+              borderWidth: 1,
+              borderColor: inputText.trim()
+                ? colors.accent
+                : colors.background.tertiary,
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
           >
-            <HStack space="sm" className="items-end">
-              <TextInput
-                value={inputText}
-                onChangeText={setInputText}
-                placeholder="Digite sua mensagem..."
-                placeholderTextColor={colors.text.placeholder}
-                multiline
-                maxLength={2000}
-                className="flex-1 rounded-2xl px-4 py-3 text-typography-950 min-h-[48px] max-h-[120px]"
-                style={{
-                  fontSize: 16,
-                  backgroundColor: colors.background.secondary,
-                  borderWidth: 1,
-                  borderColor: colors.background.tertiary,
-                }}
-                onSubmitEditing={handleSend}
-                returnKeyType="send"
-                blurOnSubmit={false}
+            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+              <Send
+                size={22}
+                color={inputText.trim() ? colors.white : colors.text.placeholder}
+                strokeWidth={2}
               />
-              <Pressable
-                onPress={handleSend}
-                disabled={!inputText.trim() || sendMessage.isPending}
-                className="w-12 h-12 rounded-2xl items-center justify-center"
-                style={{
-                  backgroundColor: inputText.trim()
-                    ? colors.accent
-                    : colors.background.tertiary,
-                  shadowColor: inputText.trim() ? colors.accent : 'transparent',
-                  shadowOffset: { width: 0, height: 2 },
-                  shadowOpacity: inputText.trim() ? 0.3 : 0,
-                  shadowRadius: 6,
-                  elevation: inputText.trim() ? 4 : 0,
-                }}
-              >
-                <Send size={20} color={colors.white} strokeWidth={2} />
-              </Pressable>
-            </HStack>
-          </Box>
+            </View>
+          </TouchableOpacity>
+        </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
