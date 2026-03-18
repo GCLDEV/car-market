@@ -22,7 +22,7 @@ export function SellerHeader() {
         colors={[colors.accent, '#0a8cd4', '#0873a8']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={{ paddingBottom: 24 }}
+        style={{ paddingBottom: 32 }}
       >
         <HStack className="items-center justify-between px-4 py-4">
           <Pressable

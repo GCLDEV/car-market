@@ -29,6 +29,7 @@ export function SellerSearchBar({
         elevation: 8,
         borderWidth: 1,
         borderColor: colors.background.tertiary,
+        marginTop: -30,
       }}
     >
       <Input
