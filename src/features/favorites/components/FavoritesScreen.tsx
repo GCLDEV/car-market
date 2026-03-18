@@ -25,7 +25,7 @@ export function FavoritesScreen() {
   );
 
   const handleBrowsePress = useCallback(() => {
-    router.push('/(drawer)/(tabs)/search');
+    router.push('/(drawer)/(tabs)');
   }, [router]);
 
   const renderItem = useCallback(

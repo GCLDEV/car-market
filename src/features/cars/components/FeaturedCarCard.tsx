@@ -11,7 +11,7 @@ import type { Car } from '../types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 export const FEATURED_CARD_WIDTH = SCREEN_WIDTH * 0.72;
-const FEATURED_CARD_HEIGHT = 200;
+export const FEATURED_CARD_HEIGHT = 200;
 
 interface FeaturedCarCardProps {
   car: Car;
@@ -24,16 +24,16 @@ export function FeaturedCarCard({ car, onPress }: FeaturedCarCardProps) {
   return (
     <Pressable
       onPress={() => onPress(car.id)}
-      className="rounded-2xl overflow-hidden mr-4"
-      style={{
+      style={({ pressed }) => ({
         width: FEATURED_CARD_WIDTH,
         height: FEATURED_CARD_HEIGHT,
-        shadowColor: colors.black,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 12,
-        elevation: 8,
-      }}
+        marginRight: 16,
+        borderRadius: 20,
+        overflow: 'hidden',
+        borderWidth: 1,
+        borderColor: colors.background.tertiary,
+        opacity: pressed ? 0.95 : 1,
+      })}
     >
       <Box className="flex-1 overflow-hidden relative">
         {car.imageUrl ? (

@@ -35,24 +35,26 @@ export function HomeSearchChips({ onSearch }: HomeSearchChipsProps) {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 4 }}
+      contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 8, gap: 10 }}
     >
-      {SUGGESTIONS.map((item, index) => (
+      {SUGGESTIONS.map((item) => (
         <Pressable
           key={item.id}
           onPress={() => handlePress(item.label)}
-          className="rounded-full px-5 py-3"
-          style={{
-            marginRight: index < SUGGESTIONS.length - 1 ? 8 : 0,
+          style={({ pressed }) => ({
+            paddingHorizontal: 18,
+            paddingVertical: 12,
+            borderRadius: 20,
             backgroundColor: colors.background.secondary,
             borderWidth: 1,
             borderColor: colors.background.tertiary,
-          }}
+            opacity: pressed ? 0.95 : 1,
+          })}
         >
-            <Text size="sm" className="text-typography-700 font-semibold">
-              {item.label}
-            </Text>
-          </Pressable>
+          <Text size="sm" className="font-semibold" style={{ color: colors.text.primary }}>
+            {item.label}
+          </Text>
+        </Pressable>
       ))}
     </ScrollView>
   );

@@ -1,9 +1,9 @@
 import React, { useCallback } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { Heart, PlusCircle, Search } from 'lucide-react-native';
+import { Heart, Search } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/shared/theme';
 
@@ -14,13 +14,6 @@ const QUICK_LINKS = [
     sublabel: 'Buscar carros',
     icon: Search,
     route: '/(drawer)/(tabs)/search' as const,
-  },
-  {
-    id: 'sell',
-    label: 'Vender',
-    sublabel: 'Anunciar carro',
-    icon: PlusCircle,
-    route: '/car/new' as const,
   },
   {
     id: 'favorites',
@@ -46,38 +39,46 @@ export function HomeQuickLinks() {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8 }}
+      contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 12, gap: 12 }}
     >
-      {QUICK_LINKS.map((item, index) => {
+      {QUICK_LINKS.map((item) => {
         const Icon = item.icon;
         return (
           <Pressable
             key={item.id}
             onPress={() => handlePress(item.route)}
-            className="rounded-2xl overflow-hidden"
-            style={{
-              marginRight: index < QUICK_LINKS.length - 1 ? 12 : 0,
-              width: 112,
+            style={({ pressed }) => ({
+              width: 110,
+              padding: 16,
+              borderRadius: 20,
               backgroundColor: colors.background.secondary,
               borderWidth: 1,
               borderColor: colors.background.tertiary,
-            }}
+              opacity: pressed ? 0.95 : 1,
+            })}
           >
-              <Box className="p-4">
-                <Box
-                  className="w-12 h-12 rounded-2xl items-center justify-center mb-3"
-                  style={{ backgroundColor: colors.accentMuted }}
-                >
-                  <Icon size={24} color={colors.accent} strokeWidth={2} />
-                </Box>
-                <Text size="sm" className="text-typography-950 font-bold" numberOfLines={1}>
-                  {item.label}
-                </Text>
-                <Text size="xs" className="text-typography-500 mt-0.5" numberOfLines={1}>
-                  {item.sublabel}
-                </Text>
-              </Box>
-            </Pressable>
+            <View
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 14,
+                backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 12,
+              }}
+            >
+              <Icon size={22} color={colors.accent} strokeWidth={2} />
+            </View>
+            <Text size="sm" className="font-bold" style={{ color: colors.text.primary }} numberOfLines={1}>
+              {item.label}
+            </Text>
+            <Text size="xs" style={{ color: colors.text.muted, marginTop: 2 }} numberOfLines={1}>
+              {item.sublabel}
+            </Text>
+          </Pressable>
         );
       })}
     </ScrollView>
