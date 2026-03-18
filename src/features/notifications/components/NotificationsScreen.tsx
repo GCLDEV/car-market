@@ -3,9 +3,11 @@ import { FlatList, RefreshControl } from 'react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
+import { Spinner } from '@/shared/components/ui/spinner';
 import { Bell } from 'lucide-react-native';
 import { NotificationsHeader } from './NotificationsHeader';
 import { NotificationItem } from './NotificationItem';
+import { useNotifications } from '../hooks/useNotifications';
 import { useColors } from '@/shared/theme';
 import type { Notification } from '../types';
 
@@ -37,19 +39,30 @@ function EmptyState() {
 }
 
 export function NotificationsScreen() {
-  const [refreshing, setRefreshing] = React.useState(false);
-
-  // TODO: buscar da API (ex: useQuery notificationsService.list())
-  const notifications: Notification[] = [];
+  const { data, isLoading, refetch, isRefetching } = useNotifications({
+    page: 1,
+    limit: 20,
+  });
+  const notifications: Notification[] = data?.data ?? [];
 
   const onRefresh = React.useCallback(() => {
-    setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 800);
-  }, []);
+    refetch();
+  }, [refetch]);
 
   const onNotificationPress = React.useCallback((_notification: Notification) => {
     // TODO: navegar para conversa/carro conforme notification.type e data
   }, []);
+
+  if (isLoading) {
+    return (
+      <SafeAreaView className="flex-1 bg-background-0">
+        <NotificationsHeader />
+        <Box className="flex-1 items-center justify-center">
+          <Spinner size="large" />
+        </Box>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
@@ -66,7 +79,7 @@ export function NotificationsScreen() {
         contentContainerStyle={[LIST_PADDING, { flexGrow: notifications.length ? 0 : 1 }]}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} />
         }
       />
     </SafeAreaView>
