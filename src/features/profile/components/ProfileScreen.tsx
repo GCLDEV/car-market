@@ -10,7 +10,6 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import {
-  ArrowLeft,
   Mail,
   Phone,
   LogOut,
@@ -20,8 +19,7 @@ import {
   Smartphone,
   ChevronRight,
 } from 'lucide-react-native';
-import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
-import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
+import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { authService } from '@/features/auth/services/authService';
 import { useThemeStore } from '@/features/theme/stores/themeStore';
@@ -79,24 +77,8 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      {/* Header */}
       <Animated.View entering={FadeIn.duration(300)}>
-        <HStack
-          className="items-center px-4 py-4"
-          style={{ borderBottomWidth: 1, borderColor: colors.background.tertiary }}
-        >
-          {inTabLayout ? (
-            <DrawerMenuButton />
-          ) : (
-            <Pressable onPress={() => router.back()} className="p-2 -ml-2">
-              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-            </Pressable>
-          )}
-          <Text size="md" className="text-typography-950 font-bold flex-1 text-center">
-            Meu perfil
-          </Text>
-          <ThemeToggleButton />
-        </HStack>
+        <ScreenHeader title="Meu perfil" />
       </Animated.View>
 
       <ScrollView

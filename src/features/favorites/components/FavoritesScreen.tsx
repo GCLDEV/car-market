@@ -4,12 +4,11 @@ import { useRouter } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
-import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { Heart, Search } from 'lucide-react-native';
-import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
+import { ScreenHeader } from '@/shared/components/ScreenHeader';
 import { useFavoriteCars } from '../hooks/useFavoriteCars';
 import { FavoriteCarRow } from './FavoriteCarRow';
 import { useColors } from '@/shared/theme';
@@ -41,15 +40,7 @@ export function FavoritesScreen() {
   if (isLoading && cars.length === 0) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
-        <HStack
-          className="items-center px-4 py-4"
-          style={{ borderBottomWidth: 1, borderColor: colors.background.tertiary }}
-        >
-          <DrawerMenuButton />
-          <Text size="lg" className="text-typography-950 font-bold flex-1">
-            Favoritos
-          </Text>
-        </HStack>
+        <ScreenHeader title="Favoritos" />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-500 mt-4">
@@ -63,21 +54,7 @@ export function FavoritesScreen() {
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
-        <HStack
-          className="items-center px-4 py-4"
-          style={{ borderBottomWidth: 1, borderColor: colors.background.tertiary }}
-        >
-          <DrawerMenuButton />
-          <Box className="flex-1">
-            <Text size="lg" className="text-typography-950 font-bold">
-              Favoritos
-            </Text>
-            <Text size="sm" className="text-typography-500">
-              {cars.length}{' '}
-              {cars.length === 1 ? 'anúncio salvo' : 'anúncios salvos'}
-            </Text>
-          </Box>
-        </HStack>
+        <ScreenHeader title="Favoritos" />
       </Animated.View>
 
       {isError && cars.length === 0 ? (
