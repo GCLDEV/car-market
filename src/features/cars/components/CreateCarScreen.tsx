@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { Box } from '@/shared/components/ui/box';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Text } from '@/shared/components/ui/text';
-import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
+import { CreateCarHeader } from './CreateCarHeader';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -18,6 +18,7 @@ interface CreateCarScreenProps {
 }
 
 const INITIAL_FORM: CreateCarFormValues = {
+  imageUrls: [],
   title: '',
   condition: 'used',
   year: '',
@@ -29,7 +30,6 @@ const INITIAL_FORM: CreateCarFormValues = {
   mileage: '',
   color: '',
   description: '',
-  imageUrl: '',
 };
 
 export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
@@ -64,7 +64,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
         mileage: parseInt(form.mileage, 10) || 0,
         color: form.color.trim(),
         description: fullDescription || undefined,
-        imageUrl: form.imageUrl.trim() || undefined,
+        imageUrl: form.imageUrls[0]?.trim() || undefined,
       });
       return data.data;
     },
@@ -104,9 +104,23 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <StackScreenHeader title="Novo anúncio" />
+      <CreateCarHeader onBack={onBack} />
 
       <Box className="flex-1">
+        {createMutation.isError && (
+          <Box
+            className="mx-4 mt-4 px-5 py-4 rounded-2xl"
+            style={{
+              backgroundColor: 'rgba(239, 68, 68, 0.08)',
+              borderWidth: 1,
+              borderColor: 'rgba(239, 68, 68, 0.2)',
+            }}
+          >
+            <Text size="sm" className="text-error-500 text-center">
+              Erro ao publicar. Tente novamente.
+            </Text>
+          </Box>
+        )}
         <CreateCarForm
           form={form}
           onChange={handleChange}
@@ -115,12 +129,6 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
           isValid={!!isValid}
         />
       </Box>
-
-      {createMutation.isError && (
-        <Text size="sm" className="text-error-500 text-center px-4 py-2">
-          Erro ao publicar. Tente novamente.
-        </Text>
-      )}
     </SafeAreaView>
   );
 }
