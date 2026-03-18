@@ -1,55 +1,88 @@
-import React, { useCallback } from 'react';
-import { RefreshControl, ScrollView, Dimensions, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import {
+  RefreshControl,
+  ScrollView,
+  Dimensions,
+  View,
+  Pressable,
+  StyleSheet,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
-import { Pressable } from '@/shared/components/ui/pressable';
+import { VStack } from '@/shared/components/ui/vstack';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { Plus } from 'lucide-react-native';
-import { HomeHeader } from '@/features/home/components/HomeHeader';
-import { HomeSearchBar } from '@/features/home/components/HomeSearchBar';
+import { Plus, MessageCircle, TrendingUp, PauseCircle, CheckCircle } from 'lucide-react-native';
+import { SellerHeader } from './SellerHeader';
+import { SellerSearchBar } from './SellerSearchBar';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useMyCars } from '@/features/cars/hooks/useMyCars';
+import { useConversations } from '@/features/messages/hooks/useConversations';
 import { CarCard } from '@/features/cars/components/CarCard';
-import { FeaturedCarCard } from '@/features/cars/components/FeaturedCarCard';
+import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useColors } from '@/shared/theme';
-import type { Car } from '@/features/cars/types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_GAP = 8;
 const CARD_WIDTH = (SCREEN_WIDTH - 32 - CARD_GAP) / 2;
+const SEARCH_DEBOUNCE_MS = 400;
+
+const STATUS_OPTIONS: { value: 'ACTIVE' | 'PAUSED' | 'SOLD' | undefined; label: string }[] = [
+  { value: undefined, label: 'Todos' },
+  { value: 'ACTIVE', label: 'Ativos' },
+  { value: 'PAUSED', label: 'Pausados' },
+  { value: 'SOLD', label: 'Vendidos' },
+];
 
 export function SellerHomeScreen() {
   const router = useRouter();
   const colors = useColors();
-  const logout = useAuthStore((s) => s.logout);
+  const user = useAuthStore((s) => s.user);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'ACTIVE' | 'PAUSED' | 'SOLD' | undefined>(
+    undefined,
+  );
+  const debouncedSearch = useDebounce(searchQuery.trim(), SEARCH_DEBOUNCE_MS);
+
   const { data, isLoading, isError, refetch, isRefetching } = useMyCars({
-    limit: 20,
+    limit: 50,
+    search: debouncedSearch || undefined,
+    status: statusFilter,
   });
 
-  const handleLogout = useCallback(() => {
-    logout();
-    router.replace('/(auth)/login');
-  }, [logout, router]);
+  const { data: conversations } = useConversations(user?.id);
+  const conversationCount = Array.isArray(conversations) ? conversations.length : 0;
+
+  const cars = data?.data ?? [];
+  const total = data?.meta?.total ?? 0;
+
+  const stats = React.useMemo(() => {
+    const active = cars.filter((c) => c.status === 'ACTIVE').length;
+    const paused = cars.filter((c) => c.status === 'PAUSED').length;
+    const sold = cars.filter((c) => c.status === 'SOLD').length;
+    return { active, paused, sold };
+  }, [cars]);
 
   const handleCarPress = useCallback(
-    (id: string) => {
-      router.push(`/car/${id}`);
-    },
+    (id: string) => router.push(`/car/${id}`),
     [router],
   );
 
-  const handleSearchPress = useCallback(() => {
-    router.push('/(drawer)/(tabs)/search');
+  const handleNewCarPress = useCallback(() => {
+    router.push('/car/new');
+  }, [router]);
+
+  const handleConversationsPress = useCallback(() => {
+    router.push('/(drawer)/(tabs)/conversations');
   }, [router]);
 
   if (isLoading) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
-        <HomeHeader />
-        <HomeSearchBar onPress={handleSearchPress} />
+        <SellerHeader />
+        <SellerSearchBar value={searchQuery} onChangeText={setSearchQuery} />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
@@ -63,8 +96,8 @@ export function SellerHomeScreen() {
   if (isError) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
-        <HomeHeader />
-        <HomeSearchBar onPress={handleSearchPress} />
+        <SellerHeader />
+        <SellerSearchBar value={searchQuery} onChangeText={setSearchQuery} />
         <Box className="flex-1 items-center justify-center px-8">
           <Text size="md" className="text-error-500 text-center">
             Erro ao carregar. Verifique sua conexão.
@@ -76,28 +109,19 @@ export function SellerHomeScreen() {
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
-          <Pressable
-            onPress={handleLogout}
-            className="mt-4 px-6 py-3 border border-outline-200 rounded-xl"
-          >
-            <Text className="text-typography-600 font-semibold">Sair da conta</Text>
-          </Pressable>
         </Box>
       </SafeAreaView>
     );
   }
 
-  const cars = data?.data ?? [];
-  const featuredCars = cars.slice(0, 5);
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <HomeHeader />
-      <HomeSearchBar onPress={handleSearchPress} />
+      <SellerHeader />
+      <SellerSearchBar value={searchQuery} onChangeText={setSearchQuery} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 132 }}
+        contentContainerStyle={{ paddingBottom: 160 }}
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
@@ -106,47 +130,86 @@ export function SellerHomeScreen() {
           />
         }
       >
-        {/* Destaques */}
-        {featuredCars.length > 0 && (
-          <Box className="mb-6">
-            <Text size="lg" className="text-typography-950 font-bold px-4 mb-3">
-              Destaques
-            </Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ paddingHorizontal: 16, paddingRight: 16 }}
+        {/* Stats e quick actions */}
+        <Box className="px-4 mt-4 mb-4">
+          <HStack className="justify-between items-center mb-4">
+            <HStack space="md">
+              <StatCard
+                icon={<TrendingUp size={18} color={colors.accent} strokeWidth={2} />}
+                label="Ativos"
+                value={stats.active}
+                colors={colors}
+              />
+              <StatCard
+                icon={<PauseCircle size={18} color={colors.text.muted} strokeWidth={2} />}
+                label="Pausados"
+                value={stats.paused}
+                colors={colors}
+              />
+              <StatCard
+                icon={<CheckCircle size={18} color="#22c55e" strokeWidth={2} />}
+                label="Vendidos"
+                value={stats.sold}
+                colors={colors}
+              />
+            </HStack>
+            <Pressable
+              onPress={handleConversationsPress}
+              className="flex-row items-center px-4 py-2.5 rounded-xl"
+              style={{ backgroundColor: colors.accentMuted }}
             >
-              {featuredCars.map((car) => (
-                <FeaturedCarCard key={car.id} car={car} onPress={handleCarPress} />
+              <MessageCircle size={20} color={colors.accent} strokeWidth={2} />
+              <Text size="sm" className="font-semibold ml-2" style={{ color: colors.accent }}>
+                {conversationCount}
+              </Text>
+              <Text size="sm" className="text-typography-500 ml-1">conversas</Text>
+            </Pressable>
+          </HStack>
+
+          {/* Filtros por status */}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <HStack space="sm">
+              {STATUS_OPTIONS.map(({ value, label }) => (
+                <Pressable
+                  key={label}
+                  onPress={() => setStatusFilter(value)}
+                  className="px-4 py-2 rounded-xl"
+                  style={{
+                    backgroundColor:
+                      statusFilter === value ? colors.accent : colors.background.secondary,
+                  }}
+                >
+                  <Text
+                    size="sm"
+                    className="font-semibold"
+                    style={{ color: statusFilter === value ? colors.white : colors.text.secondary }}
+                  >
+                    {label}
+                  </Text>
+                </Pressable>
               ))}
-            </ScrollView>
-          </Box>
-        )}
+            </HStack>
+          </ScrollView>
+        </Box>
 
         {/* Meus anúncios */}
         <Box className="mb-6">
           <HStack className="justify-between items-center px-4 mb-3">
-            <Box>
-              <Text size="lg" className="text-typography-950 font-bold">
-                Meus anúncios
-              </Text>
-              <Text size="sm" className="text-typography-400">
-                {data?.meta?.total ?? 0} carros
-              </Text>
-            </Box>
-            <Pressable
-              onPress={() => router.push('/car/new')}
-              className="flex-row items-center px-4 py-2 rounded-xl"
-              style={{ backgroundColor: colors.accent }}
-            >
-              <Plus size={18} color={colors.white} strokeWidth={2} />
-              <Text size="sm" className="text-white font-bold ml-2">
-                Novo
-              </Text>
-            </Pressable>
+            <Text size="lg" className="text-typography-950 font-bold">
+              Meus anúncios
+            </Text>
+            <Text size="sm" className="text-typography-400">
+              {total} {total === 1 ? 'carro' : 'carros'}
+            </Text>
           </HStack>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, gap: CARD_GAP }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              paddingHorizontal: 16,
+              gap: CARD_GAP,
+            }}
+          >
             {cars.map((car, index) => (
               <View key={car.id} style={{ width: CARD_WIDTH }}>
                 <CarCard car={car} onPress={handleCarPress} index={index} showStatusBadge />
@@ -157,19 +220,80 @@ export function SellerHomeScreen() {
 
         {cars.length === 0 && (
           <Box className="items-center justify-center py-20">
-              <Text size="md" className="text-typography-400 text-center mb-4">
-                Você ainda não tem anúncios.
-              </Text>
+            <Text size="md" className="text-typography-400 text-center mb-4">
+              {searchQuery || statusFilter
+                ? 'Nenhum anúncio encontrado com esses filtros.'
+                : 'Você ainda não tem anúncios.'}
+            </Text>
+            {!searchQuery && !statusFilter && (
               <Pressable
-                onPress={() => router.push('/car/new')}
+                onPress={handleNewCarPress}
                 className="px-6 py-3 rounded-xl"
                 style={{ backgroundColor: colors.accent }}
               >
                 <Text className="text-white font-bold">Criar primeiro anúncio</Text>
               </Pressable>
-            </Box>
+            )}
+          </Box>
         )}
       </ScrollView>
+
+      {/* FAB */}
+      <Pressable
+        onPress={handleNewCarPress}
+        style={[styles.fab, { backgroundColor: colors.accent }]}
+      >
+        <Plus size={28} color="white" strokeWidth={2.5} />
+      </Pressable>
     </SafeAreaView>
   );
 }
+
+function StatCard({
+  icon,
+  label,
+  value,
+  colors,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: number;
+  colors: ReturnType<typeof useColors>;
+}) {
+  return (
+    <Box
+      className="px-3 py-2 rounded-xl"
+      style={{ backgroundColor: colors.background.secondary }}
+    >
+      <HStack space="xs" className="items-center">
+        {icon}
+        <VStack space="xs">
+          <Text size="xs" className="text-typography-500">
+            {label}
+          </Text>
+          <Text size="sm" className="font-bold" style={{ color: colors.text.primary }}>
+            {value}
+          </Text>
+        </VStack>
+      </HStack>
+    </Box>
+  );
+}
+
+const styles = StyleSheet.create({
+  fab: {
+    position: 'absolute',
+    bottom: 100,
+    right: 20,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+});
