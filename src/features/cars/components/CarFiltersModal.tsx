@@ -265,19 +265,17 @@ export function CarFiltersModal({
                     <Pressable
                       key={opt.label}
                       onPress={() => setStatus(opt.value)}
-                      className={`px-4 py-2 rounded-full ${
-                        status === opt.value
-                          ? 'bg-primary-500'
-                          : 'bg-background-100'
-                      }`}
+                      className="px-4 py-2 rounded-full"
+                      style={{
+                        backgroundColor:
+                          status === opt.value ? colors.accent : colors.background.tertiary,
+                        marginRight: 8,
+                        marginBottom: 8,
+                      }}
                     >
                       <Text
                         size="sm"
-                        className={
-                          status === opt.value
-                            ? 'text-typography-0 font-bold'
-                            : 'text-typography-600'
-                        }
+                        className={status === opt.value ? 'text-white font-bold' : 'text-typography-600'}
                       >
                         {opt.label}
                       </Text>

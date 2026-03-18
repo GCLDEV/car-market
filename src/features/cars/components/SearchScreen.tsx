@@ -1,27 +1,34 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, RefreshControl } from 'react-native';
+import { Dimensions, FlatList, RefreshControl, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
-import { Heading } from '@/shared/components/ui/heading';
 import { VStack } from '@/shared/components/ui/vstack';
-import { HStack } from '@/shared/components/ui/hstack';
-import { Input, InputField, InputSlot } from '@/shared/components/ui/input';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { ArrowLeft, Search, SlidersHorizontal } from 'lucide-react-native';
-import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
+import { Car, Search } from 'lucide-react-native';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useCars } from '../hooks/useCars';
 import { CarCard } from './CarCard';
 import { CarFiltersModal } from './CarFiltersModal';
+import { SearchActiveFilters } from './SearchActiveFilters';
+import { SearchHeader } from './SearchHeader';
 import { useColors } from '@/shared/theme';
-import type { Car } from '../types';
-import type { CarFilters } from '../types';
+import type { Car as CarType, CarFilters } from '../types';
 
 const SEARCH_DEBOUNCE_MS = 500;
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const CARD_GAP = 12;
+const CARD_WIDTH = (SCREEN_WIDTH - 32 - CARD_GAP) / 2;
+
+const QUICK_SUGGESTIONS = [
+  'SUV até R$100 mil',
+  'Compactos 2020+',
+  'Sedans econômicos',
+  'Hatch populares',
+];
 
 interface SearchScreenProps {
   showBackButton?: boolean;
@@ -38,36 +45,55 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   const { data, isLoading, isError, refetch, isRefetching } = useCars(filters);
 
   useEffect(() => {
-    const q = debouncedSearch || undefined;
     setFilters((prev) => ({
       ...prev,
-      search: q,
+      search: debouncedSearch || undefined,
       page: 1,
     }));
   }, [debouncedSearch]);
 
   const handleApplyFilters = useCallback((newFilters: CarFilters) => {
-    setFilters((prev) => ({ ...prev, ...newFilters }));
+    setFilters((prev) => ({ ...prev, ...newFilters, page: 1 }));
+  }, []);
+
+  const handleRemoveFilter = useCallback((key: keyof CarFilters) => {
+    setFilters((prev) => {
+      const next = { ...prev, page: 1 };
+      delete next[key];
+      return next;
+    });
+  }, []);
+
+  const handleClearFilters = useCallback(() => {
+    setFilters((prev) => ({
+      search: prev.search,
+      limit: 20,
+      page: 1,
+    }));
   }, []);
 
   const handleCarPress = useCallback(
-    (id: string) => {
-      router.push(`/car/${id}`);
-    },
+    (id: string) => router.push(`/car/${id}`),
     [router],
   );
 
+  const handleSuggestionPress = useCallback(
+    (text: string) => setSearchQuery(text),
+    [],
+  );
+
   const renderItem = useCallback(
-    ({ item, index }: { item: Car; index: number }) => (
-      <CarCard car={item} onPress={handleCarPress} index={index} />
+    ({ item, index }: { item: CarType; index: number }) => (
+      <View style={{ width: CARD_WIDTH }}>
+        <CarCard car={item} onPress={handleCarPress} index={index} showFavoriteButton />
+      </View>
     ),
     [handleCarPress],
   );
 
-  const keyExtractor = useCallback((item: Car) => item.id, []);
+  const keyExtractor = useCallback((item: CarType) => item.id, []);
 
   const activeFiltersCount = [
-    filters.search,
     filters.brand,
     filters.model,
     filters.yearMin,
@@ -80,10 +106,18 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   if (isLoading && !data) {
     return (
       <SafeAreaView className="flex-1 bg-background-0">
+        <SearchHeader
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onFiltersPress={() => setFiltersModalOpen(true)}
+          activeFiltersCount={activeFiltersCount}
+          showBackButton={showBackButton}
+          onBack={() => router.back()}
+        />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" color={colors.accent} />
           <Text size="sm" className="text-typography-400 mt-4">
-            Buscando...
+            Buscando anúncios...
           </Text>
         </Box>
       </SafeAreaView>
@@ -91,112 +125,113 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   }
 
   const cars = data?.data ?? [];
+  const total = data?.meta?.total ?? 0;
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Box className="flex-1">
-        {/* Header */}
-        <Animated.View entering={FadeInDown.duration(400)}>
-          <HStack className="items-center px-4 py-4 border-b border-outline-100">
-            {showBackButton ? (
-              <Pressable onPress={() => router.back()} className="p-2 mr-2">
-                <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-              </Pressable>
-            ) : (
-              <DrawerMenuButton />
-            )}
+      <SearchHeader
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onFiltersPress={() => setFiltersModalOpen(true)}
+        activeFiltersCount={activeFiltersCount}
+        showBackButton={showBackButton}
+        onBack={() => router.back()}
+      />
 
-            <Input
-              size="lg"
-              variant="outline"
-              className="flex-1 bg-background-50 border-outline-100 rounded-xl h-12"
-            >
-              <InputSlot className="pl-4">
-                <Search size={18} color={colors.text.muted} strokeWidth={1.8} />
-              </InputSlot>
-              <InputField
-                placeholder="Marca ou modelo"
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                returnKeyType="search"
-                className="text-typography-900 pl-3"
-                placeholderTextColor={colors.text.placeholder}
-              />
-            </Input>
+      <SearchActiveFilters
+        filters={filters}
+        onRemove={handleRemoveFilter}
+        onClearAll={handleClearFilters}
+      />
 
-            <Pressable
-              onPress={() => setFiltersModalOpen(true)}
-              className="ml-2 p-3 rounded-xl bg-background-50"
-            >
-              <HStack space="xs" className="items-center">
-                <SlidersHorizontal size={20} color={colors.accent} strokeWidth={1.8} />
-                {activeFiltersCount > 0 && (
-                  <Box
-                    className="rounded-full min-w-[20px] h-5 items-center justify-center px-1"
-                    style={{ backgroundColor: colors.accent }}
-                  >
-                    <Text size="xs" className="text-white font-bold">
-                      {activeFiltersCount}
-                    </Text>
-                  </Box>
-                )}
-              </HStack>
-            </Pressable>
-          </HStack>
-        </Animated.View>
-
-        {/* Results */}
-        {isError ? (
-          <Box className="flex-1 items-center justify-center px-8">
-            <Text size="md" className="text-error-500 text-center">
-              Erro ao buscar. Verifique sua conexão.
-            </Text>
-            <Pressable
-              onPress={() => refetch()}
-              className="mt-4 px-6 py-3 rounded-xl"
-              style={{ backgroundColor: colors.accent }}
-            >
-              <Text className="text-white font-bold">Tentar novamente</Text>
-            </Pressable>
+      {isError ? (
+        <Box className="flex-1 items-center justify-center px-8">
+          <Box
+            className="w-16 h-16 rounded-full items-center justify-center mb-4"
+            style={{ backgroundColor: colors.accentMuted }}
+          >
+            <Search size={32} color={colors.accent} strokeWidth={1.5} />
           </Box>
-        ) : (
-          <FlatList
-            data={cars}
-            renderItem={renderItem}
-            keyExtractor={keyExtractor}
-            contentContainerStyle={{ padding: 16, paddingBottom: 132 }}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl
-                refreshing={isRefetching && !isLoading}
-                onRefresh={refetch}
-                tintColor={colors.accent}
-              />
-            }
-            ListEmptyComponent={
-              <Box className="items-center justify-center py-20">
-                <Search size={48} color={colors.text.placeholder} strokeWidth={1.5} />
-                <Text size="md" className="text-typography-400 text-center mt-4">
+          <Text size="md" className="text-error-500 text-center font-medium">
+            Erro ao buscar
+          </Text>
+          <Text size="sm" className="text-typography-500 text-center mt-2">
+            Verifique sua conexão e tente novamente
+          </Text>
+          <Pressable
+            onPress={() => refetch()}
+            className="mt-6 px-6 py-3 rounded-xl"
+            style={{ backgroundColor: colors.accent }}
+          >
+            <Text className="text-white font-bold">Tentar novamente</Text>
+          </Pressable>
+        </Box>
+      ) : (
+        <FlatList
+          data={cars}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          numColumns={2}
+          columnWrapperStyle={{
+            paddingHorizontal: 16,
+            marginBottom: CARD_GAP,
+            justifyContent: 'space-between',
+          }}
+          contentContainerStyle={{ paddingBottom: 132, paddingTop: 16 }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching && !isLoading}
+              onRefresh={refetch}
+              tintColor={colors.accent}
+            />
+          }
+          ListHeaderComponent={
+            <Box className="px-4 mb-4">
+              <Text size="lg" className="text-typography-950 font-bold">
+                {total} {total === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}
+              </Text>
+            </Box>
+          }
+          ListEmptyComponent={
+            <Animated.View entering={FadeInUp.duration(400).springify()}>
+              <Box className="items-center justify-center py-16 px-8">
+                <Box
+                  className="w-20 h-20 rounded-full items-center justify-center mb-6"
+                  style={{ backgroundColor: colors.accentMuted }}
+                >
+                  <Car size={40} color={colors.text.placeholder} strokeWidth={1.5} />
+                </Box>
+                <Text size="lg" className="text-typography-950 font-bold text-center">
                   Nenhum carro encontrado
                 </Text>
                 <Text size="sm" className="text-typography-500 text-center mt-2">
-                  Tente ajustar os filtros
+                  Tente ajustar os filtros ou a busca
                 </Text>
+                <Box className="mt-8">
+                  <Text size="sm" className="text-typography-500 mb-3 text-center">
+                    Sugestões de busca
+                  </Text>
+                  <VStack space="sm">
+                    {QUICK_SUGGESTIONS.map((suggestion) => (
+                      <Pressable
+                        key={suggestion}
+                        onPress={() => handleSuggestionPress(suggestion)}
+                        className="py-3 px-4 rounded-xl"
+                        style={{ backgroundColor: colors.background.tertiary }}
+                      >
+                        <Text size="md" className="text-typography-700 font-medium">
+                          {suggestion}
+                        </Text>
+                      </Pressable>
+                    ))}
+                  </VStack>
+                </Box>
               </Box>
-            }
-            ListHeaderComponent={
-              <Box className="mb-4">
-                <Heading size="lg" className="text-typography-950">
-                  Resultados
-                </Heading>
-                <Text size="sm" className="text-typography-400">
-                  {data?.meta?.total ?? 0} carros encontrados
-                </Text>
-              </Box>
-            }
-          />
-        )}
-      </Box>
+            </Animated.View>
+          }
+        />
+      )}
 
       <CarFiltersModal
         visible={filtersModalOpen}

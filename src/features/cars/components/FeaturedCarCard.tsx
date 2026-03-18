@@ -4,12 +4,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
+import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useColors } from '@/shared/theme';
 import type { Car } from '../types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-export const FEATURED_CARD_WIDTH = SCREEN_WIDTH * 0.55;
+export const FEATURED_CARD_WIDTH = SCREEN_WIDTH * 0.72;
+const FEATURED_CARD_HEIGHT = 200;
 
 interface FeaturedCarCardProps {
   car: Car;
@@ -22,13 +24,18 @@ export function FeaturedCarCard({ car, onPress }: FeaturedCarCardProps) {
   return (
     <Pressable
       onPress={() => onPress(car.id)}
-      className="rounded-[14px] border-2 overflow-hidden mr-3 shadow-md"
+      className="rounded-2xl overflow-hidden mr-4"
       style={{
         width: FEATURED_CARD_WIDTH,
-        borderColor: colors.accent,
+        height: FEATURED_CARD_HEIGHT,
+        shadowColor: colors.black,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.15,
+        shadowRadius: 12,
+        elevation: 8,
       }}
     >
-      <Box className="h-40 rounded-xl overflow-hidden relative">
+      <Box className="flex-1 overflow-hidden relative">
         {car.imageUrl ? (
           <Image
             source={{ uri: getDisplayImageUrl(car.imageUrl) ?? car.imageUrl }}
@@ -36,37 +43,25 @@ export function FeaturedCarCard({ car, onPress }: FeaturedCarCardProps) {
             resizeMode="cover"
           />
         ) : (
-          <Box className="w-full h-full items-center justify-center bg-background-300">
+          <Box
+            className="w-full h-full items-center justify-center"
+            style={{ backgroundColor: colors.background.tertiary }}
+          >
             <Text size="sm" className="text-typography-500">
               Sem imagem
             </Text>
           </Box>
         )}
 
-        {/* Banner "Featured" - fita diagonal laranja */}
-        <Box className="absolute top-0 left-0 w-[100px] h-[100px] overflow-hidden">
-          <Box
-            className="absolute top-8 left-[-35px] w-[140px] h-8 justify-center items-center"
-            style={{
-              backgroundColor: colors.onboarding.orange,
-              transform: [{ rotate: '-45deg' }],
-            }}
-          >
-            <Text size="xs" className="text-white font-bold">
-              Featured
-            </Text>
-          </Box>
-        </Box>
-
-        {/* Overlay gradiente + título do anúncio */}
+        {/* Overlay gradiente */}
         <LinearGradient
-          colors={['transparent', 'rgba(0,0,0,0.7)']}
+          colors={['transparent', 'rgba(0,0,0,0.85)']}
           style={{
             position: 'absolute',
             bottom: 0,
             left: 0,
             right: 0,
-            height: 80,
+            height: 100,
             justifyContent: 'flex-end',
             paddingHorizontal: 16,
             paddingBottom: 16,
@@ -75,11 +70,29 @@ export function FeaturedCarCard({ car, onPress }: FeaturedCarCardProps) {
           <Text
             numberOfLines={2}
             size="md"
-            className="text-white font-semibold"
+            className="text-white font-bold"
           >
             {car.title}
           </Text>
+          <Box className="flex-row items-center mt-1" style={{ gap: 12 }}>
+            <Text size="xs" className="text-white/80">
+              {car.year} • {car.mileage.toLocaleString('pt-BR')} km
+            </Text>
+          </Box>
+          <Text size="lg" className="text-white font-bold mt-1" style={{ color: colors.accent }}>
+            {formatPrice(car.price)}
+          </Text>
         </LinearGradient>
+
+        {/* Badge Destaque */}
+        <Box
+          className="absolute top-3 left-3 px-2.5 py-1 rounded-lg"
+          style={{ backgroundColor: colors.accent }}
+        >
+          <Text size="xs" className="text-white font-bold">
+            Destaque
+          </Text>
+        </Box>
       </Box>
     </Pressable>
   );
