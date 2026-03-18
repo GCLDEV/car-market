@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { ScrollView, Alert } from 'react-native';
+import { ScrollView, Alert, RefreshControl } from 'react-native';
 import Animated, { FadeInDown, FadeIn, FadeInUp } from 'react-native-reanimated';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -42,7 +42,7 @@ export function CarDetailScreen({
   const isFavorite = useFavoritesStore((s) => (carId ? s.isFavorite(carId) : false));
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
   const queryClient = useQueryClient();
-  const { data: car, isLoading, isError, refetch } = useCar(carId);
+  const { data: car, isLoading, isError, refetch, isRefetching } = useCar(carId);
   const isOwner = car && user && car.userId === user.id;
 
   const pauseMutation = useMutation({
@@ -212,7 +212,17 @@ export function CarDetailScreen({
         />
       </Animated.View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 32 }}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefetching && !isLoading}
+            onRefresh={refetch}
+            tintColor={colors.accent}
+          />
+        }
+      >
         <Animated.View entering={anim.image}>
           <CarDetailImageGallery car={car} onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined} />
         </Animated.View>

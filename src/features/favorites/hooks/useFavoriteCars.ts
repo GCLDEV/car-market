@@ -23,5 +23,7 @@ export function useFavoriteCars() {
     cars,
     isLoading: queries.some((q) => q.isLoading),
     isError: queries.some((q) => q.isError),
+    refetch: () => Promise.all(queries.map((q) => q.refetch())),
+    isRefetching: queries.some((q) => q.isRefetching),
   };
 }

@@ -3,6 +3,7 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  RefreshControl,
   TextInput,
 } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -82,7 +83,7 @@ export function ChatScreen({
   const currentUserId = user?.id;
   const otherId = otherUserId ?? car?.user?.id;
 
-  const { data: messagesData, isLoading: messagesLoading } = useMessages(
+  const { data: messagesData, isLoading: messagesLoading, refetch: refetchMessages, isRefetching } = useMessages(
     currentUserId,
     otherId,
     carId
@@ -193,6 +194,13 @@ export function ChatScreen({
               paddingBottom: 8,
             }}
             showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefetching && !messagesLoading}
+                onRefresh={refetchMessages}
+                tintColor={colors.accent}
+              />
+            }
           />
         )}
 

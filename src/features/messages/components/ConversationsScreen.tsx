@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
@@ -75,7 +75,7 @@ export function ConversationsScreen({
   const router = useRouter();
   const colors = useColors();
   const user = useAuthStore((s) => s.user);
-  const { data: messages, isLoading, isError } = useConversations(user?.id);
+  const { data: messages, isLoading, isError, refetch, isRefetching } = useConversations(user?.id);
 
   const handleConversationPress = useCallback(
     (carId: string, otherUserId: string, otherUserName: string) => {
@@ -170,6 +170,13 @@ export function ConversationsScreen({
           keyExtractor={keyExtractor}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 132 }}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching && !isLoading}
+              onRefresh={refetch}
+              tintColor={colors.accent}
+            />
+          }
         />
       )}
     </SafeAreaView>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, Image } from 'react-native';
+import { ScrollView, Image, RefreshControl } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -22,7 +22,7 @@ interface BuyScreenProps {
 
 export function BuyScreen({ carId, onBack }: BuyScreenProps) {
   const colors = useColors();
-  const { data: car, isLoading, isError, refetch } = useCar(carId);
+  const { data: car, isLoading, isError, refetch, isRefetching } = useCar(carId);
 
   const handleConfirmPurchase = () => {
     // TODO: integrar Stripe API para pagamento
@@ -73,7 +73,16 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefetching && !isLoading}
+            onRefresh={refetch}
+            tintColor={colors.accent}
+          />
+        }
+      >
         {/* Header */}
         <Animated.View entering={anim.header}>
           <HStack className="items-center px-4 py-4 border-b border-outline-100">

@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { ScrollView, Image } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { ScrollView, Image, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
@@ -13,6 +13,7 @@ import { ArrowLeft, Mail, Phone, LogOut, Pencil, Sun, Moon, Smartphone } from 'l
 import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { DrawerMenuButton } from '@/shared/components/DrawerMenuButton';
 import { useAuthStore } from '@/features/auth/stores/authStore';
+import { authService } from '@/features/auth/services/authService';
 import { useThemeStore } from '@/features/theme/stores/themeStore';
 import type { ThemeMode } from '@/features/theme/stores/themeStore';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
@@ -40,7 +41,19 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
   const mode = useThemeStore((s) => s.mode);
   const setMode = useThemeStore((s) => s.setMode);
   const user = useAuthStore((s) => s.user);
+  const setUser = useAuthStore((s) => s.setUser);
   const logout = useAuthStore((s) => s.logout);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    try {
+      const { data } = await authService.me();
+      if (data?.data) setUser(data.data);
+    } finally {
+      setRefreshing(false);
+    }
+  }, [setUser]);
 
   const handleLogout = useCallback(() => {
     logout();
@@ -75,6 +88,13 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ padding: 24, paddingBottom: 132 }}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={colors.accent}
+          />
+        }
       >
         <Animated.View
           entering={FadeInUp.duration(400).delay(100).springify().damping(18)}

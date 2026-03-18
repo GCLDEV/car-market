@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
@@ -17,7 +17,7 @@ import { useColors } from '@/shared/theme';
 export function FavoritesScreen() {
   const router = useRouter();
   const colors = useColors();
-  const { cars, isLoading } = useFavoriteCars();
+  const { cars, isLoading, refetch, isRefetching } = useFavoriteCars();
 
   const handleCarPress = useCallback(
     (id: string) => {
@@ -89,6 +89,13 @@ export function FavoritesScreen() {
           keyExtractor={keyExtractor}
           contentContainerStyle={{ padding: 16, paddingBottom: 132 }}
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefetching && !isLoading}
+              onRefresh={refetch}
+              tintColor={colors.accent}
+            />
+          }
         />
       )}
     </SafeAreaView>

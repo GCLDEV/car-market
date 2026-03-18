@@ -33,17 +33,9 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   const [filters, setFilters] = useState<CarFilters>({ limit: 20 });
   const [searchQuery, setSearchQuery] = useState('');
   const [filtersModalOpen, setFiltersModalOpen] = useState(false);
-  const [manualRefreshing, setManualRefreshing] = useState(false);
-
   const debouncedSearch = useDebounce(searchQuery.trim(), SEARCH_DEBOUNCE_MS);
 
   const { data, isLoading, isError, refetch, isRefetching } = useCars(filters);
-
-  const handleRefresh = useCallback(async () => {
-    setManualRefreshing(true);
-    await refetch();
-    setManualRefreshing(false);
-  }, [refetch]);
 
   useEffect(() => {
     const q = debouncedSearch || undefined;
@@ -176,8 +168,8 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             showsVerticalScrollIndicator={false}
             refreshControl={
               <RefreshControl
-                refreshing={manualRefreshing && isRefetching}
-                onRefresh={handleRefresh}
+                refreshing={isRefetching && !isLoading}
+                onRefresh={refetch}
                 tintColor={colors.accent}
               />
             }
