@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -69,9 +68,7 @@ export function EditProfileScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-        <EditProfileHeader />
-      </Animated.View>
+      <EditProfileHeader />
 
       <KeyboardAvoidingView
         className="flex-1"
@@ -83,10 +80,7 @@ export function EditProfileScreen() {
           contentContainerStyle={{ paddingBottom: 40 }}
           keyboardShouldPersistTaps="handled"
         >
-          <Animated.View
-            entering={FadeInDown.duration(400).delay(50).springify().damping(18)}
-            style={{ alignItems: 'center', marginTop: 24, marginBottom: 28 }}
-          >
+          <Box style={{ alignItems: 'center', marginTop: 24, marginBottom: 28 }}>
             <Box className="relative">
               <ImageUpload
                 value={form.avatarUrl}
@@ -115,12 +109,9 @@ export function EditProfileScreen() {
             <Text size="xs" className="text-typography-500 mt-2">
               Toque para alterar a foto
             </Text>
-          </Animated.View>
+          </Box>
 
-          <Animated.View
-            entering={FadeInUp.duration(400).delay(100).springify().damping(18)}
-            style={{ marginHorizontal: 16 }}
-          >
+          <Box style={{ marginHorizontal: 16 }}>
             <Text size="sm" className="text-typography-500 font-medium mb-6 px-1">
               Informações pessoais
             </Text>
@@ -229,7 +220,7 @@ export function EditProfileScreen() {
                 </Text>
               )}
             </Pressable>
-          </Animated.View>
+          </Box>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

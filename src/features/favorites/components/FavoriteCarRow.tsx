@@ -1,6 +1,5 @@
 import React from 'react';
 import { Image } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -25,10 +24,7 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
   const toggleFavorite = useFavoritesStore((s) => s.toggleFavorite);
 
   return (
-    <Animated.View
-      entering={FadeInRight.duration(400).delay(index * 50).springify().damping(18)}
-    >
-      <Pressable
+    <Pressable
         onPress={() => onPress(car.id)}
         className="flex-row rounded-2xl overflow-hidden mb-4"
         style={{
@@ -101,6 +97,5 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
           <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
         </Box>
       </Pressable>
-    </Animated.View>
   );
 }

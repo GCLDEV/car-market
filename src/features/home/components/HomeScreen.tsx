@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import { RefreshControl, ScrollView, Dimensions, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -77,14 +76,9 @@ export function HomeScreen() {
   const featuredCars = cars.slice(0, 5);
   const recommendedCars = cars;
 
-  const headerEntering = FadeInDown.duration(500).springify().damping(18);
-  const contentEntering = FadeInUp.duration(400).delay(100).springify().damping(18);
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={headerEntering}>
-        <HomeHeader />
-      </Animated.View>
+      <HomeHeader />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -98,9 +92,7 @@ export function HomeScreen() {
         }
       >
         {/* Search bar - flutuando sobre o hero */}
-        <Animated.View entering={contentEntering}>
-          <HomeSearchBar onPress={handleSearchPress} />
-        </Animated.View>
+        <HomeSearchBar onPress={handleSearchPress} />
 
         {/* Quick links */}
         <Box className="mt-6 mb-2">

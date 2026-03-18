@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -61,8 +60,7 @@ export function SearchActiveFilters({
   if (entries.length === 0) return null;
 
   return (
-    <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
-      <Box
+    <Box
         className="px-4 py-3"
         style={{
           backgroundColor: colors.background.secondary,
@@ -107,6 +105,5 @@ export function SearchActiveFilters({
           </Pressable>
         </ScrollView>
       </Box>
-    </Animated.View>
   );
 }

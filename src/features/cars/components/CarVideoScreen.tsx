@@ -1,6 +1,5 @@
 import React from 'react';
 import { Image, RefreshControl, ScrollView } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -62,17 +61,9 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
 
   const imageUrl = car.imageUrl ? getDisplayImageUrl(car.imageUrl) ?? car.imageUrl : null;
 
-  const anim = {
-    header: FadeInDown.duration(400).springify().damping(18),
-    player: FadeInUp.duration(450).delay(80).springify().damping(18),
-    cta: FadeInUp.duration(450).delay(150).springify().damping(18),
-  };
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={anim.header}>
-        <CarVideoHeader onBack={onBack} onShare={onShare} />
-      </Animated.View>
+      <CarVideoHeader onBack={onBack} onShare={onShare} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -85,8 +76,7 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
           />
         }
       >
-        <Animated.View entering={anim.player}>
-          <Box className="px-4 pt-6">
+        <Box className="px-4 pt-6">
             <Box
               className="rounded-2xl overflow-hidden"
               style={{
@@ -146,10 +136,9 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
                 </HStack>
               </Box>
             </Box>
-          </Box>
-        </Animated.View>
+        </Box>
 
-        <Animated.View entering={anim.cta} style={{ paddingHorizontal: 16, marginTop: 24 }}>
+        <Box style={{ paddingHorizontal: 16, marginTop: 24 }}>
           <Pressable
             onPress={() => onBuy(car.id)}
             className="py-4 rounded-2xl items-center justify-center overflow-hidden"
@@ -166,7 +155,7 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
               Comprar agora
             </Text>
           </Pressable>
-        </Animated.View>
+        </Box>
       </ScrollView>
     </SafeAreaView>
   );

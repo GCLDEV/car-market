@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, Alert } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -117,17 +116,13 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-        <StackScreenHeader title="Editar anúncio" />
-      </Animated.View>
+      <StackScreenHeader title="Editar anúncio" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
       >
-        <Animated.View
-          entering={FadeInUp.duration(400).delay(100).springify().damping(18)}
-        >
+        <Box>
           <VStack space="md">
             <Input size="lg" variant="outline" className="rounded-xl">
               <InputField
@@ -243,7 +238,7 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
               </Text>
             )}
           </VStack>
-        </Animated.View>
+        </Box>
       </ScrollView>
     </SafeAreaView>
   );

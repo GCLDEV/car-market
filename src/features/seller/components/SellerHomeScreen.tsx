@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import { RefreshControl, ScrollView, Dimensions, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -91,17 +90,10 @@ export function SellerHomeScreen() {
   const cars = data?.data ?? [];
   const featuredCars = cars.slice(0, 5);
 
-  const headerEntering = FadeInDown.duration(500).springify().damping(18);
-  const listHeaderEntering = FadeInUp.duration(400).delay(150).springify().damping(18);
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={headerEntering}>
-        <HomeHeader />
-      </Animated.View>
-      <Animated.View entering={listHeaderEntering}>
-        <HomeSearchBar onPress={handleSearchPress} />
-      </Animated.View>
+      <HomeHeader />
+      <HomeSearchBar onPress={handleSearchPress} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -164,8 +156,7 @@ export function SellerHomeScreen() {
         </Box>
 
         {cars.length === 0 && (
-          <Animated.View entering={FadeInUp.duration(400).springify()}>
-            <Box className="items-center justify-center py-20">
+          <Box className="items-center justify-center py-20">
               <Text size="md" className="text-typography-400 text-center mb-4">
                 Você ainda não tem anúncios.
               </Text>
@@ -177,7 +168,6 @@ export function SellerHomeScreen() {
                 <Text className="text-white font-bold">Criar primeiro anúncio</Text>
               </Pressable>
             </Box>
-          </Animated.View>
         )}
       </ScrollView>
     </SafeAreaView>

@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { ScrollView, RefreshControl, View, Image } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -64,13 +63,11 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
-        {inTabLayout ? (
-          <ProfileHeader />
-        ) : (
-          <StackScreenHeader title="Meu perfil" />
-        )}
-      </Animated.View>
+      {inTabLayout ? (
+        <ProfileHeader />
+      ) : (
+        <StackScreenHeader title="Meu perfil" />
+      )}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -85,10 +82,7 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
       >
         {/* Perfil compacto quando em stack */}
         {!inTabLayout && user && (
-          <Animated.View
-            entering={FadeInUp.duration(400).delay(50).springify().damping(18)}
-            style={{ marginHorizontal: 16, marginBottom: 20 }}
-          >
+          <Box style={{ marginHorizontal: 16, marginBottom: 20 }}>
             <HStack
               space="md"
               className="items-center p-4 rounded-2xl"
@@ -123,13 +117,10 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
                 </Text>
               </VStack>
             </HStack>
-          </Animated.View>
+          </Box>
         )}
 
-        <Animated.View
-          entering={FadeInUp.duration(400).delay(inTabLayout ? 80 : 120).springify().damping(18)}
-          style={{ marginHorizontal: 16, marginTop: inTabLayout ? 0 : 0 }}
-        >
+        <Box style={{ marginHorizontal: 16, marginTop: 0 }}>
           {/* Card de configurações */}
           <Box
             className="rounded-3xl overflow-hidden"
@@ -264,7 +255,7 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
               Sair da conta
             </Text>
           </Pressable>
-        </Animated.View>
+        </Box>
       </ScrollView>
     </SafeAreaView>
   );

@@ -6,7 +6,6 @@ import {
   RefreshControl,
   TextInput,
 } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -152,11 +151,6 @@ export function ChatScreen({
     );
   }
 
-  const anim = {
-    header: FadeInDown.duration(400).springify().damping(18),
-    input: FadeInUp.duration(400).springify().damping(18),
-  };
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <KeyboardAvoidingView
@@ -164,13 +158,11 @@ export function ChatScreen({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
-        <Animated.View entering={anim.header}>
-          <ChatHeader
+        <ChatHeader
             title={displayName}
             subtitle={carTitle}
             onBack={onBack}
           />
-        </Animated.View>
 
         {messagesLoading ? (
           <Box className="flex-1 items-center justify-center">
@@ -217,8 +209,7 @@ export function ChatScreen({
           />
         )}
 
-        <Animated.View entering={anim.input}>
-          <Box
+        <Box
             className="px-4 py-3"
             style={{
               borderTopWidth: 1,
@@ -264,7 +255,6 @@ export function ChatScreen({
               </Pressable>
             </HStack>
           </Box>
-        </Animated.View>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

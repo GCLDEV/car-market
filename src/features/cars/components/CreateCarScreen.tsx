@@ -1,8 +1,8 @@
 import React, { useState, useCallback } from 'react';
+import { Box } from '@/shared/components/ui/box';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Text } from '@/shared/components/ui/text';
 import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -104,14 +104,9 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-        <StackScreenHeader title="Novo anúncio" />
-      </Animated.View>
+      <StackScreenHeader title="Novo anúncio" />
 
-      <Animated.View
-        entering={FadeInUp.duration(400).delay(100).springify().damping(18)}
-        className="flex-1"
-      >
+      <Box className="flex-1">
         <CreateCarForm
           form={form}
           onChange={handleChange}
@@ -119,7 +114,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
           isSubmitting={createMutation.isPending}
           isValid={!!isValid}
         />
-      </Animated.View>
+      </Box>
 
       {createMutation.isError && (
         <Text size="sm" className="text-error-500 text-center px-4 py-2">

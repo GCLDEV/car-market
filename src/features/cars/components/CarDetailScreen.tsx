@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import { ScrollView, Alert, RefreshControl } from 'react-native';
-import Animated, { FadeInDown, FadeIn, FadeInUp } from 'react-native-reanimated';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
@@ -120,12 +119,6 @@ export function CarDetailScreen({
     );
   }
 
-  const anim = {
-    header: FadeInDown.duration(400).springify().damping(18),
-    image: FadeIn.duration(500).delay(80),
-    info: FadeInUp.duration(450).delay(150).springify().damping(18),
-  };
-
   const ownerActions = isOwner ? (
     <VStack space="sm">
       {onEdit && (
@@ -229,8 +222,7 @@ export function CarDetailScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={anim.header}>
-        <CarDetailHeader
+      <CarDetailHeader
           title={car.title}
           price={car.price}
           onBack={onBack}
@@ -238,7 +230,6 @@ export function CarDetailScreen({
           onShare={() => {}}
           isFavorite={isFavorite}
         />
-      </Animated.View>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -251,12 +242,9 @@ export function CarDetailScreen({
           />
         }
       >
-        <Animated.View entering={anim.image}>
-          <CarDetailImageGallery car={car} onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined} />
-        </Animated.View>
+        <CarDetailImageGallery car={car} onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined} />
 
-        <Animated.View entering={anim.info}>
-          <CarDetailInfoCard
+        <CarDetailInfoCard
             car={car}
             onBuy={isOwner ? undefined : () => onBuy(car.id)}
             onContactDealer={!isOwner ? () => onChat(car.id) : undefined}
@@ -264,7 +252,6 @@ export function CarDetailScreen({
             onEmiLoan={() => onBuy(car.id)}
             renderActions={ownerActions}
           />
-        </Animated.View>
       </ScrollView>
     </SafeAreaView>
   );

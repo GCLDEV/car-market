@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import { ScrollView } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -52,21 +51,18 @@ export function HomeQuickLinks() {
       {QUICK_LINKS.map((item, index) => {
         const Icon = item.icon;
         return (
-          <Animated.View
+          <Pressable
             key={item.id}
-            entering={FadeInRight.duration(400).delay(index * 80).springify().damping(18)}
-            style={{ marginRight: index < QUICK_LINKS.length - 1 ? 12 : 0 }}
+            onPress={() => handlePress(item.route)}
+            className="rounded-2xl overflow-hidden"
+            style={{
+              marginRight: index < QUICK_LINKS.length - 1 ? 12 : 0,
+              width: 112,
+              backgroundColor: colors.background.secondary,
+              borderWidth: 1,
+              borderColor: colors.background.tertiary,
+            }}
           >
-            <Pressable
-              onPress={() => handlePress(item.route)}
-              className="rounded-2xl overflow-hidden"
-              style={{
-                width: 112,
-                backgroundColor: colors.background.secondary,
-                borderWidth: 1,
-                borderColor: colors.background.tertiary,
-              }}
-            >
               <Box className="p-4">
                 <Box
                   className="w-12 h-12 rounded-2xl items-center justify-center mb-3"
@@ -82,7 +78,6 @@ export function HomeQuickLinks() {
                 </Text>
               </Box>
             </Pressable>
-          </Animated.View>
         );
       })}
     </ScrollView>

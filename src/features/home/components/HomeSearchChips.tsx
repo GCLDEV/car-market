@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import { ScrollView } from 'react-native';
-import Animated, { FadeInUp } from 'react-native-reanimated';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Text } from '@/shared/components/ui/text';
 import { useRouter } from 'expo-router';
@@ -39,25 +38,21 @@ export function HomeSearchChips({ onSearch }: HomeSearchChipsProps) {
       contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 4 }}
     >
       {SUGGESTIONS.map((item, index) => (
-        <Animated.View
+        <Pressable
           key={item.id}
-          entering={FadeInUp.duration(350).delay(index * 60).springify().damping(18)}
-          style={{ marginRight: index < SUGGESTIONS.length - 1 ? 8 : 0 }}
+          onPress={() => handlePress(item.label)}
+          className="rounded-full px-5 py-3"
+          style={{
+            marginRight: index < SUGGESTIONS.length - 1 ? 8 : 0,
+            backgroundColor: colors.background.secondary,
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+          }}
         >
-          <Pressable
-            onPress={() => handlePress(item.label)}
-            className="rounded-full px-5 py-3"
-            style={{
-              backgroundColor: colors.background.secondary,
-              borderWidth: 1,
-              borderColor: colors.background.tertiary,
-            }}
-          >
             <Text size="sm" className="text-typography-700 font-semibold">
               {item.label}
             </Text>
           </Pressable>
-        </Animated.View>
       ))}
     </ScrollView>
   );

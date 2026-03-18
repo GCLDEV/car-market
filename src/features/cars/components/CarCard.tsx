@@ -1,6 +1,5 @@
 import React from 'react';
 import { Image, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -43,8 +42,7 @@ export const CarCard = React.memo(function CarCard({
   const showBadge = showStatusBadge && statusLabel && car.status !== 'ACTIVE';
 
   return (
-    <Animated.View entering={FadeInDown.duration(450).delay(index * 80).springify().damping(18)}>
-      <View className="relative">
+    <View className="relative">
         <Pressable onPress={() => onPress(car.id)}>
           <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
             <Box className="h-40 bg-background-200 items-center justify-center relative">
@@ -104,6 +102,5 @@ export const CarCard = React.memo(function CarCard({
           </Pressable>
         )}
       </View>
-    </Animated.View>
   );
 });

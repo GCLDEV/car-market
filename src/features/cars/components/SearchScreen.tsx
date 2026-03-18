@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Dimensions, FlatList, RefreshControl, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -129,8 +128,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
-        <SearchHeader
+      <SearchHeader
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onFiltersPress={() => setFiltersModalOpen(true)}
@@ -138,7 +136,6 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           showBackButton={showBackButton}
           onBack={() => router.back()}
         />
-      </Animated.View>
 
       <SearchActiveFilters
         filters={filters}
@@ -147,10 +144,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
       />
 
       {isError ? (
-        <Animated.View
-          entering={FadeInUp.duration(400).springify().damping(18)}
-          className="flex-1 items-center justify-center px-10"
-        >
+        <Box className="flex-1 items-center justify-center px-10">
           <Box
             className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
             style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)' }}
@@ -177,7 +171,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
-        </Animated.View>
+        </Box>
       ) : (
         <FlatList
           data={cars}
@@ -206,8 +200,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             </Box>
           }
           ListEmptyComponent={
-            <Animated.View entering={FadeInUp.duration(400).springify().damping(18)}>
-              <Box className="items-center justify-center py-16 px-8">
+            <Box className="items-center justify-center py-16 px-8">
                 <Box
                   className="w-24 h-24 rounded-3xl items-center justify-center mb-6"
                   style={{ backgroundColor: colors.accentMuted }}
@@ -244,7 +237,6 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
                   </VStack>
                 </Box>
               </Box>
-            </Animated.View>
           }
         />
       )}

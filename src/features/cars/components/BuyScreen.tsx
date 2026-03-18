@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, Image, RefreshControl } from 'react-native';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -78,19 +77,9 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
 
   const seller = car.user;
 
-  const anim = {
-    header: FadeInDown.duration(400).springify().damping(18),
-    summary: FadeInUp.duration(450).delay(80).springify().damping(18),
-    seller: FadeInUp.duration(450).delay(160).springify().damping(18),
-    payment: FadeInUp.duration(450).delay(240).springify().damping(18),
-    button: FadeInUp.duration(450).delay(320).springify().damping(18),
-  };
-
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={anim.header}>
-        <BuyHeader onBack={onBack} />
-      </Animated.View>
+      <BuyHeader onBack={onBack} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -104,8 +93,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
         }
       >
         {/* Resumo do veículo */}
-        <Animated.View entering={anim.summary}>
-          <Box className="px-4 pt-6">
+        <Box className="px-4 pt-6">
             <Text size="xs" className="text-typography-500 uppercase tracking-wide mb-3 px-1">
               Resumo da compra
             </Text>
@@ -146,10 +134,8 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               </VStack>
             </Box>
           </Box>
-        </Animated.View>
 
         {/* Vendedor */}
-        <Animated.View entering={anim.seller}>
           <Box className="px-4 pt-4">
             <HStack
               space="sm"
@@ -176,11 +162,9 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               </VStack>
             </HStack>
           </Box>
-        </Animated.View>
 
         {/* Info pagamento */}
-        <Animated.View entering={anim.payment}>
-          <Box className="px-4 pt-4">
+        <Box className="px-4 pt-4">
             <Box
               className="p-4 rounded-2xl"
               style={{
@@ -205,11 +189,9 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               </Text>
             </Box>
           </Box>
-        </Animated.View>
 
         {/* Botão confirmar */}
-        <Animated.View entering={anim.button}>
-          <Box className="px-4 pt-6 pb-8">
+        <Box className="px-4 pt-6 pb-8">
             <Pressable
               onPress={handleConfirmPurchase}
               className="py-4 rounded-2xl items-center flex-row justify-center overflow-hidden"
@@ -231,7 +213,6 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
               O vendedor será notificado e entrará em contato para finalizar.
             </Text>
           </Box>
-        </Animated.View>
       </ScrollView>
     </SafeAreaView>
   );

@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -53,9 +52,7 @@ export function FavoritesScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
-        <FavoritesHeader count={cars.length} />
-      </Animated.View>
+      <FavoritesHeader count={cars.length} />
 
       {isError && cars.length === 0 ? (
         <Box className="flex-1 items-center justify-center px-8">
@@ -80,10 +77,7 @@ export function FavoritesScreen() {
           </Pressable>
         </Box>
       ) : cars.length === 0 ? (
-        <Animated.View
-          entering={FadeInUp.duration(400).springify().damping(18)}
-          className="flex-1 items-center justify-center px-10"
-        >
+        <Box className="flex-1 items-center justify-center px-10">
           <Box
             className="w-28 h-28 rounded-3xl items-center justify-center mb-6"
             style={{ backgroundColor: colors.accentMuted }}
@@ -113,7 +107,7 @@ export function FavoritesScreen() {
               Explorar anúncios
             </Text>
           </Pressable>
-        </Animated.View>
+        </Box>
       ) : (
         <FlatList
           data={cars}

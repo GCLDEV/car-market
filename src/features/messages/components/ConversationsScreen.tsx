@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -57,10 +56,7 @@ function ConversationItem({
   })();
 
   return (
-    <Animated.View
-      entering={FadeInUp.duration(400).delay(index * 50).springify().damping(18)}
-    >
-      <Pressable
+    <Pressable
         onPress={onPress}
         className="flex-row rounded-2xl overflow-hidden mb-4 mx-4"
         style={{
@@ -106,7 +102,6 @@ function ConversationItem({
           <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
         </Box>
       </Pressable>
-    </Animated.View>
   );
 }
 
@@ -184,19 +179,14 @@ export function ConversationsScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-        <ConversationsHeader
-          count={list.length}
-          showBackButton={showBackButton}
-          onBack={onBack}
-        />
-      </Animated.View>
+      <ConversationsHeader
+        count={list.length}
+        showBackButton={showBackButton}
+        onBack={onBack}
+      />
 
       {list.length === 0 ? (
-        <Animated.View
-          entering={FadeInUp.duration(400).springify().damping(18)}
-          className="flex-1 items-center justify-center px-10"
-        >
+        <Box className="flex-1 items-center justify-center px-10">
           <Box
             className="w-28 h-28 rounded-3xl items-center justify-center mb-6"
             style={{ backgroundColor: colors.accentMuted }}
@@ -209,7 +199,7 @@ export function ConversationsScreen({
           <Text size="sm" className="text-typography-500 text-center mt-3">
             Quando você enviar ou receber mensagens sobre anúncios, elas aparecerão aqui
           </Text>
-        </Animated.View>
+        </Box>
       ) : (
         <FlatList
           data={list}
