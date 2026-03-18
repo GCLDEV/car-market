@@ -13,11 +13,13 @@ import { CarCard } from '@/features/cars/components/CarCard';
 import { FeaturedCarCard } from '@/features/cars/components/FeaturedCarCard';
 import { HomeHeader } from '@/features/home/components/HomeHeader';
 import { HomeSearchBar } from '@/features/home/components/HomeSearchBar';
+import { HomeQuickLinks } from '@/features/home/components/HomeQuickLinks';
+import { HomeSearchChips } from '@/features/home/components/HomeSearchChips';
 import { useColors } from '@/shared/theme';
 import type { Car } from '@/features/cars/types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const CARD_GAP = 8;
+const CARD_GAP = 12;
 const CARD_WIDTH = (SCREEN_WIDTH - 32 - CARD_GAP) / 2;
 
 export function HomeScreen() {
@@ -35,7 +37,6 @@ export function HomeScreen() {
   const handleSearchPress = useCallback(() => {
     router.push('/(drawer)/(tabs)/search');
   }, [router]);
-
 
   if (isLoading) {
     return (
@@ -78,15 +79,12 @@ export function HomeScreen() {
   const recommendedCars = cars;
 
   const headerEntering = FadeInDown.duration(500).springify().damping(18);
-  const listHeaderEntering = FadeInUp.duration(400).delay(150).springify().damping(18);
+  const contentEntering = FadeInUp.duration(400).delay(100).springify().damping(18);
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={headerEntering}>
         <HomeHeader />
-      </Animated.View>
-      <Animated.View entering={listHeaderEntering}>
-        <HomeSearchBar onPress={handleSearchPress} />
       </Animated.View>
 
       <ScrollView
@@ -100,12 +98,35 @@ export function HomeScreen() {
           />
         }
       >
-        {/* Featured */}
+        {/* Search bar */}
+        <Animated.View entering={contentEntering}>
+          <HomeSearchBar onPress={handleSearchPress} />
+        </Animated.View>
+
+        {/* Quick links - Comprar, Vender, Favoritos */}
+        <Box className="mb-6">
+          <HomeQuickLinks />
+        </Box>
+
+        {/* Search suggestions chips */}
+        <Box className="mb-6">
+          <Text size="sm" className="text-typography-500 font-medium px-4 mb-3">
+            Busque por
+          </Text>
+          <HomeSearchChips />
+        </Box>
+
+        {/* Destaques - carrossel */}
         {featuredCars.length > 0 && (
-          <Box className="mb-6">
-            <Text size="lg" className="text-typography-950 font-bold px-4 mb-3">
-              Destaques
-            </Text>
+          <Box className="mb-8">
+            <HStack className="justify-between items-center px-4 mb-4">
+              <Text size="lg" className="text-typography-950 font-bold">
+                Destaques
+              </Text>
+              <Text size="sm" className="text-typography-500">
+                {featuredCars.length} anúncios
+              </Text>
+            </HStack>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -118,9 +139,9 @@ export function HomeScreen() {
           </Box>
         )}
 
-        {/* Recommended */}
+        {/* Recomendados - grid */}
         <Box className="mb-6">
-          <HStack className="justify-between items-center px-4 mb-3">
+          <HStack className="justify-between items-center px-4 mb-4">
             <Text size="lg" className="text-typography-950 font-bold">
               Recomendados
             </Text>
