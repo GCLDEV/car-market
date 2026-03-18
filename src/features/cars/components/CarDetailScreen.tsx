@@ -1,21 +1,20 @@
 import React, { useCallback } from 'react';
 import { ScrollView, Alert, RefreshControl } from 'react-native';
 import Animated, { FadeInDown, FadeIn, FadeInUp } from 'react-native-reanimated';
-import { HStack } from '@/shared/components/ui/hstack';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { Text } from '@/shared/components/ui/text';
 import { Box } from '@/shared/components/ui/box';
-import { Pencil, Pause, Play, Trash2, MessageCircle, Share2, Heart, Bell } from 'lucide-react-native';
+import { Pencil, Pause, Play, Trash2, MessageCircle } from 'lucide-react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { carsService } from '../services/carsService';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useFavoritesStore } from '@/features/favorites/stores/favoritesStore';
 import { useCar } from '../hooks/useCar';
 import { useColors } from '@/shared/theme';
-import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
+import { CarDetailHeader } from './CarDetailHeader';
 import { CarDetailImageGallery } from './CarDetailImageGallery';
 import { CarDetailInfoCard } from './CarDetailInfoCard';
 
@@ -132,10 +131,15 @@ export function CarDetailScreen({
       {onEdit && (
         <Pressable
           onPress={() => onEdit(car.id)}
-          className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+          className="py-3.5 rounded-2xl items-center flex-row justify-center"
+          style={{
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+            backgroundColor: colors.accentMuted,
+          }}
         >
           <Pencil size={20} color={colors.accent} strokeWidth={2} />
-          <Text size="md" className="text-typography-600 font-bold ml-2">
+          <Text size="md" className="font-bold ml-2" style={{ color: colors.accent }}>
             Editar anúncio
           </Text>
         </Pressable>
@@ -146,19 +150,24 @@ export function CarDetailScreen({
             car.status === 'ACTIVE' ? pauseMutation.mutate() : activateMutation.mutate()
           }
           disabled={pauseMutation.isPending || activateMutation.isPending}
-          className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+          className="py-3.5 rounded-2xl items-center flex-row justify-center"
+          style={{
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+            backgroundColor: colors.accentMuted,
+          }}
         >
           {car.status === 'ACTIVE' ? (
             <>
               <Pause size={20} color={colors.accent} strokeWidth={2} />
-              <Text size="md" className="text-typography-600 font-bold ml-2">
+              <Text size="md" className="font-bold ml-2" style={{ color: colors.accent }}>
                 Pausar anúncio
               </Text>
             </>
           ) : (
             <>
               <Play size={20} color={colors.accent} strokeWidth={2} />
-              <Text size="md" className="text-typography-600 font-bold ml-2">
+              <Text size="md" className="font-bold ml-2" style={{ color: colors.accent }}>
                 Ativar anúncio
               </Text>
             </>
@@ -169,8 +178,15 @@ export function CarDetailScreen({
         <Pressable
           onPress={() => markSoldMutation.mutate()}
           disabled={markSoldMutation.isPending}
-          className="py-3 rounded-xl items-center justify-center"
-          style={{ backgroundColor: colors.success }}
+          className="py-3.5 rounded-2xl items-center justify-center"
+          style={{
+            backgroundColor: colors.success,
+            shadowColor: colors.success,
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.25,
+            shadowRadius: 6,
+            elevation: 4,
+          }}
         >
           <Text size="md" className="text-white font-bold">
             Marcar como vendido
@@ -180,7 +196,12 @@ export function CarDetailScreen({
       <Pressable
         onPress={handleDelete}
         disabled={deleteMutation.isPending}
-        className="py-3 rounded-xl items-center flex-row justify-center border border-error-500"
+        className="py-3.5 rounded-2xl items-center flex-row justify-center"
+        style={{
+          borderWidth: 1,
+          borderColor: 'rgba(239, 68, 68, 0.4)',
+          backgroundColor: 'rgba(239, 68, 68, 0.08)',
+        }}
       >
         <Trash2 size={20} color={colors.error} strokeWidth={2} />
         <Text size="md" className="text-error-500 font-bold ml-2">
@@ -190,10 +211,15 @@ export function CarDetailScreen({
       {onConversations && (
         <Pressable
           onPress={onConversations}
-          className="py-3 rounded-xl items-center flex-row justify-center border border-outline-200"
+          className="py-3.5 rounded-2xl items-center flex-row justify-center"
+          style={{
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+            backgroundColor: colors.accentMuted,
+          }}
         >
           <MessageCircle size={20} color={colors.accent} strokeWidth={2} />
-          <Text size="md" className="text-typography-600 font-bold ml-2">
+          <Text size="md" className="font-bold ml-2" style={{ color: colors.accent }}>
             Ver conversas
           </Text>
         </Pressable>
@@ -204,28 +230,13 @@ export function CarDetailScreen({
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={anim.header}>
-        <StackScreenHeader
+        <CarDetailHeader
           title={car.title}
-          rightSlot={
-            <HStack space="xs" className="items-center">
-              {carId && (
-                <Pressable onPress={() => toggleFavorite(carId)} className="p-2">
-                  <Heart
-                    size={22}
-                    color={isFavorite ? colors.error : colors.text.secondary}
-                    strokeWidth={2}
-                    fill={isFavorite ? colors.error : 'transparent'}
-                  />
-                </Pressable>
-              )}
-              <Pressable onPress={() => {}} className="p-2">
-                <Share2 size={22} color={colors.text.secondary} strokeWidth={2} />
-              </Pressable>
-              <Pressable onPress={() => {}} className="p-2">
-                <Bell size={22} color={colors.text.secondary} strokeWidth={2} />
-              </Pressable>
-            </HStack>
-          }
+          price={car.price}
+          onBack={onBack}
+          onFavorite={carId ? () => toggleFavorite(carId) : undefined}
+          onShare={() => {}}
+          isFavorite={isFavorite}
         />
       </Animated.View>
 
