@@ -14,7 +14,15 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { VStack } from '@/shared/components/ui/vstack';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { Plus, MessageCircle, TrendingUp, PauseCircle, CheckCircle } from 'lucide-react-native';
+import {
+  Plus,
+  MessageCircle,
+  TrendingUp,
+  PauseCircle,
+  CheckCircle,
+  LayoutGrid,
+  BarChart3,
+} from 'lucide-react-native';
 import { SellerHeader } from './SellerHeader';
 import { SellerSearchBar } from './SellerSearchBar';
 import { useAuthStore } from '@/features/auth/stores/authStore';
@@ -25,8 +33,9 @@ import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useColors } from '@/shared/theme';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const CARD_GAP = 8;
-const CARD_WIDTH = (SCREEN_WIDTH - 32 - CARD_GAP) / 2;
+const PADDING_H = 20;
+const CARD_GAP = 12;
+const CARD_WIDTH = (SCREEN_WIDTH - PADDING_H * 2 - CARD_GAP) / 2;
 const SEARCH_DEBOUNCE_MS = 400;
 
 const STATUS_OPTIONS: { value: 'ACTIVE' | 'PAUSED' | 'SOLD' | undefined; label: string }[] = [
@@ -99,13 +108,34 @@ export function SellerHomeScreen() {
         <SellerHeader />
         <SellerSearchBar value={searchQuery} onChangeText={setSearchQuery} />
         <Box className="flex-1 items-center justify-center px-8">
-          <Text size="md" className="text-error-500 text-center">
-            Erro ao carregar. Verifique sua conexão.
+          <Box
+            className="w-16 h-16 rounded-2xl items-center justify-center mb-4"
+            style={{
+              backgroundColor: 'rgba(239, 68, 68, 0.12)',
+              borderWidth: 1,
+              borderColor: 'rgba(239, 68, 68, 0.2)',
+            }}
+          >
+            <BarChart3 size={32} color={colors.error} strokeWidth={1.5} />
+          </Box>
+          <Text size="lg" className="text-typography-950 font-bold text-center">
+            Erro ao carregar
+          </Text>
+          <Text size="sm" className="text-typography-500 text-center mt-2">
+            Verifique sua conexão e tente novamente
           </Text>
           <Pressable
             onPress={() => refetch()}
-            className="mt-4 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: colors.accent }}
+            style={({ pressed }) => ({
+              marginTop: 24,
+              paddingHorizontal: 24,
+              paddingVertical: 14,
+              borderRadius: 20,
+              backgroundColor: colors.accent,
+              borderWidth: 1,
+              borderColor: colors.accent,
+              opacity: pressed ? 0.95 : 1,
+            })}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -130,33 +160,72 @@ export function SellerHomeScreen() {
           />
         }
       >
-        {/* Stats e quick actions */}
-        <Box className="px-4 mt-4 mb-4">
-          <HStack className="justify-between items-center mb-4">
-            <HStack space="md">
-              <StatCard
-                icon={<TrendingUp size={18} color={colors.accent} strokeWidth={2} />}
-                label="Ativos"
-                value={stats.active}
-                colors={colors}
-              />
-              <StatCard
-                icon={<PauseCircle size={18} color={colors.text.muted} strokeWidth={2} />}
-                label="Pausados"
-                value={stats.paused}
-                colors={colors}
-              />
-              <StatCard
-                icon={<CheckCircle size={18} color="#22c55e" strokeWidth={2} />}
-                label="Vendidos"
-                value={stats.sold}
-                colors={colors}
-              />
-            </HStack>
+        {/* Resumo e filtros */}
+        <View style={{ paddingHorizontal: 20, marginTop: 24, marginBottom: 24 }}>
+          <HStack className="items-center mb-4" style={{ gap: 12 }}>
+            <Box
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 14,
+                backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <BarChart3 size={20} color={colors.accent} strokeWidth={2} />
+            </Box>
+            <Box>
+              <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+                Resumo
+              </Text>
+              <Text size="xs" className="text-typography-500 mt-0.5">
+                Status dos seus anúncios
+              </Text>
+            </Box>
+          </HStack>
+
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              gap: 12,
+              marginBottom: 20,
+            }}
+          >
+            <StatCard
+              icon={<TrendingUp size={18} color={colors.accent} strokeWidth={2} />}
+              label="Ativos"
+              value={stats.active}
+              colors={colors}
+            />
+            <StatCard
+              icon={<PauseCircle size={18} color={colors.text.muted} strokeWidth={2} />}
+              label="Pausados"
+              value={stats.paused}
+              colors={colors}
+            />
+            <StatCard
+              icon={<CheckCircle size={18} color="#22c55e" strokeWidth={2} />}
+              label="Vendidos"
+              value={stats.sold}
+              colors={colors}
+            />
             <Pressable
               onPress={handleConversationsPress}
-              className="flex-row items-center px-4 py-2.5 rounded-xl"
-              style={{ backgroundColor: colors.accentMuted }}
+              style={({ pressed }) => ({
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                borderRadius: 20,
+                backgroundColor: colors.background.secondary,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
+                opacity: pressed ? 0.95 : 1,
+              })}
             >
               <MessageCircle size={20} color={colors.accent} strokeWidth={2} />
               <Text size="sm" className="font-semibold ml-2" style={{ color: colors.accent }}>
@@ -164,49 +233,75 @@ export function SellerHomeScreen() {
               </Text>
               <Text size="sm" className="text-typography-500 ml-1">conversas</Text>
             </Pressable>
-          </HStack>
+          </View>
 
           {/* Filtros por status */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <HStack space="sm">
-              {STATUS_OPTIONS.map(({ value, label }) => (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+            {STATUS_OPTIONS.map(({ value, label }) => {
+              const isSelected = statusFilter === value;
+              return (
                 <Pressable
                   key={label}
                   onPress={() => setStatusFilter(value)}
-                  className="px-4 py-2 rounded-xl"
-                  style={{
-                    backgroundColor:
-                      statusFilter === value ? colors.accent : colors.background.secondary,
-                  }}
+                  style={({ pressed }) => ({
+                    paddingHorizontal: 18,
+                    paddingVertical: 12,
+                    borderRadius: 20,
+                    backgroundColor: isSelected
+                      ? colors.accentMuted
+                      : colors.background.tertiary,
+                    borderWidth: 2,
+                    borderColor: isSelected
+                      ? colors.accent
+                      : colors.background.tertiary,
+                    opacity: pressed ? 0.95 : 1,
+                  })}
                 >
                   <Text
                     size="sm"
                     className="font-semibold"
-                    style={{ color: statusFilter === value ? colors.white : colors.text.secondary }}
+                    style={{
+                      color: isSelected ? colors.accent : colors.text.secondary,
+                    }}
                   >
                     {label}
                   </Text>
                 </Pressable>
-              ))}
-            </HStack>
+              );
+            })}
           </ScrollView>
-        </Box>
+        </View>
 
         {/* Meus anúncios */}
-        <Box className="mb-6">
-          <HStack className="justify-between items-center px-4 mb-3">
-            <Text size="lg" className="text-typography-950 font-bold">
-              Meus anúncios
-            </Text>
-            <Text size="sm" className="text-typography-400">
-              {total} {total === 1 ? 'carro' : 'carros'}
-            </Text>
+        <View style={{ paddingHorizontal: 20, marginBottom: 32 }}>
+          <HStack className="items-center mb-4" style={{ gap: 12 }}>
+            <Box
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 14,
+                backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <LayoutGrid size={20} color={colors.accent} strokeWidth={2} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+                Meus anúncios
+              </Text>
+              <Text size="xs" className="text-typography-500 mt-0.5">
+                {total} {total === 1 ? 'carro' : 'carros'}
+              </Text>
+            </Box>
           </HStack>
           <View
             style={{
               flexDirection: 'row',
               flexWrap: 'wrap',
-              paddingHorizontal: 16,
               gap: CARD_GAP,
             }}
           >
@@ -216,25 +311,48 @@ export function SellerHomeScreen() {
               </View>
             ))}
           </View>
-        </Box>
+        </View>
 
         {cars.length === 0 && (
-          <Box className="items-center justify-center py-20">
-            <Text size="md" className="text-typography-400 text-center mb-4">
+          <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 }}>
+            <Box
+              className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
+              style={{
+                backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: colors.background.tertiary,
+              }}
+            >
+              <LayoutGrid size={40} color={colors.accent} strokeWidth={1.5} />
+            </Box>
+            <Text size="lg" className="text-typography-950 font-bold text-center">
               {searchQuery || statusFilter
-                ? 'Nenhum anúncio encontrado com esses filtros.'
-                : 'Você ainda não tem anúncios.'}
+                ? 'Nenhum anúncio encontrado'
+                : 'Você ainda não tem anúncios'}
+            </Text>
+            <Text size="sm" className="text-typography-500 text-center mt-2">
+              {searchQuery || statusFilter
+                ? 'Tente ajustar os filtros ou a busca'
+                : 'Crie seu primeiro anúncio para começar a vender'}
             </Text>
             {!searchQuery && !statusFilter && (
               <Pressable
                 onPress={handleNewCarPress}
-                className="px-6 py-3 rounded-xl"
-                style={{ backgroundColor: colors.accent }}
+                style={({ pressed }) => ({
+                  marginTop: 24,
+                  paddingHorizontal: 24,
+                  paddingVertical: 14,
+                  borderRadius: 20,
+                  backgroundColor: colors.accent,
+                  borderWidth: 1,
+                  borderColor: colors.accent,
+                  opacity: pressed ? 0.95 : 1,
+                })}
               >
                 <Text className="text-white font-bold">Criar primeiro anúncio</Text>
               </Pressable>
             )}
-          </Box>
+          </View>
         )}
       </ScrollView>
 
@@ -261,22 +379,29 @@ function StatCard({
   colors: ReturnType<typeof useColors>;
 }) {
   return (
-    <Box
-      className="px-3 py-2 rounded-xl"
-      style={{ backgroundColor: colors.background.secondary }}
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderRadius: 20,
+        backgroundColor: colors.background.secondary,
+        borderWidth: 1,
+        borderColor: colors.background.tertiary,
+        gap: 10,
+      }}
     >
-      <HStack space="xs" className="items-center">
-        {icon}
-        <VStack space="xs">
-          <Text size="xs" className="text-typography-500">
-            {label}
-          </Text>
-          <Text size="sm" className="font-bold" style={{ color: colors.text.primary }}>
-            {value}
-          </Text>
-        </VStack>
-      </HStack>
-    </Box>
+      {icon}
+      <VStack space="xs">
+        <Text size="xs" className="text-typography-500">
+          {label}
+        </Text>
+        <Text size="md" className="font-bold" style={{ color: colors.text.primary }}>
+          {value}
+        </Text>
+      </VStack>
+    </View>
   );
 }
 
@@ -290,10 +415,7 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.3)',
   },
 });

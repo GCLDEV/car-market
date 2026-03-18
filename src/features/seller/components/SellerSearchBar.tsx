@@ -21,14 +21,10 @@ export function SellerSearchBar({
     <Box
       className="mx-4 py-3 px-4 rounded-2xl -mt-3"
       style={{
-        backgroundColor: colors.background.primary,
-        shadowColor: colors.black,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.12,
-        shadowRadius: 12,
-        elevation: 8,
+        backgroundColor: colors.background.secondary,
         borderWidth: 1,
         borderColor: colors.background.tertiary,
+        borderRadius: 20,
         marginTop: -30,
       }}
     >
