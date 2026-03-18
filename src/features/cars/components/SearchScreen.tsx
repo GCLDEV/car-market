@@ -19,8 +19,9 @@ import type { Car as CarType, CarFilters } from '../types';
 
 const SEARCH_DEBOUNCE_MS = 500;
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const PADDING_H = 20;
 const CARD_GAP = 12;
-const CARD_WIDTH = (SCREEN_WIDTH - 32 - CARD_GAP) / 2;
+const CARD_WIDTH = (SCREEN_WIDTH - PADDING_H * 2 - CARD_GAP) / 2;
 
 const QUICK_SUGGESTIONS = [
   'SUV até R$100 mil',
@@ -147,7 +148,11 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
         <Box className="flex-1 items-center justify-center px-10">
           <Box
             className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
-            style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)' }}
+            style={{
+              backgroundColor: 'rgba(239, 68, 68, 0.12)',
+              borderWidth: 1,
+              borderColor: 'rgba(239, 68, 68, 0.2)',
+            }}
           >
             <Search size={40} color={colors.error} strokeWidth={1.5} />
           </Box>
@@ -159,15 +164,16 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           </Text>
           <Pressable
             onPress={() => refetch()}
-            className="mt-8 px-8 py-4 rounded-2xl"
-            style={{
+            style={({ pressed }) => ({
+              marginTop: 32,
+              paddingHorizontal: 32,
+              paddingVertical: 16,
+              borderRadius: 20,
               backgroundColor: colors.accent,
-              shadowColor: colors.accent,
-              shadowOffset: { width: 0, height: 4 },
-              shadowOpacity: 0.3,
-              shadowRadius: 8,
-              elevation: 6,
-            }}
+              borderWidth: 1,
+              borderColor: colors.accent,
+              opacity: pressed ? 0.95 : 1,
+            })}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
@@ -179,11 +185,11 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           keyExtractor={keyExtractor}
           numColumns={2}
           columnWrapperStyle={{
-            paddingHorizontal: 16,
+            paddingHorizontal: PADDING_H,
             marginBottom: CARD_GAP,
             justifyContent: 'space-between',
           }}
-          contentContainerStyle={{ paddingBottom: 132, paddingTop: 20 }}
+          contentContainerStyle={{ paddingBottom: 132, paddingTop: 24 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -193,50 +199,85 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             />
           }
           ListHeaderComponent={
-            <Box className="px-4 mb-6">
-              <Text size="lg" className="text-typography-950 font-bold">
-                {total} {total === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}
-              </Text>
-            </Box>
+            <View style={{ paddingHorizontal: 20, marginBottom: 24 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Box
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 14,
+                    backgroundColor: colors.accentMuted,
+                    borderWidth: 1,
+                    borderColor: colors.background.tertiary,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Car size={20} color={colors.accent} strokeWidth={2} />
+                </Box>
+                <Box>
+                  <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+                    {total} {total === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}
+                  </Text>
+                  <Text size="xs" className="text-typography-500 mt-0.5">
+                    {searchQuery || activeFiltersCount > 0
+                      ? 'Resultados da sua busca'
+                      : 'Todos os anúncios disponíveis'}
+                  </Text>
+                </Box>
+              </View>
+            </View>
           }
           ListEmptyComponent={
-            <Box className="items-center justify-center py-16 px-8">
-                <Box
-                  className="w-24 h-24 rounded-3xl items-center justify-center mb-6"
-                  style={{ backgroundColor: colors.accentMuted }}
-                >
-                  <Car size={48} color={colors.accent} strokeWidth={1.5} />
-                </Box>
-                <Text size="xl" className="text-typography-950 font-bold text-center">
-                  Nenhum carro encontrado
-                </Text>
-                <Text size="sm" className="text-typography-500 text-center mt-3">
-                  Tente ajustar os filtros ou a busca
-                </Text>
-                <Box className="mt-10">
-                  <Text size="sm" className="text-typography-500 mb-4 text-center font-medium">
-                    Sugestões de busca
-                  </Text>
-                  <VStack space="sm">
-                    {QUICK_SUGGESTIONS.map((suggestion) => (
-                      <Pressable
-                        key={suggestion}
-                        onPress={() => handleSuggestionPress(suggestion)}
-                        className="py-4 px-5 rounded-2xl"
-                        style={{
-                          backgroundColor: colors.background.secondary,
-                          borderWidth: 1,
-                          borderColor: colors.background.tertiary,
-                        }}
-                      >
-                        <Text size="md" className="text-typography-950 font-semibold">
-                          {suggestion}
-                        </Text>
-                      </Pressable>
-                    ))}
-                  </VStack>
-                </Box>
+            <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 }}>
+              <Box
+                style={{
+                  width: 88,
+                  height: 88,
+                  borderRadius: 24,
+                  backgroundColor: colors.accentMuted,
+                  borderWidth: 1,
+                  borderColor: colors.background.tertiary,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 24,
+                }}
+              >
+                <Car size={44} color={colors.accent} strokeWidth={1.5} />
               </Box>
+              <Text size="xl" className="text-typography-950 font-bold text-center">
+                Nenhum carro encontrado
+              </Text>
+              <Text size="sm" className="text-typography-500 text-center mt-2">
+                Tente ajustar os filtros ou a busca
+              </Text>
+              <View style={{ marginTop: 32, width: '100%', maxWidth: 320 }}>
+                <Text size="sm" className="text-typography-500 mb-3 text-center font-medium">
+                  Sugestões de busca
+                </Text>
+                <VStack space="sm">
+                  {QUICK_SUGGESTIONS.map((suggestion) => (
+                    <Pressable
+                      key={suggestion}
+                      onPress={() => handleSuggestionPress(suggestion)}
+                      style={({ pressed }) => ({
+                        paddingVertical: 16,
+                        paddingHorizontal: 20,
+                        borderRadius: 20,
+                        backgroundColor: colors.background.secondary,
+                        borderWidth: 1,
+                        borderColor: colors.background.tertiary,
+                        opacity: pressed ? 0.95 : 1,
+                      })}
+                    >
+                      <Text size="md" className="font-semibold text-center" style={{ color: colors.text.primary }}>
+                        {suggestion}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </VStack>
+              </View>
+            </View>
           }
         />
       )}

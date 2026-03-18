@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -36,7 +37,7 @@ export function SearchHeader({
         colors={[colors.accent, '#0a8cd4', '#0873a8']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={{ paddingBottom: 20 }}
+        style={{ paddingBottom: 24 }}
       >
         <HStack className="items-center justify-between px-4 py-4">
           {showBackButton && onBack ? (
@@ -51,56 +52,109 @@ export function SearchHeader({
               <Menu size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
             </Pressable>
           )}
-          <Pressable className="p-2 relative" onPress={() => {}}>
-            <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
-            <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
-          </Pressable>
+          <HStack className="items-center flex-1 justify-center" style={{ gap: 12 }}>
+            <Box
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 14,
+                backgroundColor: 'rgba(255,255,255,0.2)',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Search size={22} color="white" strokeWidth={2} />
+            </Box>
+            <Box>
+              <Text size="xl" className="text-white font-bold">
+                Buscar
+              </Text>
+              <Text size="sm" className="text-white/80 mt-0.5">
+                Encontre o carro ideal
+              </Text>
+            </Box>
+          </HStack>
+          <Box style={{ width: 40, alignItems: 'flex-end' }}>
+            <Pressable className="p-2 relative -mr-2" onPress={() => {}}>
+              <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
+              <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
+            </Pressable>
+          </Box>
         </HStack>
 
-        <Box className="px-4 pb-2">
-          <Text size="xl" className="text-white font-bold text-center mb-4">
-            Buscar
-          </Text>
-          <HStack className="items-center" space="sm">
-            <Input
-              size="lg"
-              variant="outline"
-              className="flex-1 rounded-2xl h-12 border-0"
-              style={{ backgroundColor: 'rgba(255,255,255,0.95)' }}
-            >
-              <InputSlot className="pl-4">
-                <Search size={20} color={colors.text.muted} strokeWidth={2} />
-              </InputSlot>
-              <InputField
-                placeholder="Marca, modelo ou descrição..."
-                value={searchQuery}
-                onChangeText={onSearchChange}
-                returnKeyType="search"
-                className="text-typography-950 pl-3"
-                placeholderTextColor={colors.text.placeholder}
-              />
-            </Input>
-            <Pressable
-              onPress={onFiltersPress}
-              className="p-3 rounded-xl"
-              style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
-            >
-              <Box className="relative">
-                <SlidersHorizontal size={22} color="white" strokeWidth={2} />
-                {activeFiltersCount > 0 && (
-                  <Box
-                    className="absolute -top-2 -right-2 min-w-[18px] h-[18px] rounded-full items-center justify-center"
-                    style={{ backgroundColor: colors.accent }}
-                  >
-                    <Text size="xs" className="text-white font-bold">
-                      {activeFiltersCount}
-                    </Text>
-                  </Box>
-                )}
-              </Box>
-            </Pressable>
-          </HStack>
-        </Box>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+            marginHorizontal: 16,
+            marginTop: -8,
+            marginBottom: -16,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            backgroundColor: colors.background.secondary,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: colors.background.tertiary,
+          }}
+        >
+          <Input
+            size="lg"
+            variant="outline"
+            className="flex-1 rounded-xl h-11 border-0"
+            style={{ backgroundColor: colors.background.tertiary }}
+          >
+            <InputSlot className="pl-3">
+              <Search size={20} color={colors.accent} strokeWidth={2} />
+            </InputSlot>
+            <InputField
+              placeholder="Marca, modelo ou descrição..."
+              value={searchQuery}
+              onChangeText={onSearchChange}
+              returnKeyType="search"
+              className="text-typography-950 pl-3"
+              placeholderTextColor={colors.text.placeholder}
+            />
+          </Input>
+          <Pressable
+            onPress={onFiltersPress}
+            style={({ pressed }) => ({
+              width: 44,
+              height: 44,
+              borderRadius: 14,
+              backgroundColor: colors.accentMuted,
+              borderWidth: 1,
+              borderColor: colors.background.tertiary,
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: pressed ? 0.95 : 1,
+            })}
+          >
+            <Box className="relative">
+              <SlidersHorizontal size={22} color={colors.accent} strokeWidth={2} />
+              {activeFiltersCount > 0 && (
+                <Box
+                  style={{
+                    position: 'absolute',
+                    top: -6,
+                    right: -6,
+                    minWidth: 20,
+                    height: 20,
+                    borderRadius: 10,
+                    backgroundColor: colors.accent,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    paddingHorizontal: 6,
+                  }}
+                >
+                  <Text size="xs" className="text-white font-bold">
+                    {activeFiltersCount}
+                  </Text>
+                </Box>
+              )}
+            </Box>
+          </Pressable>
+        </View>
       </LinearGradient>
     </Box>
   );
