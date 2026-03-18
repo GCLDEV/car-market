@@ -1,10 +1,10 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   Dimensions,
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
+  ScrollView,
   TextInput,
   TouchableOpacity,
   View,
@@ -98,7 +98,11 @@ export function ChatScreen({
   } = useMessages(currentUserId, otherId, carId);
   const sendMessage = useSendMessage();
 
-  const messages = messagesData?.data ?? [];
+  const rawMessages = messagesData?.data ?? [];
+  const messages = [...rawMessages].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
+  const scrollRef = useRef<ScrollView>(null);
   const carTitle = car?.title ?? 'Anúncio';
   const displayName =
     otherUserId && car?.user?.id !== otherUserId
@@ -116,18 +120,14 @@ export function ChatScreen({
         receiverId: otherId,
         carId,
       },
-      { onSuccess: () => setInputText('') }
+      {
+        onSuccess: () => {
+          setInputText('');
+          setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 150);
+        },
+      }
     );
   }, [inputText, currentUserId, otherId, carId, sendMessage]);
-
-  const renderItem = useCallback(
-    ({ item }: { item: Message }) => (
-      <MessageBubble message={item} isOwn={item.senderId === currentUserId} />
-    ),
-    [currentUserId]
-  );
-
-  const keyExtractor = useCallback((item: Message) => item.id, []);
 
   if (carLoading || !car) {
     return (
@@ -206,13 +206,18 @@ export function ChatScreen({
             </Text>
           </Box>
         ) : (
-          <FlatList
-            data={messages}
-            renderItem={renderItem}
-            keyExtractor={keyExtractor}
-            inverted
-            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
+          <ScrollView
+            ref={scrollRef}
+            style={{ flex: 1 }}
+            contentContainerStyle={{
+              padding: 16,
+              paddingBottom: 8,
+              flexGrow: 1,
+              justifyContent: 'flex-end',
+            }}
             showsVerticalScrollIndicator={false}
+            onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: false })}
+            onLayout={() => scrollRef.current?.scrollToEnd({ animated: false })}
             refreshControl={
               <RefreshControl
                 refreshing={isRefetching && !messagesLoading}
@@ -220,7 +225,15 @@ export function ChatScreen({
                 tintColor={colors.accent}
               />
             }
-          />
+          >
+            {messages.map((msg) => (
+              <MessageBubble
+                key={msg.id}
+                message={msg}
+                isOwn={msg.senderId === currentUserId}
+              />
+            ))}
+          </ScrollView>
         )}
         </View>
 
