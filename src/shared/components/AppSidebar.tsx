@@ -6,7 +6,7 @@ import {
   DrawerItem,
   type DrawerContentComponentProps,
 } from '@react-navigation/drawer';
-import { Home, Heart, MessageCircle } from 'lucide-react-native';
+import { Home, Heart, MessageCircle, Bell } from 'lucide-react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -101,6 +101,16 @@ export function AppSidebar(props: DrawerContentComponentProps) {
           onPress={() => {
             props.navigation.closeDrawer();
             router.push('/(drawer)/(tabs)/conversations');
+          }}
+          activeTintColor={colors.accent}
+          inactiveTintColor={colors.text.secondary}
+        />
+        <DrawerItem
+          label="Notificações"
+          icon={({ color, size }) => <Bell size={size} color={color} strokeWidth={2} />}
+          onPress={() => {
+            props.navigation.closeDrawer();
+            router.push('/(drawer)/notifications');
           }}
           activeTintColor={colors.accent}
           inactiveTintColor={colors.text.secondary}

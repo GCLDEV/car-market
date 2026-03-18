@@ -26,6 +26,13 @@ export default function DrawerLayout() {
           title: 'Menu',
         }}
       />
+      <Drawer.Screen
+        name="notifications"
+        options={{
+          drawerLabel: 'Notificações',
+          title: 'Notificações',
+        }}
+      />
     </Drawer>
   );
 }

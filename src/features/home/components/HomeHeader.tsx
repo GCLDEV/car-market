@@ -4,7 +4,7 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { useNavigation } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import { DrawerActions } from '@react-navigation/native';
 import { Bell, Car, Menu } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
@@ -12,6 +12,7 @@ import { useColors } from '@/shared/theme';
 
 export function HomeHeader() {
   const navigation = useNavigation();
+  const router = useRouter();
   const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const firstName = user?.name?.split(' ')[0] ?? '';
@@ -56,7 +57,7 @@ export function HomeHeader() {
           </HStack>
 
           <Box style={{ width: 40, alignItems: 'flex-end' }}>
-            <Pressable className="p-2 relative -mr-2" onPress={() => {}}>
+            <Pressable className="p-2 relative -mr-2" onPress={() => router.push('/(drawer)/notifications')}>
               <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
               <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
             </Pressable>

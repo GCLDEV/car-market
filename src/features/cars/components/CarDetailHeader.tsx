@@ -75,7 +75,7 @@ export function CarDetailHeader({
                   <Share2 size={22} color="rgba(255,255,255,0.9)" strokeWidth={2} />
                 </Pressable>
               )}
-              <Pressable onPress={onBell ?? (() => {})} className="p-2 relative">
+              <Pressable onPress={onBell ?? (() => router.push('/(drawer)/notifications'))} className="p-2 relative">
                 <Bell size={22} color="rgba(255,255,255,0.9)" strokeWidth={2} />
                 <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
               </Pressable>

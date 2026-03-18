@@ -5,7 +5,7 @@ import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { useNavigation } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import { DrawerActions } from '@react-navigation/native';
 import { Bell, Heart, Menu } from 'lucide-react-native';
 import { useColors } from '@/shared/theme';
@@ -16,6 +16,7 @@ interface FavoritesHeaderProps {
 
 export function FavoritesHeader({ count = 0 }: FavoritesHeaderProps) {
   const navigation = useNavigation();
+  const router = useRouter();
   const colors = useColors();
 
   return (
@@ -42,7 +43,7 @@ export function FavoritesHeader({ count = 0 }: FavoritesHeaderProps) {
             </HStack>
           </Box>
 
-          <Pressable className="p-2 relative" onPress={() => { }}>
+          <Pressable className="p-2 relative" onPress={() => router.push('/(drawer)/notifications')}>
             <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
             <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
           </Pressable>
