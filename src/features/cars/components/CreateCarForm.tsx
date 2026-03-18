@@ -146,15 +146,6 @@ export function CreateCarForm({
     backgroundColor: colors.background.secondary,
     borderRadius: 20,
     padding: 20,
-    ...Platform.select({
-      ios: {
-        shadowColor: colors.black,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 12,
-      },
-      android: { elevation: 4 },
-    }),
     borderWidth: 1,
     borderColor: colors.background.tertiary,
   };
@@ -492,15 +483,8 @@ export function CreateCarForm({
             styles.cta,
             {
               backgroundColor: isValid ? colors.accent : colors.background.tertiary,
-              ...Platform.select({
-                ios: {
-                  shadowColor: isValid ? colors.accent : 'transparent',
-                  shadowOffset: { width: 0, height: 6 },
-                  shadowOpacity: isValid ? 0.4 : 0,
-                  shadowRadius: 12,
-                },
-                android: { elevation: isValid ? 8 : 2 },
-              }),
+              borderWidth: 1,
+              borderColor: isValid ? colors.accent : colors.background.tertiary,
             },
           ]}
         >

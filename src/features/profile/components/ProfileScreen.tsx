@@ -1,5 +1,12 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, RefreshControl, View, Image } from 'react-native';
+import {
+  ScrollView,
+  RefreshControl,
+  View,
+  Image,
+  Platform,
+  StyleSheet,
+} from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -16,6 +23,8 @@ import {
   Moon,
   Smartphone,
   ChevronRight,
+  User,
+  Palette,
 } from 'lucide-react-native';
 import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { ProfileHeader } from './ProfileHeader';
@@ -35,6 +44,43 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
 type ProfileScreenProps = {
   inTabLayout?: boolean;
 };
+
+function SectionHeader({
+  icon: Icon,
+  title,
+  subtitle,
+  colors,
+  first,
+}: {
+  icon: React.ElementType;
+  title: string;
+  subtitle?: string;
+  colors: ReturnType<typeof useColors>;
+  first?: boolean;
+}) {
+  return (
+    <View style={[styles.sectionHeader, { marginTop: first ? 24 : 28 }]}>
+      <HStack className="items-center" space="sm">
+        <Box
+          className="w-10 h-10 rounded-2xl items-center justify-center"
+          style={{ backgroundColor: colors.accentMuted }}
+        >
+          <Icon size={20} color={colors.accent} strokeWidth={2} />
+        </Box>
+        <Box>
+          <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+            {title}
+          </Text>
+          {subtitle && (
+            <Text size="xs" className="text-typography-500 mt-0.5">
+              {subtitle}
+            </Text>
+          )}
+        </Box>
+      </HStack>
+    </View>
+  );
+}
 
 export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
   const router = useRouter();
@@ -61,6 +107,21 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
     router.replace('/(auth)/login');
   }, [logout, router]);
 
+  const cardStyle = {
+    backgroundColor: colors.background.secondary,
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: colors.background.tertiary,
+  };
+
+  const initials = user?.name
+    ?.split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase() ?? '?';
+
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       {inTabLayout ? (
@@ -71,7 +132,7 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 132 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -82,181 +143,214 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
       >
         {/* Perfil compacto quando em stack */}
         {!inTabLayout && user && (
-          <Box style={{ marginHorizontal: 16, marginBottom: 20 }}>
-            <HStack
-              space="md"
-              className="items-center p-4 rounded-2xl"
-              style={{
-                backgroundColor: colors.background.secondary,
-                borderWidth: 1,
-                borderColor: colors.background.tertiary,
-              }}
+          <View style={[styles.compactProfile, cardStyle]}>
+            <Box
+              className="w-16 h-16 rounded-2xl overflow-hidden items-center justify-center"
+              style={{ backgroundColor: colors.accentMuted }}
             >
+              {user.avatarUrl ? (
+                <Image
+                  source={{ uri: getDisplayImageUrl(user.avatarUrl) ?? user.avatarUrl }}
+                  style={{ width: 64, height: 64 }}
+                  resizeMode="cover"
+                />
+              ) : (
+                <Text size="2xl" className="font-bold" style={{ color: colors.accent }}>
+                  {initials}
+                </Text>
+              )}
+            </Box>
+            <VStack space="xs" className="flex-1 ml-4">
+              <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+                {user.name ?? 'Usuário'}
+              </Text>
+              <Text size="sm" className="text-typography-500">
+                {user.email}
+              </Text>
+            </VStack>
+            <Pressable
+              onPress={() => router.push('/profile/edit')}
+              className="p-2 rounded-xl"
+              style={{ backgroundColor: colors.accentMuted }}
+            >
+              <Pencil size={20} color={colors.accent} strokeWidth={2} />
+            </Pressable>
+          </View>
+        )}
+
+        {/* Seção: Conta */}
+        <SectionHeader
+          icon={User}
+          title="Minha conta"
+          subtitle="Informações e edição do perfil"
+          colors={colors}
+          first
+        />
+        <Box style={cardStyle}>
+          <Pressable
+            onPress={() => router.push('/profile/edit')}
+            style={styles.menuRow}
+          >
+            <HStack space="md" className="items-center flex-1">
               <Box
-                className="w-14 h-14 rounded-full overflow-hidden items-center justify-center"
+                className="w-12 h-12 rounded-2xl items-center justify-center"
                 style={{ backgroundColor: colors.accentMuted }}
               >
-                {user.avatarUrl ? (
-                  <Image
-                    source={{ uri: getDisplayImageUrl(user.avatarUrl) ?? user.avatarUrl }}
-                    className="w-full h-full"
-                    resizeMode="cover"
-                  />
-                ) : (
-                  <Text size="xl" className="text-typography-950 font-bold">
-                    {user.name?.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase() ?? '?'}
-                  </Text>
-                )}
+                <Pencil size={22} color={colors.accent} strokeWidth={2} />
               </Box>
-              <VStack space="2xs" className="flex-1">
-                <Text size="md" className="text-typography-950 font-bold">
-                  {user.name ?? 'Usuário'}
+              <VStack space="xs">
+                <Text size="md" className="font-bold" style={{ color: colors.text.primary }}>
+                  Editar perfil
                 </Text>
-                <Text size="sm" className="text-typography-500">
-                  {user.email}
+                <Text size="xs" className="text-typography-500">
+                  Nome, e-mail, telefone e foto
                 </Text>
               </VStack>
             </HStack>
-          </Box>
-        )}
-
-        <Box style={{ marginHorizontal: 16, marginTop: 0 }}>
-          {/* Card de configurações */}
-          <Box
-            className="rounded-3xl overflow-hidden"
-            style={{
-              backgroundColor: colors.background.secondary,
-              borderWidth: 1,
-              borderColor: colors.background.tertiary,
-            }}
-          >
-            {/* Editar perfil */}
-            <Pressable
-              onPress={() => router.push('/profile/edit')}
-              className="flex-row items-center justify-between px-5 py-4"
-              style={{ borderBottomWidth: 1, borderBottomColor: colors.background.tertiary }}
-            >
-              <HStack space="md" className="items-center flex-1">
-                <Box
-                  className="w-11 h-11 rounded-2xl items-center justify-center"
-                  style={{ backgroundColor: colors.accentMuted }}
-                >
-                  <Pencil size={22} color={colors.accent} strokeWidth={2} />
-                </Box>
-                <VStack space="2xs">
-                  <Text size="md" className="text-typography-950 font-bold">
-                    Editar perfil
-                  </Text>
-                  <Text size="xs" className="text-typography-500">
-                    Nome, e-mail e foto
-                  </Text>
-                </VStack>
-              </HStack>
-              <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
-            </Pressable>
-
-            {/* E-mail */}
-            <View
-              className="flex-row items-center px-5 py-4"
-              style={{ borderBottomWidth: 1, borderBottomColor: colors.background.tertiary }}
-            >
-              <Box
-                className="w-11 h-11 rounded-2xl items-center justify-center mr-4"
-                style={{ backgroundColor: colors.accentMuted }}
-              >
-                <Mail size={22} color={colors.accent} strokeWidth={2} />
-              </Box>
-              <VStack className="flex-1 min-w-0" space="2xs">
-                <Text size="xs" className="text-typography-500">
-                  E-mail
-                </Text>
-                <Text size="md" className="text-typography-950" numberOfLines={1}>
-                  {user?.email ?? '-'}
-                </Text>
-              </VStack>
-            </View>
-
-            {/* Telefone */}
-            <View
-              className="flex-row items-center px-5 py-4"
-              style={{ borderBottomWidth: 1, borderBottomColor: colors.background.tertiary }}
-            >
-              <Box
-                className="w-11 h-11 rounded-2xl items-center justify-center mr-4"
-                style={{ backgroundColor: colors.accentMuted }}
-              >
-                <Phone size={22} color={colors.accent} strokeWidth={2} />
-              </Box>
-              <VStack className="flex-1" space="2xs">
-                <Text size="xs" className="text-typography-500">
-                  Telefone
-                </Text>
-                <Text size="md" className="text-typography-950">
-                  {user?.phone ?? 'Não informado'}
-                </Text>
-              </VStack>
-            </View>
-
-            {/* Tema */}
-            <View className="px-5 py-4">
-              <HStack space="md" className="items-center mb-4">
-                <Box
-                  className="w-11 h-11 rounded-2xl items-center justify-center"
-                  style={{ backgroundColor: colors.accentMuted }}
-                >
-                  <Sun size={22} color={colors.accent} strokeWidth={2} />
-                </Box>
-                <Text size="md" className="text-typography-950 font-bold">
-                  Aparência
-                </Text>
-              </HStack>
-              <HStack space="sm" className="flex-wrap" style={{ gap: 10 }}>
-                {THEME_OPTIONS.map(({ value, label, Icon }) => (
-                  <Pressable
-                    key={value}
-                    onPress={() => setMode(value)}
-                    className="flex-1 min-w-[95px] py-3 rounded-2xl items-center"
-                    style={{
-                      backgroundColor: mode === value ? colors.accent : colors.background.tertiary,
-                      borderWidth: mode === value ? 0 : 1,
-                      borderColor: colors.background.tertiary,
-                    }}
-                  >
-                    <Icon
-                      size={20}
-                      color={mode === value ? colors.white : colors.text.secondary}
-                      strokeWidth={2}
-                    />
-                    <Text
-                      size="xs"
-                      className="font-semibold mt-1.5"
-                      style={{ color: mode === value ? colors.white : colors.text.secondary }}
-                    >
-                      {label}
-                    </Text>
-                  </Pressable>
-                ))}
-              </HStack>
-            </View>
-          </Box>
-
-          {/* Logout */}
-          <Pressable
-            onPress={handleLogout}
-            className="flex-row items-center justify-center py-4 rounded-2xl mt-4"
-            style={{
-              backgroundColor: 'rgba(239, 68, 68, 0.08)',
-              borderWidth: 1,
-              borderColor: 'rgba(239, 68, 68, 0.25)',
-            }}
-          >
-            <LogOut size={22} color={colors.error} strokeWidth={2} />
-            <Text size="md" className="text-error-500 font-bold ml-2">
-              Sair da conta
-            </Text>
+            <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
+
+          <View
+            style={[
+              styles.menuRow,
+              {
+                borderTopWidth: 1,
+                borderTopColor: colors.background.tertiary,
+              },
+            ]}
+          >
+            <Box
+              className="w-12 h-12 rounded-2xl items-center justify-center"
+              style={{ backgroundColor: colors.accentMuted }}
+            >
+              <Mail size={20} color={colors.accent} strokeWidth={2} />
+            </Box>
+            <VStack className="flex-1 min-w-0 ml-4" space="xs">
+              <Text size="xs" className="text-typography-500">
+                E-mail
+              </Text>
+              <Text size="md" className="font-medium" numberOfLines={1} style={{ color: colors.text.primary }}>
+                {user?.email ?? '-'}
+              </Text>
+            </VStack>
+          </View>
+
+          <View
+            style={[
+              styles.menuRow,
+              {
+                borderTopWidth: 1,
+                borderTopColor: colors.background.tertiary,
+              },
+            ]}
+          >
+            <Box
+              className="w-12 h-12 rounded-2xl items-center justify-center"
+              style={{ backgroundColor: colors.accentMuted }}
+            >
+              <Phone size={20} color={colors.accent} strokeWidth={2} />
+            </Box>
+            <VStack className="flex-1 min-w-0 ml-4" space="xs">
+              <Text size="xs" className="text-typography-500">
+                Telefone
+              </Text>
+              <Text size="md" className="font-medium" style={{ color: colors.text.primary }}>
+                {user?.phone ?? 'Não informado'}
+              </Text>
+            </VStack>
+          </View>
         </Box>
+
+        {/* Seção: Aparência */}
+        <SectionHeader
+          icon={Palette}
+          title="Aparência"
+          subtitle="Tema do aplicativo"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {THEME_OPTIONS.map(({ value, label, Icon }) => (
+              <Pressable
+                key={value}
+                onPress={() => setMode(value)}
+                style={[
+                  styles.themeOption,
+                  {
+                    backgroundColor: mode === value ? colors.accent : colors.background.tertiary,
+                  },
+                ]}
+              >
+                <Icon
+                  size={22}
+                  color={mode === value ? colors.white : colors.text.secondary}
+                  strokeWidth={2}
+                />
+                <Text
+                  size="sm"
+                  className="font-semibold mt-2"
+                  style={{ color: mode === value ? colors.white : colors.text.secondary }}
+                >
+                  {label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </Box>
+
+        {/* Logout */}
+        <Pressable
+          onPress={handleLogout}
+          style={[
+            styles.logoutButton,
+            {
+              backgroundColor: 'rgba(239, 68, 68, 0.08)',
+              borderColor: 'rgba(239, 68, 68, 0.2)',
+            },
+          ]}
+        >
+          <LogOut size={22} color={colors.error} strokeWidth={2} />
+          <Text size="md" className="font-bold ml-3" style={{ color: colors.error }}>
+            Sair da conta
+          </Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  sectionHeader: {
+    marginBottom: 16,
+  },
+  compactProfile: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 8,
+    padding: 16,
+    borderRadius: 20,
+    backgroundColor: 'transparent',
+  },
+  menuRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+  },
+  themeOption: {
+    flex: 1,
+    paddingVertical: 20,
+    paddingHorizontal: 12,
+    borderRadius: 16,
+    alignItems: 'center',
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    marginTop: 24,
+    borderRadius: 20,
+    borderWidth: 1,
+  },
+});
