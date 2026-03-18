@@ -4,6 +4,8 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 
 const CLOUDINARY_CLOUD = process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME;
 const CLOUDINARY_PRESET = process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+const BASE_URL = process.env.EXPO_PUBLIC_API_URL || '';
+const isNgrok = BASE_URL.includes('ngrok');
 
 /** Upload direto ao Cloudinary (evita ngrok/timeout com arquivos grandes) */
 async function uploadToCloudinary(uri: string, filename: string, type: string): Promise<string> {
@@ -33,10 +35,13 @@ async function uploadViaApi(uri: string, filename: string, type: string): Promis
   const formData = new FormData();
   formData.append('file', { uri, name: filename, type } as unknown as Blob);
 
+  const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+  if (isNgrok) headers['ngrok-skip-browser-warning'] = '1';
+
   const { data } = await api.post<ApiResponse<{ url: string; filename: string }>>(
     '/upload/image',
     formData,
-    { headers: { Authorization: `Bearer ${token}` }, timeout: 30000 }
+    { headers, timeout: 60000 }
   );
   return (data as ApiResponse<{ url: string }>).data.url;
 }
@@ -58,6 +63,11 @@ export const uploadService = {
     } catch (err: unknown) {
       const e = err as { code?: string; message?: string; response?: { status?: number } };
       console.error('[Upload] Erro:', { code: e?.code, message: e?.message, status: e?.response?.status });
+      if (e?.code === 'ERR_NETWORK' && isNgrok && !CLOUDINARY_PRESET) {
+        console.warn(
+          '[Upload] Dica: upload via ngrok costuma falhar. Configure EXPO_PUBLIC_CLOUDINARY_* no .env para upload direto.',
+        );
+      }
       throw err;
     }
   },
