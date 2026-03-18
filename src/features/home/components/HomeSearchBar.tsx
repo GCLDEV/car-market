@@ -2,7 +2,8 @@ import React from 'react';
 import { Box } from '@/shared/components/ui/box';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Text } from '@/shared/components/ui/text';
-import { Search } from 'lucide-react-native';
+import { HStack } from '@/shared/components/ui/hstack';
+import { Search, ChevronRight } from 'lucide-react-native';
 import { useColors } from '@/shared/theme';
 
 interface HomeSearchBarProps {
@@ -15,18 +16,23 @@ export function HomeSearchBar({ onPress }: HomeSearchBarProps) {
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center px-5 py-4 rounded-2xl mx-4"
+      className="flex-row items-center mx-4 py-4 px-5 rounded-2xl -mt-3"
       style={{
-        backgroundColor: colors.background.tertiary,
+        backgroundColor: colors.background.primary,
+        shadowColor: colors.black,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.12,
+        shadowRadius: 12,
+        elevation: 8,
         borderWidth: 1,
         borderColor: colors.background.tertiary,
       }}
     >
       <Box
-        className="w-10 h-10 rounded-xl items-center justify-center mr-3"
+        className="w-11 h-11 rounded-xl items-center justify-center mr-4"
         style={{ backgroundColor: colors.accentMuted }}
       >
-        <Search size={20} color={colors.accent} strokeWidth={2} />
+        <Search size={22} color={colors.accent} strokeWidth={2} />
       </Box>
       <Text
         size="md"
@@ -35,6 +41,7 @@ export function HomeSearchBar({ onPress }: HomeSearchBarProps) {
       >
         Buscar marca, modelo ou descrição...
       </Text>
+      <ChevronRight size={20} color={colors.text.secondary} strokeWidth={2} />
     </Pressable>
   );
 }

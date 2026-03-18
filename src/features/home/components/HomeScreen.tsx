@@ -10,13 +10,12 @@ import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { useCars } from '@/features/cars/hooks/useCars';
 import { CarCard } from '@/features/cars/components/CarCard';
-import { FeaturedCarCard } from '@/features/cars/components/FeaturedCarCard';
+import { FeaturedCarCard, FEATURED_CARD_WIDTH } from '@/features/cars/components/FeaturedCarCard';
 import { HomeHeader } from '@/features/home/components/HomeHeader';
 import { HomeSearchBar } from '@/features/home/components/HomeSearchBar';
 import { HomeQuickLinks } from '@/features/home/components/HomeQuickLinks';
 import { HomeSearchChips } from '@/features/home/components/HomeSearchChips';
 import { useColors } from '@/shared/theme';
-import type { Car } from '@/features/cars/types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_GAP = 12;
@@ -98,17 +97,17 @@ export function HomeScreen() {
           />
         }
       >
-        {/* Search bar */}
+        {/* Search bar - flutuando sobre o hero */}
         <Animated.View entering={contentEntering}>
           <HomeSearchBar onPress={handleSearchPress} />
         </Animated.View>
 
-        {/* Quick links - Comprar, Vender, Favoritos */}
-        <Box className="mb-6">
+        {/* Quick links */}
+        <Box className="mt-6 mb-2">
           <HomeQuickLinks />
         </Box>
 
-        {/* Search suggestions chips */}
+        {/* Search suggestions */}
         <Box className="mb-6">
           <Text size="sm" className="text-typography-500 font-medium px-4 mb-3">
             Busque por
@@ -131,6 +130,9 @@ export function HomeScreen() {
               horizontal
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ paddingHorizontal: 16, paddingRight: 16 }}
+              snapToInterval={FEATURED_CARD_WIDTH + 16}
+              snapToAlignment="start"
+              decelerationRate="fast"
             >
               {featuredCars.map((car) => (
                 <FeaturedCarCard key={car.id} car={car} onPress={handleCarPress} />

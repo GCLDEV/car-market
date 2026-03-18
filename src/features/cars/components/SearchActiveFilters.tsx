@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -60,40 +61,52 @@ export function SearchActiveFilters({
   if (entries.length === 0) return null;
 
   return (
-    <Box className="px-4 py-3 border-b border-outline-100">
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ alignItems: 'center', paddingRight: 8 }}
+    <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
+      <Box
+        className="px-4 py-3"
+        style={{
+          backgroundColor: colors.background.secondary,
+          borderBottomWidth: 1,
+          borderBottomColor: colors.background.tertiary,
+        }}
       >
-        {entries.map(({ key, label, value }, index) => (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ alignItems: 'center', paddingRight: 8 }}
+        >
+          {entries.map(({ key, label, value }) => (
+            <Pressable
+              key={key}
+              onPress={() => onRemove(key)}
+              className="flex-row items-center rounded-full px-4 py-2.5 mr-2"
+              style={{
+                backgroundColor: colors.accentMuted,
+                borderWidth: 1,
+                borderColor: 'rgba(13, 166, 242, 0.3)',
+              }}
+            >
+              <Text size="sm" className="text-typography-900 font-semibold">
+                {label}: {formatFilterValue(key, value)}
+              </Text>
+              <X size={14} color={colors.text.secondary} strokeWidth={2} style={{ marginLeft: 8 }} />
+            </Pressable>
+          ))}
           <Pressable
-            key={key}
-            style={{ marginRight: 8 }}
-            onPress={() => onRemove(key)}
-            className="flex-row items-center rounded-full px-3 py-2"
+            onPress={onClearAll}
+            className="rounded-full px-4 py-2.5"
             style={{
-              backgroundColor: colors.accentMuted,
+              backgroundColor: colors.background.tertiary,
               borderWidth: 1,
-              borderColor: colors.accent,
+              borderColor: colors.background.tertiary,
             }}
           >
-            <Text size="sm" className="text-typography-900 font-medium">
-              {label}: {formatFilterValue(key, value)}
+            <Text size="sm" className="text-typography-600 font-semibold">
+              Limpar
             </Text>
-            <X size={14} color={colors.text.secondary} strokeWidth={2} style={{ marginLeft: 6 }} />
           </Pressable>
-        ))}
-        <Pressable
-          onPress={onClearAll}
-          className="rounded-full px-3 py-2"
-          style={{ backgroundColor: colors.background.tertiary, marginLeft: 4 }}
-        >
-          <Text size="sm" className="text-typography-600 font-medium">
-            Limpar
-          </Text>
-        </Pressable>
-      </ScrollView>
-    </Box>
+        </ScrollView>
+      </Box>
+    </Animated.View>
   );
 }

@@ -1,22 +1,24 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { Image } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { ChevronRight, Heart } from 'lucide-react-native';
+import { Car, ChevronRight, Heart } from 'lucide-react-native';
 import { useFavoritesStore } from '../stores/favoritesStore';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useColors } from '@/shared/theme';
-import type { Car } from '@/features/cars/types';
+import type { Car as CarType } from '@/features/cars/types';
 
 interface FavoriteCarRowProps {
-  car: Car;
+  car: CarType;
   onPress: (id: string) => void;
   index: number;
 }
+
+const IMAGE_SIZE = 100;
 
 export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
   const colors = useColors();
@@ -28,9 +30,11 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
     >
       <Pressable
         onPress={() => onPress(car.id)}
-        className="flex-row rounded-2xl overflow-hidden mb-3"
+        className="flex-row rounded-2xl overflow-hidden mb-4"
         style={{
           backgroundColor: colors.background.secondary,
+          borderWidth: 1,
+          borderColor: colors.background.tertiary,
           shadowColor: colors.black,
           shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.06,
@@ -39,8 +43,12 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
         }}
       >
         <Box
-          className="w-28 h-28"
-          style={{ backgroundColor: colors.background.tertiary }}
+          className="overflow-hidden"
+          style={{
+            width: IMAGE_SIZE,
+            height: IMAGE_SIZE,
+            backgroundColor: colors.background.tertiary,
+          }}
         >
           {car.imageUrl ? (
             <Image
@@ -50,18 +58,16 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
             />
           ) : (
             <Box className="flex-1 items-center justify-center">
-              <Text size="xs" className="text-typography-500">
-                Sem foto
-              </Text>
+              <Car size={32} color={colors.text.placeholder} strokeWidth={1.5} />
             </Box>
           )}
         </Box>
 
-        <Box className="flex-1 px-4 py-3 justify-between">
+        <Box className="flex-1 px-4 py-3 justify-between min-w-0">
           <HStack className="justify-between items-start">
             <Text
               size="md"
-              className="text-typography-950 font-semibold flex-1"
+              className="text-typography-950 font-bold flex-1"
               numberOfLines={2}
             >
               {car.title}
@@ -78,7 +84,7 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
               />
             </Pressable>
           </HStack>
-          <Text size="sm" className="text-typography-500">
+          <Text size="sm" className="text-typography-500" numberOfLines={1}>
             {car.brand} {car.model} • {car.year}
           </Text>
           <HStack className="justify-between items-center mt-1">
@@ -91,8 +97,8 @@ export function FavoriteCarRow({ car, onPress, index }: FavoriteCarRowProps) {
           </HStack>
         </Box>
 
-        <Box className="justify-center pr-2">
-          <ChevronRight size={22} color={colors.text.placeholder} strokeWidth={2} />
+        <Box className="justify-center pr-3">
+          <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
         </Box>
       </Pressable>
     </Animated.View>

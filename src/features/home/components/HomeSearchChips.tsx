@@ -1,9 +1,8 @@
 import React, { useCallback } from 'react';
 import { ScrollView } from 'react-native';
 import Animated, { FadeInUp } from 'react-native-reanimated';
-import { Box } from '@/shared/components/ui/box';
-import { Text } from '@/shared/components/ui/text';
 import { Pressable } from '@/shared/components/ui/pressable';
+import { Text } from '@/shared/components/ui/text';
 import { useRouter } from 'expo-router';
 import { useColors } from '@/shared/theme';
 
@@ -47,14 +46,14 @@ export function HomeSearchChips({ onSearch }: HomeSearchChipsProps) {
         >
           <Pressable
             onPress={() => handlePress(item.label)}
-            className="rounded-full px-4 py-2.5"
+            className="rounded-full px-5 py-3"
             style={{
-              backgroundColor: colors.background.tertiary,
+              backgroundColor: colors.background.secondary,
               borderWidth: 1,
               borderColor: colors.background.tertiary,
             }}
           >
-            <Text size="sm" className="text-typography-700 font-medium">
+            <Text size="sm" className="text-typography-700 font-semibold">
               {item.label}
             </Text>
           </Pressable>

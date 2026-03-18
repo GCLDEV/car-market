@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Dimensions, FlatList, RefreshControl, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
@@ -116,7 +116,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
         />
         <Box className="flex-1 items-center justify-center">
           <Spinner size="large" color={colors.accent} />
-          <Text size="sm" className="text-typography-400 mt-4">
+          <Text size="sm" className="text-typography-500 mt-4">
             Buscando anúncios...
           </Text>
         </Box>
@@ -129,14 +129,16 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <SearchHeader
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onFiltersPress={() => setFiltersModalOpen(true)}
-        activeFiltersCount={activeFiltersCount}
-        showBackButton={showBackButton}
-        onBack={() => router.back()}
-      />
+      <Animated.View entering={FadeInDown.duration(300).springify().damping(18)}>
+        <SearchHeader
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onFiltersPress={() => setFiltersModalOpen(true)}
+          activeFiltersCount={activeFiltersCount}
+          showBackButton={showBackButton}
+          onBack={() => router.back()}
+        />
+      </Animated.View>
 
       <SearchActiveFilters
         filters={filters}
@@ -145,14 +147,17 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
       />
 
       {isError ? (
-        <Box className="flex-1 items-center justify-center px-8">
+        <Animated.View
+          entering={FadeInUp.duration(400).springify().damping(18)}
+          className="flex-1 items-center justify-center px-10"
+        >
           <Box
-            className="w-16 h-16 rounded-full items-center justify-center mb-4"
-            style={{ backgroundColor: colors.accentMuted }}
+            className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
+            style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)' }}
           >
-            <Search size={32} color={colors.accent} strokeWidth={1.5} />
+            <Search size={40} color={colors.error} strokeWidth={1.5} />
           </Box>
-          <Text size="md" className="text-error-500 text-center font-medium">
+          <Text size="lg" className="text-typography-950 font-bold text-center">
             Erro ao buscar
           </Text>
           <Text size="sm" className="text-typography-500 text-center mt-2">
@@ -160,12 +165,19 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           </Text>
           <Pressable
             onPress={() => refetch()}
-            className="mt-6 px-6 py-3 rounded-xl"
-            style={{ backgroundColor: colors.accent }}
+            className="mt-8 px-8 py-4 rounded-2xl"
+            style={{
+              backgroundColor: colors.accent,
+              shadowColor: colors.accent,
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.3,
+              shadowRadius: 8,
+              elevation: 6,
+            }}
           >
             <Text className="text-white font-bold">Tentar novamente</Text>
           </Pressable>
-        </Box>
+        </Animated.View>
       ) : (
         <FlatList
           data={cars}
@@ -177,7 +189,7 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             marginBottom: CARD_GAP,
             justifyContent: 'space-between',
           }}
-          contentContainerStyle={{ paddingBottom: 132, paddingTop: 16 }}
+          contentContainerStyle={{ paddingBottom: 132, paddingTop: 20 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -187,29 +199,29 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             />
           }
           ListHeaderComponent={
-            <Box className="px-4 mb-4">
+            <Box className="px-4 mb-6">
               <Text size="lg" className="text-typography-950 font-bold">
                 {total} {total === 1 ? 'anúncio encontrado' : 'anúncios encontrados'}
               </Text>
             </Box>
           }
           ListEmptyComponent={
-            <Animated.View entering={FadeInUp.duration(400).springify()}>
+            <Animated.View entering={FadeInUp.duration(400).springify().damping(18)}>
               <Box className="items-center justify-center py-16 px-8">
                 <Box
-                  className="w-20 h-20 rounded-full items-center justify-center mb-6"
+                  className="w-24 h-24 rounded-3xl items-center justify-center mb-6"
                   style={{ backgroundColor: colors.accentMuted }}
                 >
-                  <Car size={40} color={colors.text.placeholder} strokeWidth={1.5} />
+                  <Car size={48} color={colors.accent} strokeWidth={1.5} />
                 </Box>
-                <Text size="lg" className="text-typography-950 font-bold text-center">
+                <Text size="xl" className="text-typography-950 font-bold text-center">
                   Nenhum carro encontrado
                 </Text>
-                <Text size="sm" className="text-typography-500 text-center mt-2">
+                <Text size="sm" className="text-typography-500 text-center mt-3">
                   Tente ajustar os filtros ou a busca
                 </Text>
-                <Box className="mt-8">
-                  <Text size="sm" className="text-typography-500 mb-3 text-center">
+                <Box className="mt-10">
+                  <Text size="sm" className="text-typography-500 mb-4 text-center font-medium">
                     Sugestões de busca
                   </Text>
                   <VStack space="sm">
@@ -217,10 +229,14 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
                       <Pressable
                         key={suggestion}
                         onPress={() => handleSuggestionPress(suggestion)}
-                        className="py-3 px-4 rounded-xl"
-                        style={{ backgroundColor: colors.background.tertiary }}
+                        className="py-4 px-5 rounded-2xl"
+                        style={{
+                          backgroundColor: colors.background.secondary,
+                          borderWidth: 1,
+                          borderColor: colors.background.tertiary,
+                        }}
                       >
-                        <Text size="md" className="text-typography-700 font-medium">
+                        <Text size="md" className="text-typography-950 font-semibold">
                           {suggestion}
                         </Text>
                       </Pressable>

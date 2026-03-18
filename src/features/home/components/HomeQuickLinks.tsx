@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -47,7 +47,7 @@ export function HomeQuickLinks() {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 4 }}
+      contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8 }}
     >
       {QUICK_LINKS.map((item, index) => {
         const Icon = item.icon;
@@ -61,18 +61,18 @@ export function HomeQuickLinks() {
               onPress={() => handlePress(item.route)}
               className="rounded-2xl overflow-hidden"
               style={{
-                width: 110,
-                backgroundColor: colors.background.tertiary,
+                width: 112,
+                backgroundColor: colors.background.secondary,
                 borderWidth: 1,
                 borderColor: colors.background.tertiary,
               }}
             >
               <Box className="p-4">
                 <Box
-                  className="w-10 h-10 rounded-xl items-center justify-center mb-3"
+                  className="w-12 h-12 rounded-2xl items-center justify-center mb-3"
                   style={{ backgroundColor: colors.accentMuted }}
                 >
-                  <Icon size={22} color={colors.accent} strokeWidth={2} />
+                  <Icon size={24} color={colors.accent} strokeWidth={2} />
                 </Box>
                 <Text size="sm" className="text-typography-950 font-bold" numberOfLines={1}>
                   {item.label}
