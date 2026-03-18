@@ -1,15 +1,40 @@
 import '../../global.css';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GluestackUIProvider } from '@/shared/components/ui/gluestack-ui-provider';
 import { Providers } from '@/containers/Providers';
 import { StoreHydrationGate } from '@/containers/StoreHydrationGate';
 import { useThemeStore } from '@/features/theme/stores/themeStore';
 
-function getStatusBarStyle(mode: 'light' | 'dark' | 'system') {
-  if (mode === 'light') return 'dark';
-  if (mode === 'dark') return 'light';
-  return 'auto';
+const GRADIENT_COLORS = ['#0DA6F2', '#0a8cd4', '#0873a8'] as const;
+
+function StatusBarGradient() {
+  const insets = useSafeAreaInsets();
+  if (insets.top <= 0) return null;
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: insets.top,
+        zIndex: 9999,
+        overflow: 'hidden',
+      }}
+      pointerEvents="none"
+    >
+      <LinearGradient
+        colors={GRADIENT_COLORS}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{ flex: 1 }}
+      />
+    </View>
+  );
 }
 
 export default function RootLayout() {
@@ -17,12 +42,17 @@ export default function RootLayout() {
 
   return (
     <Providers>
-      <GluestackUIProvider mode={mode}>
-        <StatusBar style={getStatusBarStyle(mode)} />
-        <StoreHydrationGate>
-          <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
-        </StoreHydrationGate>
-      </GluestackUIProvider>
+      <SafeAreaProvider>
+        <GluestackUIProvider mode={mode}>
+          <StatusBar style="light" />
+          <StatusBarGradient />
+          <View style={{ flex: 1 }}>
+            <StoreHydrationGate>
+              <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+            </StoreHydrationGate>
+          </View>
+        </GluestackUIProvider>
+      </SafeAreaProvider>
     </Providers>
   );
 }
