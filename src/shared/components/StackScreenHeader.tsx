@@ -9,9 +9,11 @@ import { useColors } from '@/shared/theme';
 
 interface StackScreenHeaderProps {
   title: string;
+  /** Conteúdo customizado à direita (ex: share + favorito). Se não informado, mostra ícone de notificações. */
+  rightSlot?: React.ReactNode;
 }
 
-export function StackScreenHeader({ title }: StackScreenHeaderProps) {
+export function StackScreenHeader({ title, rightSlot }: StackScreenHeaderProps) {
   const router = useRouter();
   const colors = useColors();
 
@@ -23,16 +25,18 @@ export function StackScreenHeader({ title }: StackScreenHeaderProps) {
       <Pressable onPress={() => router.back()} className="p-2 -ml-2" style={{ width: 44 }}>
         <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
       </Pressable>
-      <Text size="lg" className="text-typography-950 font-bold flex-1 text-center">
+      <Text size="lg" className="text-typography-950 font-bold flex-1 text-center" numberOfLines={1}>
         {title}
       </Text>
-      <Pressable onPress={() => {}} className="p-2" style={{ width: 44, alignItems: 'flex-end' }}>
-        <Bell size={24} color={colors.text.secondary} strokeWidth={2} />
-        <Box
-          className="absolute top-1 right-1 w-2 h-2 rounded-full"
-          style={{ backgroundColor: colors.accent }}
-        />
-      </Pressable>
+      {rightSlot ?? (
+        <Pressable onPress={() => {}} className="p-2" style={{ width: 44, alignItems: 'flex-end' }}>
+          <Bell size={24} color={colors.text.secondary} strokeWidth={2} />
+          <Box
+            className="absolute top-1 right-1 w-2 h-2 rounded-full"
+            style={{ backgroundColor: colors.accent }}
+          />
+        </Pressable>
+      )}
     </HStack>
   );
 }

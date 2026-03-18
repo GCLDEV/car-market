@@ -13,7 +13,8 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { ArrowLeft, Send } from 'lucide-react-native';
+import { Send } from 'lucide-react-native';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useCar } from '@/features/cars/hooks/useCar';
 import { useMessages } from '../hooks/useMessages';
@@ -155,21 +156,8 @@ export function ChatScreen({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
-        {/* Header */}
         <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-          <HStack className="items-center px-4 py-4 border-b border-outline-100">
-            <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-            </Pressable>
-            <Box className="flex-1">
-              <Text size="md" className="text-typography-950 font-semibold">
-                {displayName}
-              </Text>
-              <Text size="xs" className="text-typography-500" numberOfLines={1}>
-                {carTitle}
-              </Text>
-            </Box>
-          </HStack>
+          <StackScreenHeader title={displayName} />
         </Animated.View>
 
         {/* Messages */}

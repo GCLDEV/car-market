@@ -8,7 +8,7 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Input, InputField } from '@/shared/components/ui/input';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
-import { ArrowLeft } from 'lucide-react-native';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { carsService } from '../services/carsService';
 import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -117,17 +117,8 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <Animated.View
-        entering={FadeInDown.duration(400).springify().damping(18)}
-      >
-        <HStack className="items-center px-4 py-4 border-b border-outline-100">
-          <Pressable onPress={onBack} className="p-2 mr-2">
-            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-          </Pressable>
-          <Text size="md" className="text-typography-950 font-semibold">
-            Editar anúncio
-          </Text>
-        </HStack>
+      <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
+        <StackScreenHeader title="Editar anúncio" />
       </Animated.View>
 
       <ScrollView

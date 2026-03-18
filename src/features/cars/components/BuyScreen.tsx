@@ -9,7 +9,8 @@ import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { ArrowLeft, Car, CheckCircle, User } from 'lucide-react-native';
+import { Car, CheckCircle, User } from 'lucide-react-native';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { formatPrice } from '@/shared/utils/formatPrice';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCar } from '../hooks/useCar';
@@ -83,16 +84,8 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
           />
         }
       >
-        {/* Header */}
         <Animated.View entering={anim.header}>
-          <HStack className="items-center px-4 py-4 border-b border-outline-100">
-            <Pressable onPress={onBack} className="p-2 mr-2">
-              <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-            </Pressable>
-            <Text size="sm" className="text-typography-400 flex-1">
-              Finalizar compra
-            </Text>
-          </HStack>
+          <StackScreenHeader title="Finalizar compra" />
         </Animated.View>
 
         {/* Resumo do veículo */}

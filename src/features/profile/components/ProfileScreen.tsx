@@ -20,6 +20,7 @@ import {
   ChevronRight,
 } from 'lucide-react-native';
 import { ScreenHeader } from '@/shared/components/ScreenHeader';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { authService } from '@/features/auth/services/authService';
 import { useThemeStore } from '@/features/theme/stores/themeStore';
@@ -78,7 +79,11 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={FadeIn.duration(300)}>
-        <ScreenHeader title="Meu perfil" />
+        {inTabLayout ? (
+          <ScreenHeader title="Meu perfil" />
+        ) : (
+          <StackScreenHeader title="Meu perfil" />
+        )}
       </Animated.View>
 
       <ScrollView

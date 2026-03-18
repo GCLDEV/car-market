@@ -1,20 +1,21 @@
 import React, { useCallback } from 'react';
 import { ScrollView, Alert, RefreshControl } from 'react-native';
 import Animated, { FadeInDown, FadeIn, FadeInUp } from 'react-native-reanimated';
+import { HStack } from '@/shared/components/ui/hstack';
 import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
 import { Text } from '@/shared/components/ui/text';
 import { Box } from '@/shared/components/ui/box';
-import { Pencil, Pause, Play, Trash2, MessageCircle } from 'lucide-react-native';
+import { Pencil, Pause, Play, Trash2, MessageCircle, Share2, Heart, Bell } from 'lucide-react-native';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { carsService } from '../services/carsService';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { useFavoritesStore } from '@/features/favorites/stores/favoritesStore';
 import { useCar } from '../hooks/useCar';
 import { useColors } from '@/shared/theme';
-import { CarDetailHeader } from './CarDetailHeader';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { CarDetailImageGallery } from './CarDetailImageGallery';
 import { CarDetailInfoCard } from './CarDetailInfoCard';
 
@@ -203,12 +204,28 @@ export function CarDetailScreen({
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={anim.header}>
-        <CarDetailHeader
-          onBack={onBack}
-          onShare={() => {}}
-          onFavorite={carId ? () => toggleFavorite(carId) : undefined}
-          isFavorite={isFavorite}
-          showFavorite={!!carId}
+        <StackScreenHeader
+          title={car.title}
+          rightSlot={
+            <HStack space="xs" className="items-center">
+              {carId && (
+                <Pressable onPress={() => toggleFavorite(carId)} className="p-2">
+                  <Heart
+                    size={22}
+                    color={isFavorite ? colors.error : colors.text.secondary}
+                    strokeWidth={2}
+                    fill={isFavorite ? colors.error : 'transparent'}
+                  />
+                </Pressable>
+              )}
+              <Pressable onPress={() => {}} className="p-2">
+                <Share2 size={22} color={colors.text.secondary} strokeWidth={2} />
+              </Pressable>
+              <Pressable onPress={() => {}} className="p-2">
+                <Bell size={22} color={colors.text.secondary} strokeWidth={2} />
+              </Pressable>
+            </HStack>
+          }
         />
       </Animated.View>
 

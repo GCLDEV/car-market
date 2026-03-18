@@ -1,14 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
-import { HStack } from '@/shared/components/ui/hstack';
 import { Text } from '@/shared/components/ui/text';
-import { Pressable } from '@/shared/components/ui/pressable';
-import { ArrowLeft } from 'lucide-react-native';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useColors } from '@/shared/theme';
 import { parsePriceToNumber } from '@/shared/utils/formatPrice';
 import {
   CreateCarForm,
@@ -37,7 +34,6 @@ const INITIAL_FORM: CreateCarFormValues = {
 
 export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
   const queryClient = useQueryClient();
-  const colors = useColors();
   const user = useAuthStore((s) => s.user);
   const [form, setForm] = useState<CreateCarFormValues>(INITIAL_FORM);
 
@@ -109,14 +105,7 @@ export function CreateCarScreen({ onSuccess, onBack }: CreateCarScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <Animated.View entering={FadeInDown.duration(400).springify().damping(18)}>
-        <HStack className="items-center px-4 py-4 border-b border-outline-100">
-          <Pressable onPress={onBack} className="p-2 mr-2">
-            <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
-          </Pressable>
-          <Text size="md" className="text-typography-950 font-semibold">
-            Novo anúncio
-          </Text>
-        </HStack>
+        <StackScreenHeader title="Novo anúncio" />
       </Animated.View>
 
       <Animated.View

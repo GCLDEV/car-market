@@ -7,7 +7,8 @@ import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { Car, Play, ArrowLeft, Share2 } from 'lucide-react-native';
+import { Car, Play } from 'lucide-react-native';
+import { StackScreenHeader } from '@/shared/components/StackScreenHeader';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCar } from '../hooks/useCar';
 import { useColors } from '@/shared/theme';
@@ -52,14 +53,7 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
 
   return (
     <SafeAreaView className="flex-1 bg-background-100">
-      <HStack className="items-center justify-between px-4 py-4 bg-background-0">
-        <Pressable onPress={onBack} className="p-2">
-          <ArrowLeft size={24} color={colors.text.primary} strokeWidth={2} />
-        </Pressable>
-        <Pressable onPress={onShare} className="p-2">
-          <Share2 size={24} color={colors.text.primary} strokeWidth={2} />
-        </Pressable>
-      </HStack>
+      <StackScreenHeader title="Vídeo" />
 
       <Box className="flex-1 px-4 pt-4">
         <Box className="flex-1 rounded-xl overflow-hidden bg-background-0 shadow-md">
