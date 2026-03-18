@@ -1,8 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, View, KeyboardAvoidingView, Platform } from 'react-native';
+import {
+  ScrollView,
+  View,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+} from 'react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
-import { VStack } from '@/shared/components/ui/vstack';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { Input, InputField, InputSlot } from '@/shared/components/ui/input';
@@ -16,21 +21,20 @@ import {
   SelectContent,
   SelectItem,
 } from '@/shared/components/ui/select';
-import {
-  RadioGroup,
-  Radio,
-  RadioIndicator,
-  RadioLabel,
-  RadioIcon,
-} from '@/shared/components/ui/radio';
-import {
-  Checkbox,
-  CheckboxIndicator,
-  CheckboxLabel,
-  CheckboxIcon,
-} from '@/shared/components/ui/checkbox';
 import { MultiImageUpload } from '@/shared/components/ui/multi-image-upload';
-import { ChevronDown, MapPin, Search, Car, DollarSign, FileText } from 'lucide-react-native';
+import {
+  ChevronDown,
+  MapPin,
+  Search,
+  Car,
+  DollarSign,
+  FileText,
+  Images,
+  Info,
+  Settings,
+  Tag,
+  MapPinned,
+} from 'lucide-react-native';
 import { maskMoney } from '@/shared/utils/masks';
 import { useColors } from '@/shared/theme';
 import { Spinner } from '@/shared/components/ui/spinner';
@@ -59,6 +63,61 @@ interface CreateCarFormProps {
   isValid: boolean;
 }
 
+function SectionHeader({
+  icon: Icon,
+  title,
+  subtitle,
+  colors,
+  first,
+}: {
+  icon: React.ElementType;
+  title: string;
+  subtitle?: string;
+  colors: ReturnType<typeof useColors>;
+  first?: boolean;
+}) {
+  return (
+    <View style={{ marginTop: first ? 20 : 24, marginBottom: 16 }}>
+      <HStack className="items-center" space="sm">
+      <Box
+        className="w-10 h-10 rounded-2xl items-center justify-center"
+        style={{ backgroundColor: colors.accentMuted }}
+      >
+        <Icon size={20} color={colors.accent} strokeWidth={2} />
+      </Box>
+      <Box>
+        <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+          {title}
+        </Text>
+        {subtitle && (
+          <Text size="xs" className="text-typography-500 mt-0.5">
+            {subtitle}
+          </Text>
+        )}
+      </Box>
+    </HStack>
+    </View>
+  );
+}
+
+function FormField({
+  label,
+  children,
+  colors,
+}: {
+  label: string;
+  children: React.ReactNode;
+  colors: ReturnType<typeof useColors>;
+}) {
+  return (
+    <View style={styles.field}>
+      <Text size="xs" className="font-medium mb-2" style={{ color: colors.text.muted }}>
+        {label}
+      </Text>
+      {children}
+    </View>
+  );
+}
 
 export function CreateCarForm({
   form,
@@ -85,15 +144,25 @@ export function CreateCarForm({
 
   const cardStyle = {
     backgroundColor: colors.background.secondary,
+    borderRadius: 20,
+    padding: 20,
+    ...Platform.select({
+      ios: {
+        shadowColor: colors.black,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.06,
+        shadowRadius: 12,
+      },
+      android: { elevation: 4 },
+    }),
     borderWidth: 1,
     borderColor: colors.background.tertiary,
   };
 
-  const inputBg = { backgroundColor: colors.background.tertiary };
-
-  const rowStyle = {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.background.tertiary,
+  const inputStyle = {
+    backgroundColor: colors.background.tertiary,
+    borderRadius: 14,
+    borderWidth: 0,
   };
 
   return (
@@ -104,34 +173,38 @@ export function CreateCarForm({
     >
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Seção: Fotos (primeiro item) */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-4 px-1">
-          Fotos do veículo
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4">
-            <MultiImageUpload
-              value={form.imageUrls}
-              onChange={(v) => onChange({ imageUrls: v })}
-              placeholder="Adicionar fotos do carro"
-              maxCount={10}
-            />
-          </View>
+        {/* Fotos */}
+        <SectionHeader
+          icon={Images}
+          title="Fotos do veículo"
+          subtitle="A primeira foto será a capa do anúncio"
+          colors={colors}
+          first
+        />
+        <Box style={cardStyle}>
+          <MultiImageUpload
+            value={form.imageUrls}
+            onChange={(v) => onChange({ imageUrls: v })}
+            placeholder="Adicionar fotos"
+            maxCount={10}
+          />
         </Box>
 
-        {/* Seção: Informações básicas */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-6 px-1">
-          Informações básicas
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Título do anúncio</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputSlot className="pl-3">
-                <Car size={20} color={colors.text.secondary} strokeWidth={2} />
+        {/* Informações básicas */}
+        <SectionHeader
+          icon={Info}
+          title="Informações básicas"
+          subtitle="Título e condição do veículo"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <FormField label="Título do anúncio" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <InputSlot className="pl-4">
+                <Car size={20} color={colors.accent} strokeWidth={2} />
               </InputSlot>
               <InputField
                 placeholder="Ex: Honda Civic 2020 completo"
@@ -140,31 +213,55 @@ export function CreateCarForm({
                 placeholderTextColor={colors.text.placeholder}
               />
             </Input>
-          </View>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Condição</Text>
-            <RadioGroup
-              value={form.condition}
-              onChange={(v) => onChange({ condition: (v || 'used') as 'new' | 'used' })}
-              className="flex-row gap-6"
-            >
-              <Radio value="new" size="md">
-                <RadioIndicator>
-                  <RadioIcon />
-                </RadioIndicator>
-                <RadioLabel>Novo</RadioLabel>
-              </Radio>
-              <Radio value="used" size="md">
-                <RadioIndicator>
-                  <RadioIcon />
-                </RadioIndicator>
-                <RadioLabel>Usado</RadioLabel>
-              </Radio>
-            </RadioGroup>
-          </View>
-          <View className="px-5 py-4">
-            <Text size="xs" className="text-typography-500 mb-2">Ano</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
+          </FormField>
+
+          <FormField label="Condição" colors={colors}>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <Pressable
+                onPress={() => onChange({ condition: 'new' })}
+                style={[
+                  styles.segmentedButton,
+                  {
+                    backgroundColor:
+                      form.condition === 'new' ? colors.accent : colors.background.tertiary,
+                  },
+                ]}
+              >
+                <Text
+                  size="sm"
+                  className="font-semibold"
+                  style={{
+                    color: form.condition === 'new' ? colors.white : colors.text.secondary,
+                  }}
+                >
+                  Novo
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => onChange({ condition: 'used' })}
+                style={[
+                  styles.segmentedButton,
+                  {
+                    backgroundColor:
+                      form.condition === 'used' ? colors.accent : colors.background.tertiary,
+                  },
+                ]}
+              >
+                <Text
+                  size="sm"
+                  className="font-semibold"
+                  style={{
+                    color: form.condition === 'used' ? colors.white : colors.text.secondary,
+                  }}
+                >
+                  Usado
+                </Text>
+              </Pressable>
+            </View>
+          </FormField>
+
+          <FormField label="Ano" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
               <InputField
                 placeholder="Ex: 2024"
                 value={form.year}
@@ -173,24 +270,26 @@ export function CreateCarForm({
                 placeholderTextColor={colors.text.placeholder}
               />
             </Input>
-          </View>
+          </FormField>
         </Box>
 
-        {/* Seção: Dados do veículo */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-6 px-1">
-          Dados do veículo
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Marca</Text>
+        {/* Dados do veículo */}
+        <SectionHeader
+          icon={Settings}
+          title="Dados do veículo"
+          subtitle="Marca, modelo e especificações"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <FormField label="Marca" colors={colors}>
             <Select
               selectedValue={form.brand}
               onValueChange={(v) => onChange({ brand: v ?? '' })}
             >
               <SelectTrigger
                 size="lg"
-                className="rounded-xl min-h-12 border-0"
-                style={inputBg}
+                className="rounded-2xl min-h-12 border-0"
+                style={inputStyle}
               >
                 <SelectInput
                   placeholder="Selecione a marca"
@@ -207,10 +306,10 @@ export function CreateCarForm({
                 </SelectContent>
               </SelectPortal>
             </Select>
-          </View>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Modelo</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
+          </FormField>
+
+          <FormField label="Modelo" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
               <InputField
                 placeholder="Ex: Civic"
                 value={form.model}
@@ -218,82 +317,110 @@ export function CreateCarForm({
                 placeholderTextColor={colors.text.placeholder}
               />
             </Input>
-          </View>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Quilometragem (km)</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputField
-                placeholder="Ex: 50000"
-                value={form.mileage}
-                onChangeText={(v) => onChange({ mileage: v.replace(/\D/g, '') })}
-                keyboardType="number-pad"
-                placeholderTextColor={colors.text.placeholder}
-              />
-            </Input>
-          </View>
-          <View className="px-5 py-4">
-            <Text size="xs" className="text-typography-500 mb-2">Cor</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputField
-                placeholder="Ex: Preto"
-                value={form.color}
-                onChangeText={(v) => onChange({ color: v })}
-                placeholderTextColor={colors.text.placeholder}
-              />
-            </Input>
+          </FormField>
+
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <FormField label="Quilometragem (km)" colors={colors}>
+                <Input
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl h-12 border-0"
+                  style={inputStyle}
+                >
+                  <InputField
+                    placeholder="50.000"
+                    value={form.mileage}
+                    onChangeText={(v) => onChange({ mileage: v.replace(/\D/g, '') })}
+                    keyboardType="number-pad"
+                    placeholderTextColor={colors.text.placeholder}
+                  />
+                </Input>
+              </FormField>
+            </View>
+            <View style={{ flex: 1 }}>
+              <FormField label="Cor" colors={colors}>
+                <Input
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl h-12 border-0"
+                  style={inputStyle}
+                >
+                  <InputField
+                    placeholder="Preto"
+                    value={form.color}
+                    onChangeText={(v) => onChange({ color: v })}
+                    placeholderTextColor={colors.text.placeholder}
+                  />
+                </Input>
+              </FormField>
+            </View>
           </View>
         </Box>
 
-        {/* Seção: Características */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-6 px-1">
-          Características (opcional)
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputSlot className="pl-3">
-                <Search size={18} color={colors.text.secondary} strokeWidth={2} />
+        {/* Características */}
+        <SectionHeader
+          icon={Tag}
+          title="Características"
+          subtitle="Opcional • Selecione os itens de série"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <FormField label="Buscar" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <InputSlot className="pl-4">
+                <Search size={18} color={colors.accent} strokeWidth={2} />
               </InputSlot>
               <InputField
-                placeholder="Buscar características"
+                placeholder="Filtrar características..."
                 value={featureSearch}
                 onChangeText={setFeatureSearch}
                 placeholderTextColor={colors.text.placeholder}
                 className="pl-3"
               />
             </Input>
-          </View>
-          <View className="px-5 py-4">
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-              {filteredFeatures.map((f) => (
-                <Checkbox
+          </FormField>
+          <View style={styles.chipGrid}>
+            {filteredFeatures.map((f) => {
+              const selected = form.features.includes(f);
+              return (
+                <Pressable
                   key={f}
-                  value={f}
-                  isChecked={form.features.includes(f)}
-                  onChange={() => toggleFeature(f)}
-                  size="md"
-                  className="w-[47%]"
+                  onPress={() => toggleFeature(f)}
+                  style={[
+                    styles.chip,
+                    {
+                      backgroundColor: selected ? colors.accentMuted : colors.background.tertiary,
+                      borderColor: selected ? colors.accent : colors.background.tertiary,
+                      borderWidth: selected ? 1.5 : 1,
+                    },
+                  ]}
                 >
-                  <CheckboxIndicator>
-                    <CheckboxIcon />
-                  </CheckboxIndicator>
-                  <CheckboxLabel>{f}</CheckboxLabel>
-                </Checkbox>
-              ))}
-            </View>
+                  <Text
+                    size="sm"
+                    className="font-medium"
+                    style={{ color: selected ? colors.accent : colors.text.secondary }}
+                  >
+                    {f}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
         </Box>
 
-        {/* Seção: Localização e preço */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-6 px-1">
-          Localização e preço
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4" style={rowStyle}>
-            <Text size="xs" className="text-typography-500 mb-2">Localização</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputSlot className="pl-3">
-                <MapPin size={18} color={colors.text.secondary} strokeWidth={2} />
+        {/* Localização e preço */}
+        <SectionHeader
+          icon={MapPinned}
+          title="Localização e preço"
+          subtitle="Onde está e quanto custa"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <FormField label="Localização" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <InputSlot className="pl-4">
+                <MapPin size={18} color={colors.accent} strokeWidth={2} />
               </InputSlot>
               <InputField
                 placeholder="Cidade ou região"
@@ -303,61 +430,79 @@ export function CreateCarForm({
                 className="pl-3"
               />
             </Input>
-          </View>
-          <View className="px-5 py-4">
-            <Text size="xs" className="text-typography-500 mb-2">Preço (R$)</Text>
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputSlot className="pl-3">
-                <DollarSign size={18} color={colors.text.secondary} strokeWidth={2} />
+          </FormField>
+
+          <FormField label="Preço (R$)" colors={colors}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-14 border-0"
+              style={{
+                ...inputStyle,
+                borderWidth: 2,
+                borderColor: form.price ? colors.accentMuted : 'transparent',
+              }}
+            >
+              <InputSlot className="pl-4">
+                <DollarSign size={22} color={colors.accent} strokeWidth={2} />
               </InputSlot>
               <InputField
-                placeholder="Ex: 85.000"
+                placeholder="85.000"
                 value={form.price}
                 onChangeText={(v) => onChange({ price: maskMoney(v) })}
                 keyboardType="numeric"
                 placeholderTextColor={colors.text.placeholder}
-                className="pl-3"
+                className="pl-3 text-lg font-bold"
               />
             </Input>
-          </View>
+          </FormField>
         </Box>
 
-        {/* Seção: Descrição */}
-        <Text size="sm" className="text-typography-500 font-medium mb-3 mt-6 px-1">
-          Descrição (opcional)
-        </Text>
-        <Box className="rounded-3xl overflow-hidden" style={cardStyle}>
-          <View className="px-5 py-4">
-            <Input size="lg" variant="outline" className="rounded-xl border-0" style={inputBg}>
-              <InputSlot className="pl-3 self-start pt-3">
-                <FileText size={18} color={colors.text.secondary} strokeWidth={2} />
+        {/* Descrição */}
+        <SectionHeader
+          icon={FileText}
+          title="Descrição"
+          subtitle="Opcional • Conte mais sobre o veículo"
+          colors={colors}
+        />
+        <Box style={cardStyle}>
+          <FormField label="Detalhes adicionais" colors={colors}>
+            <Input size="lg" variant="outline" className="rounded-2xl border-0" style={inputStyle}>
+              <InputSlot className="pl-4 self-start pt-4">
+                <FileText size={18} color={colors.accent} strokeWidth={2} />
               </InputSlot>
               <InputField
-                placeholder="Descreva o veículo, histórico de manutenção, etc."
+                placeholder="Histórico de manutenção, itens inclusos, motivo da venda..."
                 value={form.description}
                 onChangeText={(v) => onChange({ description: v })}
                 multiline
                 numberOfLines={4}
                 placeholderTextColor={colors.text.placeholder}
-                className="min-h-[100px] py-3 pl-3"
+                className="min-h-[100px] py-4 pl-3"
               />
             </Input>
-          </View>
+          </FormField>
         </Box>
 
         {/* CTA */}
         <Pressable
           onPress={onSubmit}
           disabled={!isValid || isSubmitting}
-          className="mt-8 py-4 rounded-2xl items-center justify-center overflow-hidden"
-          style={{
-            backgroundColor: isValid ? colors.accent : colors.background.tertiary,
-            shadowColor: isValid ? colors.accent : 'transparent',
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: isValid ? 0.3 : 0,
-            shadowRadius: 8,
-            elevation: isValid ? 6 : 0,
-          }}
+          style={[
+            styles.cta,
+            {
+              backgroundColor: isValid ? colors.accent : colors.background.tertiary,
+              ...Platform.select({
+                ios: {
+                  shadowColor: isValid ? colors.accent : 'transparent',
+                  shadowOffset: { width: 0, height: 6 },
+                  shadowOpacity: isValid ? 0.4 : 0,
+                  shadowRadius: 12,
+                },
+                android: { elevation: isValid ? 8 : 2 },
+              }),
+            },
+          ]}
         >
           {isSubmitting ? (
             <HStack space="sm" className="items-center">
@@ -380,3 +525,37 @@ export function CreateCarForm({
     </KeyboardAvoidingView>
   );
 }
+
+const styles = StyleSheet.create({
+  field: {
+    marginBottom: 20,
+  },
+  segmentedButton: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 14,
+    alignItems: 'center',
+    backgroundColor: 'rgba(128,128,128,0.1)',
+  },
+  chip: {
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  chipGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginTop: 8,
+  },
+  cta: {
+    marginTop: 32,
+    paddingVertical: 18,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

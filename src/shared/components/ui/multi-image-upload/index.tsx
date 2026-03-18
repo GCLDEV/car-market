@@ -142,23 +142,23 @@ export function MultiImageUpload({
                 style={{
                   width: IMAGE_SIZE,
                   height: IMAGE_SIZE,
-                  borderRadius: 12,
+                  borderRadius: 14,
                 }}
                 resizeMode="cover"
               />
               <Pressable
                 onPress={() => removeImage(index)}
-                className="absolute -top-2 -right-2 w-7 h-7 rounded-full items-center justify-center"
+                className="absolute -top-1 -right-1 w-6 h-6 rounded-full items-center justify-center"
                 style={{
                   backgroundColor: colors.error,
                   shadowColor: colors.black,
                   shadowOffset: { width: 0, height: 1 },
-                  shadowOpacity: 0.3,
-                  shadowRadius: 2,
-                  elevation: 3,
+                  shadowOpacity: 0.25,
+                  shadowRadius: 3,
+                  elevation: 4,
                 }}
               >
-                <X size={14} color={colors.white} strokeWidth={2.5} />
+                <X size={12} color={colors.white} strokeWidth={2.5} />
               </Pressable>
             </Box>
           );
@@ -167,20 +167,23 @@ export function MultiImageUpload({
         {urls.length < maxCount && (
           <Pressable onPress={showImageOptions} disabled={uploading}>
             <Box
-              className="items-center justify-center border-2 border-dashed"
+              className="items-center justify-center"
               style={{
                 width: IMAGE_SIZE,
                 height: IMAGE_SIZE,
-                borderRadius: 12,
-                borderColor: colors.text.placeholder,
+                borderRadius: 14,
+                borderWidth: 2,
+                borderStyle: 'dashed',
+                borderColor: colors.accent,
+                backgroundColor: colors.accentMuted,
               }}
             >
               {uploading ? (
                 <Spinner size="small" color={colors.accent} />
               ) : (
                 <>
-                  <ImagePlus size={28} color={colors.text.placeholder} strokeWidth={1.5} />
-                  <Text size="xs" className="text-typography-500 mt-1">
+                  <ImagePlus size={26} color={colors.accent} strokeWidth={2} />
+                  <Text size="xs" className="font-medium mt-1" style={{ color: colors.accent }}>
                     {urls.length === 0 ? placeholder : '+'}
                   </Text>
                 </>
@@ -190,7 +193,7 @@ export function MultiImageUpload({
         )}
       </View>
       {urls.length > 0 && (
-        <Text size="xs" className="text-typography-500 mt-2">
+        <Text size="xs" className="text-typography-500 mt-3">
           {urls.length} {urls.length === 1 ? 'foto' : 'fotos'} • Toque para adicionar mais
         </Text>
       )}
