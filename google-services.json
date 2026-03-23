@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "636915309529",
+    "project_id": "car-market-aff11",
+    "storage_bucket": "car-market-aff11.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:636915309529:android:73aafc31aba084e18797c8",
+        "android_client_info": {
+          "package_name": "com.gcldev99.carmarket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2kf02bKEkGCezTWmAAR_CqUaRVU6l0CM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
