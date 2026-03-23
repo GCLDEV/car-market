@@ -32,7 +32,7 @@ yarn-error.*
 
 # Firebase service account (secrets)
 *-service-account*.json
-firebase-adminsdk*.json
+*firebase-adminsdk*.json
 
 # local env files
 .env*.local
