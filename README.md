@@ -2,6 +2,8 @@
 
 Marketplace de carros — app mobile cross-platform (Expo + React Native).
 
+![Car Market — Interface do app](cover.png)
+
 ## Stack
 
 | Camada | Tecnologia |
