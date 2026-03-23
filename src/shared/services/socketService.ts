@@ -45,3 +45,33 @@ export function onMessageNew(callback: (message: unknown) => void) {
   socket.on('message:new', callback);
   return () => socket?.off('message:new', callback);
 }
+
+export interface TypingPayload {
+  carId: string;
+  senderId: string;
+  senderName?: string;
+}
+
+export function emitTypingStart(payload: {
+  carId: string;
+  receiverId: string;
+  senderName?: string;
+}) {
+  socket?.emit('typing:start', payload);
+}
+
+export function emitTypingStop(payload: { carId: string; receiverId: string }) {
+  socket?.emit('typing:stop', payload);
+}
+
+export function onTypingStart(callback: (payload: TypingPayload) => void) {
+  if (!socket) return () => {};
+  socket.on('typing:start', callback);
+  return () => socket?.off('typing:start', callback);
+}
+
+export function onTypingStop(callback: (payload: { carId: string; senderId: string }) => void) {
+  if (!socket) return () => {};
+  socket.on('typing:stop', callback);
+  return () => socket?.off('typing:stop', callback);
+}

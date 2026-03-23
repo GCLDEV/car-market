@@ -1,14 +1,13 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Dimensions,
-  KeyboardAvoidingView,
-  Platform,
   RefreshControl,
   ScrollView,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -22,6 +21,13 @@ import { useCar } from '@/features/cars/hooks/useCar';
 import { useMessages } from '../hooks/useMessages';
 import { useSendMessage } from '../hooks/useSendMessage';
 import { useColors } from '@/shared/theme';
+import {
+  emitTypingStart,
+  emitTypingStop,
+  onMessageNew,
+  onTypingStart,
+  onTypingStop,
+} from '@/shared/services/socketService';
 import type { Message } from '../types';
 
 interface ChatScreenProps {
@@ -73,6 +79,9 @@ function MessageBubble({ message, isOwn }: { message: Message; isOwn: boolean })
   );
 }
 
+const TYPING_DEBOUNCE_MS = 400;
+const TYPING_STOP_MS = 2000;
+
 export function ChatScreen({
   carId,
   otherUserId,
@@ -85,6 +94,9 @@ export function ChatScreen({
   const inputWidth = screenWidth - 32 - 48 - 12;
   const user = useAuthStore((s) => s.user);
   const [inputText, setInputText] = useState('');
+  const [otherUserTyping, setOtherUserTyping] = useState<string | null>(null);
+  const stopTypingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { data: car, isLoading: carLoading, isError: carError } = useCar(carId);
   const currentUserId = user?.id;
@@ -109,9 +121,95 @@ export function ChatScreen({
       ? (otherUserName ?? 'Comprador')
       : car?.user?.name ?? 'Vendedor';
 
+  const otherTypingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Limpa indicativo quando o outro envia mensagem
+  useEffect(() => {
+    if (!otherId) return;
+    const unsub = onMessageNew((msg: unknown) => {
+      const m = msg as { senderId?: string };
+      if (m?.senderId === otherId) setOtherUserTyping(null);
+    });
+    return unsub;
+  }, [otherId]);
+
+  // Escuta indicativo de digitação do outro usuário
+  useEffect(() => {
+    if (!carId || !currentUserId || !otherId) return;
+
+    const unsubStart = onTypingStart((payload) => {
+      if (payload.carId === carId && payload.senderId === otherId) {
+        if (otherTypingTimeoutRef.current) clearTimeout(otherTypingTimeoutRef.current);
+        setOtherUserTyping(payload.senderName ?? displayName);
+        otherTypingTimeoutRef.current = setTimeout(() => {
+          setOtherUserTyping(null);
+          otherTypingTimeoutRef.current = null;
+        }, TYPING_STOP_MS + 500);
+      }
+    });
+
+    const unsubStop = onTypingStop((payload) => {
+      if (payload.carId === carId && payload.senderId === otherId) {
+        if (otherTypingTimeoutRef.current) clearTimeout(otherTypingTimeoutRef.current);
+        otherTypingTimeoutRef.current = null;
+        setOtherUserTyping(null);
+      }
+    });
+
+    return () => {
+      unsubStart();
+      unsubStop();
+      if (otherTypingTimeoutRef.current) clearTimeout(otherTypingTimeoutRef.current);
+    };
+  }, [carId, currentUserId, otherId, displayName]);
+
+  // Limpa indicativo do outro ao sair da tela
+  useEffect(() => {
+    return () => {
+      if (carId && otherId && currentUserId) {
+        emitTypingStop({ carId, receiverId: otherId });
+      }
+      if (stopTypingRef.current) clearTimeout(stopTypingRef.current);
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    };
+  }, [carId, otherId, currentUserId]);
+
+  const handleTextChange = useCallback(
+    (text: string) => {
+      setInputText(text);
+
+      if (!carId || !otherId) return;
+
+      // Reset timer de "parou de digitar"
+      if (stopTypingRef.current) clearTimeout(stopTypingRef.current);
+      stopTypingRef.current = setTimeout(() => {
+        emitTypingStop({ carId, receiverId: otherId });
+        stopTypingRef.current = null;
+      }, TYPING_STOP_MS);
+
+      // Emite "está digitando" com debounce (evita flood a cada tecla)
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+      if (text.trim()) {
+        typingTimeoutRef.current = setTimeout(() => {
+          emitTypingStart({
+            carId,
+            receiverId: otherId,
+            senderName: user?.name,
+          });
+          typingTimeoutRef.current = null;
+        }, TYPING_DEBOUNCE_MS);
+      } else {
+        emitTypingStop({ carId, receiverId: otherId });
+      }
+    },
+    [carId, otherId, user?.name],
+  );
+
   const handleSend = useCallback(() => {
     const text = inputText.trim();
     if (!text || !currentUserId || !otherId || !carId) return;
+
+    emitTypingStop({ carId, receiverId: otherId });
 
     sendMessage.mutate(
       {
@@ -164,18 +262,13 @@ export function ChatScreen({
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background.primary }}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
-      >
-        <ChatHeader
-          title={displayName}
-          subtitle={carTitle}
-          onBack={onBack}
-        />
+      <ChatHeader
+        title={displayName}
+        subtitle={carTitle}
+        onBack={onBack}
+      />
 
-        <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }}>
         {messagesLoading ? (
           <Box className="flex-1 items-center justify-center">
             <Spinner size="large" color={colors.accent} />
@@ -235,7 +328,39 @@ export function ChatScreen({
             ))}
           </ScrollView>
         )}
-        </View>
+      </View>
+
+      <KeyboardStickyView
+        offset={{ opened: 15 }}
+        style={{
+          backgroundColor: colors.background.primary,
+          borderTopWidth: 1,
+          borderTopColor: colors.background.tertiary,
+        }}
+      >
+        {otherUserTyping && (
+          <HStack
+            className="px-4 py-2 items-center"
+            style={{
+              backgroundColor: colors.background.secondary,
+              borderTopWidth: 1,
+              borderTopColor: colors.background.tertiary,
+            }}
+          >
+            <Box
+              className="mr-2"
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: colors.accent,
+              }}
+            />
+            <Text size="sm" style={{ color: colors.text.muted }}>
+              {otherUserTyping} está digitando...
+            </Text>
+          </HStack>
+        )}
 
         <View
           style={{
@@ -244,14 +369,11 @@ export function ChatScreen({
             paddingHorizontal: 16,
             paddingTop: 12,
             paddingBottom: Math.max(12, insets.bottom),
-            borderTopWidth: 1,
-            borderTopColor: colors.background.tertiary,
-            backgroundColor: colors.background.primary,
           }}
         >
           <TextInput
             value={inputText}
-            onChangeText={setInputText}
+            onChangeText={handleTextChange}
             placeholder="Digite sua mensagem..."
             placeholderTextColor={colors.text.placeholder}
             multiline
@@ -303,7 +425,7 @@ export function ChatScreen({
             </View>
           </TouchableOpacity>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardStickyView>
     </SafeAreaView>
   );
 }
