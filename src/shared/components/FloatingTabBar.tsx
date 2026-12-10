@@ -1,5 +1,5 @@
 import React from 'react';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { BottomTabBarProps } from 'expo-router/tabs';
 import { Home, Heart, User } from 'lucide-react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Pressable } from '@/shared/components/ui/pressable';
@@ -11,7 +11,7 @@ const TAB_ITEMS = [
   { name: 'profile', label: 'Profile', Icon: User },
 ] as const;
 
-export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function FloatingTabBar({ state, descriptors, emitter, navigateToTab }: BottomTabBarProps) {
   const colors = useColors();
 
   return (
@@ -27,13 +27,13 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
         const isFocused = state.routes[state.index].key === route.key;
 
         const onPress = () => {
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: 'tabPress',
             target: route.key,
             canPreventDefault: true,
           });
           if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+            navigateToTab(route.key);
           }
         };
 

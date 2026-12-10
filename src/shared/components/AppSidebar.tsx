@@ -5,7 +5,7 @@ import {
   DrawerContentScrollView,
   DrawerItem,
   type DrawerContentComponentProps,
-} from '@react-navigation/drawer';
+} from 'expo-router/drawer';
 import { Home, Heart, MessageCircle, Bell } from 'lucide-react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';

@@ -1,3 +1,4 @@
+import { File } from 'expo-file-system';
 import { api } from './api';
 import type { ApiResponse } from '@/shared/types/api';
 import { useAuthStore } from '@/features/auth/stores/authStore';
@@ -8,9 +9,9 @@ const BASE_URL = process.env.EXPO_PUBLIC_API_URL || '';
 const isNgrok = BASE_URL.includes('ngrok');
 
 /** Upload direto ao Cloudinary (evita ngrok/timeout com arquivos grandes) */
-async function uploadToCloudinary(uri: string, filename: string, type: string): Promise<string> {
+async function uploadToCloudinary(uri: string, filename: string): Promise<string> {
   const formData = new FormData();
-  formData.append('file', { uri, name: filename, type } as unknown as Blob);
+  formData.append('file', new File(uri), filename);
   formData.append('upload_preset', CLOUDINARY_PRESET!);
 
   const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`;
@@ -28,12 +29,12 @@ async function uploadToCloudinary(uri: string, filename: string, type: string): 
 }
 
 /** Upload via API (usa quando Cloudinary direto não está configurado) */
-async function uploadViaApi(uri: string, filename: string, type: string): Promise<string> {
+async function uploadViaApi(uri: string, filename: string): Promise<string> {
   const token = useAuthStore.getState().token;
   if (!token) throw new Error('Faça login para enviar imagens');
 
   const formData = new FormData();
-  formData.append('file', { uri, name: filename, type } as unknown as Blob);
+  formData.append('file', new File(uri), filename);
 
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
   if (isNgrok) headers['ngrok-skip-browser-warning'] = '1';
@@ -49,15 +50,13 @@ async function uploadViaApi(uri: string, filename: string, type: string): Promis
 export const uploadService = {
   image: async (uri: string): Promise<string> => {
     const filename = uri.split('/').pop() ?? `image-${Date.now()}.jpg`;
-    const ext = filename.toLowerCase().match(/\.(jpe?g|png|gif|webp)$/)?.[1] ?? 'jpg';
-    const type = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : `image/${ext}`;
 
-    console.log('[Upload] Enviando:', { filename, type, via: CLOUDINARY_PRESET ? 'Cloudinary' : 'API' });
+    console.log('[Upload] Enviando:', { filename, via: CLOUDINARY_PRESET ? 'Cloudinary' : 'API' });
 
     try {
       const url = CLOUDINARY_CLOUD && CLOUDINARY_PRESET
-        ? await uploadToCloudinary(uri, filename, type)
-        : await uploadViaApi(uri, filename, type);
+        ? await uploadToCloudinary(uri, filename)
+        : await uploadViaApi(uri, filename);
       console.log('[Upload] ✓ Sucesso');
       return url;
     } catch (err: unknown) {

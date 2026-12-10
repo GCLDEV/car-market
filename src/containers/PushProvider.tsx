@@ -1,14 +1,17 @@
 import React, { useEffect, useRef } from 'react';
+import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
+import { isRunningInExpoGo } from 'expo';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { pushService } from '@/shared/services/pushService';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: true,
     shouldSetBadge: true,
   }),
@@ -30,6 +33,8 @@ export function PushProvider({ children }: { children: React.ReactNode }) {
 
     async function registerForPush() {
       if (!Device.isDevice) return;
+      // push remoto não existe no Expo Go para Android desde SDK 53
+      if (Platform.OS === 'android' && isRunningInExpoGo()) return;
 
       const { status: existing } = await Notifications.getPermissionsAsync();
       let final = existing;

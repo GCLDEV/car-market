@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GluestackUIProvider } from '@/shared/components/ui/gluestack-ui-provider';
 import { Providers } from '@/containers/Providers';
@@ -42,7 +43,8 @@ export default function RootLayout() {
 
   return (
     <Providers>
-      <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <SafeAreaProvider>
         <GluestackUIProvider mode={mode}>
           <StatusBar style="light" />
           <StatusBarGradient />
@@ -53,6 +55,7 @@ export default function RootLayout() {
           </View>
         </GluestackUIProvider>
       </SafeAreaProvider>
+      </GestureHandlerRootView>
     </Providers>
   );
 }
