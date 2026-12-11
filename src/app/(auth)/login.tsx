@@ -13,7 +13,5 @@ export default function Login() {
     router.push('/(auth)/register');
   }, [router]);
 
-  return (
-    <LoginScreen onSuccess={handleSuccess} onGoToRegister={handleGoToRegister} />
-  );
+  return <LoginScreen onSuccess={handleSuccess} onGoToRegister={handleGoToRegister} />;
 }

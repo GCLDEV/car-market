@@ -29,9 +29,7 @@ describe('ChatScreen', () => {
   it('asks for login when there is no user', async () => {
     await renderWithProviders(<ChatScreen {...chatProps} />);
 
-    expect(
-      await screen.findByText('Faça login para enviar mensagens.'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Faça login para enviar mensagens.')).toBeOnTheScreen();
   });
 
   it('renders the conversation messages', async () => {
@@ -39,9 +37,7 @@ describe('ChatScreen', () => {
 
     await renderWithProviders(<ChatScreen {...chatProps} />);
 
-    expect(
-      await screen.findByText('O carro ainda está disponível?'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('O carro ainda está disponível?')).toBeOnTheScreen();
     expect(screen.getByText('Sim, pode agendar uma visita.')).toBeOnTheScreen();
     expect(screen.getByText('Maria Oliveira')).toBeOnTheScreen();
   });
@@ -69,10 +65,7 @@ describe('ChatScreen', () => {
     await fireEvent.press(screen.getByLabelText('Enviar mensagem'));
 
     await waitFor(() => {
-      expect(screen.getByPlaceholderText('Digite sua mensagem...')).toHaveProp(
-        'value',
-        '',
-      );
+      expect(screen.getByPlaceholderText('Digite sua mensagem...')).toHaveProp('value', '');
     });
     expect(payload).toMatchObject({
       content: 'Tenho interesse',
@@ -89,10 +82,7 @@ describe('ChatScreen', () => {
 
     await fireEvent.press(screen.getByLabelText('Enviar mensagem'));
 
-    expect(screen.getByPlaceholderText('Digite sua mensagem...')).toHaveProp(
-      'value',
-      '',
-    );
+    expect(screen.getByPlaceholderText('Digite sua mensagem...')).toHaveProp('value', '');
   });
 
   it('shows the typing indicator from the socket', async () => {
@@ -108,8 +98,6 @@ describe('ChatScreen', () => {
       senderName: 'Maria Oliveira',
     });
 
-    expect(
-      await screen.findByText('Maria Oliveira está digitando...'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Maria Oliveira está digitando...')).toBeOnTheScreen();
   });
 });

@@ -23,7 +23,12 @@ export function buildUser(overrides: Partial<User> = {}): User {
 }
 
 export function buildSeller(overrides: Partial<User> = {}): User {
-  return buildUser({ name: 'Carlos Souza', email: 'carlos@example.com', role: 'SELLER', ...overrides });
+  return buildUser({
+    name: 'Carlos Souza',
+    email: 'carlos@example.com',
+    role: 'SELLER',
+    ...overrides,
+  });
 }
 
 export function buildCar(overrides: Partial<Car> = {}): Car {
@@ -63,9 +68,7 @@ export function buildMessage(overrides: Partial<Message> = {}): Message {
   };
 }
 
-export function buildNotification(
-  overrides: Partial<Notification> = {},
-): Notification {
+export function buildNotification(overrides: Partial<Notification> = {}): Notification {
   return {
     id: nextId('notification'),
     title: 'Nova mensagem',
@@ -78,12 +81,15 @@ export function buildNotification(
   };
 }
 
-export function buildPaginated<T>(data: T[], overrides: Partial<{
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-}> = {}) {
+export function buildPaginated<T>(
+  data: T[],
+  overrides: Partial<{
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> = {},
+) {
   return {
     data,
     meta: {

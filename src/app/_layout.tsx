@@ -45,16 +45,16 @@ export default function RootLayout() {
     <Providers>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <SafeAreaProvider>
-        <GluestackUIProvider mode={mode}>
-          <StatusBar style="light" />
-          <StatusBarGradient />
-          <View style={{ flex: 1 }}>
-            <StoreHydrationGate>
-              <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
-            </StoreHydrationGate>
-          </View>
-        </GluestackUIProvider>
-      </SafeAreaProvider>
+          <GluestackUIProvider mode={mode}>
+            <StatusBar style="light" />
+            <StatusBarGradient />
+            <View style={{ flex: 1 }}>
+              <StoreHydrationGate>
+                <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+              </StoreHydrationGate>
+            </View>
+          </GluestackUIProvider>
+        </SafeAreaProvider>
       </GestureHandlerRootView>
     </Providers>
   );

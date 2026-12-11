@@ -1,10 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { API_URL } from '@test-utils/apiUrl';
-import {
-  buildApiResponse,
-  buildMessage,
-  buildPaginated,
-} from '@test-utils/factories';
+import { buildApiResponse, buildMessage, buildPaginated } from '@test-utils/factories';
 
 export const messages = [
   buildMessage({
@@ -39,9 +35,8 @@ export const messagesHandlers = [
 
   http.post(`${API_URL}/messages`, async ({ request }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json(
-      buildApiResponse(buildMessage({ ...body, id: 'message-created' })),
-      { status: 201 },
-    );
+    return HttpResponse.json(buildApiResponse(buildMessage({ ...body, id: 'message-created' })), {
+      status: 201,
+    });
   }),
 ];

@@ -42,7 +42,7 @@ async function uploadViaApi(uri: string, filename: string): Promise<string> {
   const { data } = await api.post<ApiResponse<{ url: string; filename: string }>>(
     '/upload/image',
     formData,
-    { headers, timeout: 60000 }
+    { headers, timeout: 60000 },
   );
   return (data as ApiResponse<{ url: string }>).data.url;
 }
@@ -54,14 +54,19 @@ export const uploadService = {
     console.log('[Upload] Enviando:', { filename, via: CLOUDINARY_PRESET ? 'Cloudinary' : 'API' });
 
     try {
-      const url = CLOUDINARY_CLOUD && CLOUDINARY_PRESET
-        ? await uploadToCloudinary(uri, filename)
-        : await uploadViaApi(uri, filename);
+      const url =
+        CLOUDINARY_CLOUD && CLOUDINARY_PRESET
+          ? await uploadToCloudinary(uri, filename)
+          : await uploadViaApi(uri, filename);
       console.log('[Upload] ✓ Sucesso');
       return url;
     } catch (err: unknown) {
       const e = err as { code?: string; message?: string; response?: { status?: number } };
-      console.error('[Upload] Erro:', { code: e?.code, message: e?.message, status: e?.response?.status });
+      console.error('[Upload] Erro:', {
+        code: e?.code,
+        message: e?.message,
+        status: e?.response?.status,
+      });
       if (e?.code === 'ERR_NETWORK' && isNgrok && !CLOUDINARY_PRESET) {
         console.warn(
           '[Upload] Dica: upload via ngrok costuma falhar. Configure EXPO_PUBLIC_CLOUDINARY_* no .env para upload direto.',

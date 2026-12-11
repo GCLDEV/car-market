@@ -31,6 +31,14 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Android / iOS build outputs & signing
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+artifacts/
+
 # Firebase service account (secrets)
 *-service-account*.json
 *firebase-adminsdk*.json

@@ -60,10 +60,5 @@
     "statements": 80,
     "branches": 70
   },
-  "testSuffixes": [
-    ".test.ts",
-    ".test.tsx",
-    ".spec.ts",
-    ".spec.tsx"
-  ]
+  "testSuffixes": [".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx"]
 }

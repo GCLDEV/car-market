@@ -1,8 +1,5 @@
 import React from 'react';
-import Animated, {
-  useAnimatedStyle,
-  withSpring,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { HStack } from '@/shared/components/ui/hstack';
 import { TOTAL_STEPS } from '../schemas/registerSchema';
 import { useColors } from '@/shared/theme';
@@ -22,11 +19,7 @@ function Bar({ index, currentStep }: { index: number; currentStep: number }) {
     backgroundColor: index <= currentStep ? colors.accent : colors.stepInactive,
   }));
 
-  return (
-    <Animated.View
-      style={[{ height: 4, borderRadius: 2 }, style]}
-    />
-  );
+  return <Animated.View style={[{ height: 4, borderRadius: 2 }, style]} />;
 }
 
 export function RegisterStepIndicator({ currentStep }: RegisterStepIndicatorProps) {

@@ -3,9 +3,9 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - assertVisible:
-    id: "login-email"
+    id: 'login-email'
 - runFlow:
     file: subflows/login.yaml
-- assertVisible: "Recomendados"
+- assertVisible: 'Recomendados'

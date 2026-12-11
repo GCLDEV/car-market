@@ -9,7 +9,7 @@ export const messagesService = {
   getConversation: (
     userId: string,
     otherUserId: string,
-    params?: { carId?: string; page?: number; limit?: number }
+    params?: { carId?: string; page?: number; limit?: number },
   ) => {
     const queryParams: Record<string, string | number> = {
       page: params?.page ?? 1,
@@ -18,10 +18,9 @@ export const messagesService = {
     if (params?.carId) queryParams.carId = params.carId;
     return api.get<ApiResponse<MessagesListResponse>>(
       `/messages/conversation/${userId}/${otherUserId}`,
-      { params: queryParams }
+      { params: queryParams },
     );
   },
 
-  create: (data: CreateMessageRequest) =>
-    api.post<ApiResponse<Message>>('/messages', data),
+  create: (data: CreateMessageRequest) => api.post<ApiResponse<Message>>('/messages', data),
 };

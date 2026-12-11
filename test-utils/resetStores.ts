@@ -29,9 +29,4 @@ export async function resetAllStores() {
   delete api.defaults.headers.common.Authorization;
 }
 
-export {
-  AUTH_INITIAL,
-  FAVORITES_INITIAL,
-  ONBOARDING_INITIAL,
-  THEME_INITIAL,
-};
+export { AUTH_INITIAL, FAVORITES_INITIAL, ONBOARDING_INITIAL, THEME_INITIAL };

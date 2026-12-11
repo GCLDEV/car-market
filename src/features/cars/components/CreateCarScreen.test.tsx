@@ -12,9 +12,7 @@ describe('CreateCarScreen', () => {
   });
 
   it('renders all required sections', async () => {
-    await renderWithProviders(
-      <CreateCarScreen onSuccess={jest.fn()} onBack={jest.fn()} />,
-    );
+    await renderWithProviders(<CreateCarScreen onSuccess={jest.fn()} onBack={jest.fn()} />);
 
     expect(screen.getByText('Fotos do veículo')).toBeOnTheScreen();
     expect(screen.getByText('Informações básicas')).toBeOnTheScreen();
@@ -24,9 +22,7 @@ describe('CreateCarScreen', () => {
   });
 
   it('does not publish with missing required fields', async () => {
-    await renderWithProviders(
-      <CreateCarScreen onSuccess={jest.fn()} onBack={jest.fn()} />,
-    );
+    await renderWithProviders(<CreateCarScreen onSuccess={jest.fn()} onBack={jest.fn()} />);
 
     await fireEvent.press(screen.getByText('Publicar anúncio'));
 

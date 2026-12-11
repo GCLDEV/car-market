@@ -83,12 +83,7 @@ function MessageBubble({ message, isOwn }: { message: Message; isOwn: boolean })
 const TYPING_DEBOUNCE_MS = 400;
 const TYPING_STOP_MS = 2000;
 
-export function ChatScreen({
-  carId,
-  otherUserId,
-  otherUserName,
-  onBack,
-}: ChatScreenProps) {
+export function ChatScreen({ carId, otherUserId, otherUserName, onBack }: ChatScreenProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const screenWidth = Dimensions.get('window').width;
@@ -113,14 +108,14 @@ export function ChatScreen({
 
   const rawMessages = messagesData?.data ?? [];
   const messages = [...rawMessages].sort(
-    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
   );
   const scrollRef = useRef<ScrollViewInstance>(null);
   const carTitle = car?.title ?? 'Anúncio';
   const displayName =
     otherUserId && car?.user?.id !== otherUserId
       ? (otherUserName ?? 'Comprador')
-      : car?.user?.name ?? 'Vendedor';
+      : (car?.user?.name ?? 'Vendedor');
 
   const otherTypingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -224,7 +219,7 @@ export function ChatScreen({
           setInputText('');
           setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 150);
         },
-      }
+      },
     );
   }, [inputText, currentUserId, otherId, carId, sendMessage]);
 
@@ -263,11 +258,7 @@ export function ChatScreen({
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background.primary }}>
-      <ChatHeader
-        title={displayName}
-        subtitle={carTitle}
-        onBack={onBack}
-      />
+      <ChatHeader title={displayName} subtitle={carTitle} onBack={onBack} />
 
       <View style={{ flex: 1 }}>
         {messagesLoading ? (
@@ -315,17 +306,15 @@ export function ChatScreen({
             refreshControl={
               <RefreshControl
                 refreshing={isRefetching && !messagesLoading}
-                onRefresh={() => { refetchMessages(); }}
+                onRefresh={() => {
+                  refetchMessages();
+                }}
                 tintColor={colors.accent}
               />
             }
           >
             {messages.map((msg) => (
-              <MessageBubble
-                key={msg.id}
-                message={msg}
-                isOwn={msg.senderId === currentUserId}
-              />
+              <MessageBubble key={msg.id} message={msg} isOwn={msg.senderId === currentUserId} />
             ))}
           </ScrollView>
         )}
@@ -408,13 +397,9 @@ export function ChatScreen({
               minWidth: 48,
               marginLeft: 12,
               borderRadius: 24,
-              backgroundColor: inputText.trim()
-                ? colors.accent
-                : colors.background.tertiary,
+              backgroundColor: inputText.trim() ? colors.accent : colors.background.tertiary,
               borderWidth: 1,
-              borderColor: inputText.trim()
-                ? colors.accent
-                : colors.background.tertiary,
+              borderColor: inputText.trim() ? colors.accent : colors.background.tertiary,
               alignItems: 'center',
               justifyContent: 'center',
             }}

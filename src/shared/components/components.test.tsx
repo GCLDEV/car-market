@@ -29,9 +29,7 @@ describe('StackScreenHeader', () => {
   });
 
   it('renders a custom right slot instead of the notification button', async () => {
-    await renderWithProviders(
-      <StackScreenHeader title="Título" rightSlot={<></>} />,
-    );
+    await renderWithProviders(<StackScreenHeader title="Título" rightSlot={<></>} />);
 
     expect(screen.getByText('Título')).toBeOnTheScreen();
   });

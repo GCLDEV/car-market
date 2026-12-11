@@ -39,21 +39,37 @@ function formatFilterValue(key: string, value: unknown): string {
   return String(value);
 }
 
-export function SearchActiveFilters({
-  filters,
-  onRemove,
-  onClearAll,
-}: SearchActiveFiltersProps) {
+export function SearchActiveFilters({ filters, onRemove, onClearAll }: SearchActiveFiltersProps) {
   const colors = useColors();
 
   const entries = [
     filters.brand && { key: 'brand' as const, label: FILTER_LABELS.brand, value: filters.brand },
     filters.model && { key: 'model' as const, label: FILTER_LABELS.model, value: filters.model },
-    filters.yearMin && { key: 'yearMin' as const, label: FILTER_LABELS.yearMin, value: filters.yearMin },
-    filters.yearMax && { key: 'yearMax' as const, label: FILTER_LABELS.yearMax, value: filters.yearMax },
-    filters.priceMin && { key: 'priceMin' as const, label: FILTER_LABELS.priceMin, value: filters.priceMin },
-    filters.priceMax && { key: 'priceMax' as const, label: FILTER_LABELS.priceMax, value: filters.priceMax },
-    filters.status && { key: 'status' as const, label: FILTER_LABELS.status, value: filters.status },
+    filters.yearMin && {
+      key: 'yearMin' as const,
+      label: FILTER_LABELS.yearMin,
+      value: filters.yearMin,
+    },
+    filters.yearMax && {
+      key: 'yearMax' as const,
+      label: FILTER_LABELS.yearMax,
+      value: filters.yearMax,
+    },
+    filters.priceMin && {
+      key: 'priceMin' as const,
+      label: FILTER_LABELS.priceMin,
+      value: filters.priceMin,
+    },
+    filters.priceMax && {
+      key: 'priceMax' as const,
+      label: FILTER_LABELS.priceMax,
+      value: filters.priceMax,
+    },
+    filters.status && {
+      key: 'status' as const,
+      label: FILTER_LABELS.status,
+      value: filters.status,
+    },
   ].filter(Boolean) as { key: keyof CarFilters; label: string; value: string | number }[];
 
   if (entries.length === 0) return null;

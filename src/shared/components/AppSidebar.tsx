@@ -6,13 +6,12 @@ import {
   DrawerItem,
   type DrawerContentComponentProps,
 } from 'expo-router/drawer';
-import { Home, Heart, MessageCircle, Bell } from 'lucide-react-native';
+import { Home, Heart, MessageCircle, Bell, LogOut, User } from 'lucide-react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { VStack } from '@/shared/components/ui/vstack';
 import { HStack } from '@/shared/components/ui/hstack';
 import { Pressable } from '@/shared/components/ui/pressable';
-import { LogOut, User } from 'lucide-react-native';
 import { useAuthStore } from '@/features/auth/stores/authStore';
 import { ThemeToggleButton } from '@/shared/components/ThemeToggleButton';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
@@ -24,12 +23,13 @@ export function AppSidebar(props: DrawerContentComponentProps) {
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
 
-  const initials = user?.name
-    ?.split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase() ?? '?';
+  const initials =
+    user?.name
+      ?.split(' ')
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase() ?? '?';
 
   return (
     <DrawerContentScrollView

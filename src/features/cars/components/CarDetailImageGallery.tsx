@@ -16,7 +16,7 @@ export function CarDetailImageGallery({ car, onPlayPress }: CarDetailImageGaller
   const colors = useColors();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const imageUrl = car.imageUrl ? getDisplayImageUrl(car.imageUrl) ?? car.imageUrl : null;
+  const imageUrl = car.imageUrl ? (getDisplayImageUrl(car.imageUrl) ?? car.imageUrl) : null;
   const thumbnails = imageUrl ? [imageUrl, imageUrl, imageUrl] : [null];
 
   const displayUrl = thumbnails[selectedIndex] ?? imageUrl;
@@ -35,11 +35,7 @@ export function CarDetailImageGallery({ car, onPlayPress }: CarDetailImageGaller
       >
         <Box className="h-72 bg-background-200 items-center justify-center">
           {displayUrl ? (
-            <Image
-              source={{ uri: displayUrl }}
-              className="w-full h-full"
-              resizeMode="cover"
-            />
+            <Image source={{ uri: displayUrl }} className="w-full h-full" resizeMode="cover" />
           ) : (
             <Car size={64} color={colors.text.placeholder} strokeWidth={1.5} />
           )}

@@ -108,17 +108,13 @@ describe('BuyScreen', () => {
       ),
     );
 
-    await renderWithProviders(
-      <BuyScreen carId="car-1" onBack={jest.fn()} />,
-    );
+    await renderWithProviders(<BuyScreen carId="car-1" onBack={jest.fn()} />);
 
     expect(await screen.findByText('Erro ao carregar. Verifique sua conexão.')).toBeOnTheScreen();
   });
 
   it('shows the car summary and seller', async () => {
-    await renderWithProviders(
-      <BuyScreen carId="car-1" onBack={jest.fn()} />,
-    );
+    await renderWithProviders(<BuyScreen carId="car-1" onBack={jest.fn()} />);
 
     expect(await screen.findByText('Honda Civic EXL 2.0')).toBeOnTheScreen();
     expect(screen.getByText('Finalizar compra')).toBeOnTheScreen();

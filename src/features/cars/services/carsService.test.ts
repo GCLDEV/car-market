@@ -92,9 +92,9 @@ describe('carsService', () => {
   });
 
   it('updates and deletes a car', async () => {
-    await expect(
-      carsService.update('car-1', { status: 'PAUSED' }),
-    ).resolves.toMatchObject({ data: { data: { status: 'PAUSED' } } });
+    await expect(carsService.update('car-1', { status: 'PAUSED' })).resolves.toMatchObject({
+      data: { data: { status: 'PAUSED' } },
+    });
 
     await expect(carsService.delete('car-1')).resolves.toMatchObject({
       status: 200,

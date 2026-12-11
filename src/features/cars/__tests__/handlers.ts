@@ -1,10 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { API_URL } from '@test-utils/apiUrl';
-import {
-  buildApiResponse,
-  buildCar,
-  buildPaginated,
-} from '@test-utils/factories';
+import { buildApiResponse, buildCar, buildPaginated } from '@test-utils/factories';
 
 export const cars = [
   buildCar({
@@ -45,26 +41,19 @@ export const carsHandlers = [
     return HttpResponse.json(buildApiResponse(car));
   }),
 
-  http.get(`${API_URL}/cars`, () =>
-    HttpResponse.json(buildApiResponse(buildPaginated(cars))),
-  ),
+  http.get(`${API_URL}/cars`, () => HttpResponse.json(buildApiResponse(buildPaginated(cars)))),
 
   http.post(`${API_URL}/cars`, async ({ request }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json(
-      buildApiResponse({ ...buildCar(), ...body, id: 'car-created' }),
-      { status: 201 },
-    );
+    return HttpResponse.json(buildApiResponse({ ...buildCar(), ...body, id: 'car-created' }), {
+      status: 201,
+    });
   }),
 
   http.patch(`${API_URL}/cars/:id`, async ({ request, params }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json(
-      buildApiResponse({ ...buildCar(), ...body, id: String(params.id) }),
-    );
+    return HttpResponse.json(buildApiResponse({ ...buildCar(), ...body, id: String(params.id) }));
   }),
 
-  http.delete(`${API_URL}/cars/:id`, () =>
-    HttpResponse.json(buildApiResponse({ success: true })),
-  ),
+  http.delete(`${API_URL}/cars/:id`, () => HttpResponse.json(buildApiResponse({ success: true }))),
 ];

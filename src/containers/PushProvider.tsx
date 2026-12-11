@@ -47,8 +47,7 @@ export function PushProvider({ children }: { children: React.ReactNode }) {
       if (final !== 'granted') return;
 
       const projectId =
-        Constants.expoConfig?.extra?.eas?.projectId ??
-        process.env.EXPO_PUBLIC_EAS_PROJECT_ID;
+        Constants.expoConfig?.extra?.eas?.projectId ?? process.env.EXPO_PUBLIC_EAS_PROJECT_ID;
       if (!projectId) {
         if (__DEV__) console.warn('[Push] Project ID não encontrado');
         return;
@@ -77,19 +76,17 @@ export function PushProvider({ children }: { children: React.ReactNode }) {
   }, [isAuthenticated, token]);
 
   useEffect(() => {
-    const sub = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
-        const data = response.notification.request.content.data as {
-          carId?: string;
-          senderId?: string;
-        };
-        if (data?.carId) {
-          router.push(
-            `/car/${data.carId}/chat${data.senderId ? `?otherUserId=${data.senderId}` : ''}` as never,
-          );
-        }
-      },
-    );
+    const sub = Notifications.addNotificationResponseReceivedListener((response) => {
+      const data = response.notification.request.content.data as {
+        carId?: string;
+        senderId?: string;
+      };
+      if (data?.carId) {
+        router.push(
+          `/car/${data.carId}/chat${data.senderId ? `?otherUserId=${data.senderId}` : ''}` as never,
+        );
+      }
+    });
 
     return () => sub.remove();
   }, [router]);

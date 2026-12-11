@@ -3,17 +3,17 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - runFlow:
     file: subflows/login.yaml
 - tapOn:
-    id: "home-search"
-- inputText: "Civic"
+    id: 'home-search'
+- inputText: 'Civic'
 - hideKeyboard
-- assertVisible: "Resultados da sua busca"
+- assertVisible: 'Resultados da sua busca'
 - tapOn:
-    id: "home-filter"
-- assertVisible: "Filtros avançados"
+    id: 'home-filter'
+- assertVisible: 'Filtros avançados'
 - tapOn:
-    id: "close-filters"
-- assertVisible: "Recomendados"
+    id: 'close-filters'
+- assertVisible: 'Recomendados'

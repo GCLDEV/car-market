@@ -7,11 +7,7 @@ import { useFavoritesStore } from '../stores/favoritesStore';
 import { useFavoriteCars } from './useFavoriteCars';
 
 function wrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <QueryClientProvider client={createTestQueryClient()}>
-      {children}
-    </QueryClientProvider>
-  );
+  return <QueryClientProvider client={createTestQueryClient()}>{children}</QueryClientProvider>;
 }
 
 describe('useFavoriteCars', () => {
@@ -33,9 +29,6 @@ describe('useFavoriteCars', () => {
     const { result } = await renderHook(() => useFavoriteCars(), { wrapper });
 
     await waitFor(() => expect(result.current.cars).toHaveLength(2));
-    expect(result.current.cars.map((car) => car.id).sort()).toEqual([
-      'car-1',
-      'car-2',
-    ]);
+    expect(result.current.cars.map((car) => car.id).sort()).toEqual(['car-1', 'car-2']);
   });
 });

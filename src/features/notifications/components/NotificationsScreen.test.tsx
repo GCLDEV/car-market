@@ -45,9 +45,7 @@ describe('NotificationsScreen', () => {
     await renderWithProviders(<NotificationsScreen />);
     await screen.findByText('Nova mensagem');
 
-    await fireEvent.press(
-      screen.getByLabelText('Abrir notificação Nova mensagem'),
-    );
+    await fireEvent.press(screen.getByLabelText('Abrir notificação Nova mensagem'));
 
     expect(markedId).toBe('notification-1');
     expect(mockRouter.push).toHaveBeenCalledWith(

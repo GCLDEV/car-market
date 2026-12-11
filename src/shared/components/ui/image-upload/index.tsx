@@ -46,7 +46,7 @@ export function ImageUpload({
       Alert.alert(
         'Permissão necessária',
         'Precisamos de acesso à galeria para escolher uma foto.',
-        [{ text: 'OK' }]
+        [{ text: 'OK' }],
       );
       return false;
     }
@@ -86,11 +86,9 @@ export function ImageUpload({
   const handleTakePhoto = useCallback(async () => {
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert(
-        'Permissão necessária',
-        'Precisamos de acesso à câmera para tirar uma foto.',
-        [{ text: 'OK' }]
-      );
+      Alert.alert('Permissão necessária', 'Precisamos de acesso à câmera para tirar uma foto.', [
+        { text: 'OK' },
+      ]);
       return;
     }
 
@@ -128,7 +126,8 @@ export function ImageUpload({
   }, [handlePickImage, handleTakePhoto]);
 
   const trimmedValue = value?.trim() ?? '';
-  const hasImage = !!trimmedValue && (trimmedValue.startsWith('http') || trimmedValue.startsWith('file:'));
+  const hasImage =
+    !!trimmedValue && (trimmedValue.startsWith('http') || trimmedValue.startsWith('file:'));
   const displayUri = hasImage ? (getDisplayImageUrl(trimmedValue) ?? trimmedValue) : '';
 
   return (
@@ -171,10 +170,7 @@ export function ImageUpload({
           </Box>
         </Pressable>
         {hasImage && (
-          <Pressable
-            onPress={() => onChange?.('')}
-            className="mt-2"
-          >
+          <Pressable onPress={() => onChange?.('')} className="mt-2">
             <Text size="xs" className="text-error-500">
               Remover foto
             </Text>

@@ -2,14 +2,8 @@ import { z } from 'zod';
 
 export const registerSchema = z
   .object({
-    name: z
-      .string()
-      .min(1, 'Nome é obrigatório')
-      .max(200, 'Nome muito longo'),
-    email: z
-      .string()
-      .min(1, 'E-mail é obrigatório')
-      .email('E-mail inválido'),
+    name: z.string().min(1, 'Nome é obrigatório').max(200, 'Nome muito longo'),
+    email: z.string().min(1, 'E-mail é obrigatório').email('E-mail inválido'),
     password: z
       .string()
       .min(8, 'Mínimo de 8 caracteres')

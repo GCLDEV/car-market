@@ -1,10 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { API_URL } from '@test-utils/apiUrl';
-import {
-  buildApiResponse,
-  buildNotification,
-  buildPaginated,
-} from '@test-utils/factories';
+import { buildApiResponse, buildNotification, buildPaginated } from '@test-utils/factories';
 
 export const notifications = [
   buildNotification({ id: 'notification-1' }),
@@ -27,7 +23,11 @@ export const notificationsHandlers = [
 
   http.patch(`${API_URL}/notifications/:id/read`, ({ params }) =>
     HttpResponse.json(
-      buildApiResponse({ ...buildNotification(), id: String(params.id), readAt: '2026-02-01T16:00:00.000Z' }),
+      buildApiResponse({
+        ...buildNotification(),
+        id: String(params.id),
+        readAt: '2026-02-01T16:00:00.000Z',
+      }),
     ),
   ),
 ];

@@ -59,7 +59,7 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
     );
   }
 
-  const imageUrl = car.imageUrl ? getDisplayImageUrl(car.imageUrl) ?? car.imageUrl : null;
+  const imageUrl = car.imageUrl ? (getDisplayImageUrl(car.imageUrl) ?? car.imageUrl) : null;
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
@@ -71,71 +71,80 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={() => { refetch(); }}
+            onRefresh={() => {
+              refetch();
+            }}
             tintColor={colors.accent}
           />
         }
       >
         <Box className="px-4 pt-6">
-            <Box
-              className="rounded-2xl overflow-hidden"
-              style={{
-                shadowColor: colors.black,
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.15,
-                shadowRadius: 12,
-                elevation: 8,
-              }}
-            >
-              <Box className="h-72 bg-background-200 items-center justify-center relative">
-                {imageUrl ? (
-                  <Image source={{ uri: imageUrl }} className="w-full h-full" resizeMode="cover" />
-                ) : (
-                  <Car size={64} color={colors.text.placeholder} strokeWidth={1.5} />
-                )}
-                <Box className="absolute inset-0 items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.25)' }}>
-                  <Pressable
-                    className="w-20 h-20 rounded-full items-center justify-center"
-                    style={{
-                      backgroundColor: colors.accent,
-                      shadowColor: colors.black,
-                      shadowOffset: { width: 0, height: 4 },
-                      shadowOpacity: 0.35,
-                      shadowRadius: 12,
-                      elevation: 8,
-                    }}
-                  >
-                    <Play size={36} color={colors.white} strokeWidth={2} fill={colors.white} />
-                  </Pressable>
-                </Box>
-              </Box>
-
+          <Box
+            className="rounded-2xl overflow-hidden"
+            style={{
+              shadowColor: colors.black,
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.15,
+              shadowRadius: 12,
+              elevation: 8,
+            }}
+          >
+            <Box className="h-72 bg-background-200 items-center justify-center relative">
+              {imageUrl ? (
+                <Image source={{ uri: imageUrl }} className="w-full h-full" resizeMode="cover" />
+              ) : (
+                <Car size={64} color={colors.text.placeholder} strokeWidth={1.5} />
+              )}
               <Box
-                className="px-5 py-4"
-                style={{
-                  backgroundColor: colors.background.secondary,
-                  borderTopWidth: 1,
-                  borderTopColor: colors.background.tertiary,
-                }}
+                className="absolute inset-0 items-center justify-center"
+                style={{ backgroundColor: 'rgba(0,0,0,0.25)' }}
               >
-                <HStack className="justify-between items-center">
-                  <VStack space="xs">
-                    <Text size="lg" className="text-typography-950 font-bold">
-                      {car.title}
-                    </Text>
-                    <Text size="sm" className="text-typography-500">
-                      {formatPrice(car.price)}
-                    </Text>
-                  </VStack>
-                  <HStack space="xs" className="items-center px-3 py-1.5 rounded-xl" style={{ backgroundColor: colors.accentMuted }}>
-                    <Star size={16} color={colors.accent} strokeWidth={2} fill={colors.accent} />
-                    <Text size="sm" className="font-semibold" style={{ color: colors.accent }}>
-                      4.5
-                    </Text>
-                  </HStack>
-                </HStack>
+                <Pressable
+                  className="w-20 h-20 rounded-full items-center justify-center"
+                  style={{
+                    backgroundColor: colors.accent,
+                    shadowColor: colors.black,
+                    shadowOffset: { width: 0, height: 4 },
+                    shadowOpacity: 0.35,
+                    shadowRadius: 12,
+                    elevation: 8,
+                  }}
+                >
+                  <Play size={36} color={colors.white} strokeWidth={2} fill={colors.white} />
+                </Pressable>
               </Box>
             </Box>
+
+            <Box
+              className="px-5 py-4"
+              style={{
+                backgroundColor: colors.background.secondary,
+                borderTopWidth: 1,
+                borderTopColor: colors.background.tertiary,
+              }}
+            >
+              <HStack className="justify-between items-center">
+                <VStack space="xs">
+                  <Text size="lg" className="text-typography-950 font-bold">
+                    {car.title}
+                  </Text>
+                  <Text size="sm" className="text-typography-500">
+                    {formatPrice(car.price)}
+                  </Text>
+                </VStack>
+                <HStack
+                  space="xs"
+                  className="items-center px-3 py-1.5 rounded-xl"
+                  style={{ backgroundColor: colors.accentMuted }}
+                >
+                  <Star size={16} color={colors.accent} strokeWidth={2} fill={colors.accent} />
+                  <Text size="sm" className="font-semibold" style={{ color: colors.accent }}>
+                    4.5
+                  </Text>
+                </HStack>
+              </HStack>
+            </Box>
+          </Box>
         </Box>
 
         <Box style={{ paddingHorizontal: 16, marginTop: 24 }}>

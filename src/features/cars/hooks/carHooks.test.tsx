@@ -7,11 +7,7 @@ import { useCar } from './useCar';
 import { useMyCars } from './useMyCars';
 
 function wrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <QueryClientProvider client={createTestQueryClient()}>
-      {children}
-    </QueryClientProvider>
-  );
+  return <QueryClientProvider client={createTestQueryClient()}>{children}</QueryClientProvider>;
 }
 
 describe('car query hooks', () => {

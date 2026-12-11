@@ -36,9 +36,7 @@ describe('FavoritesScreen', () => {
     await fireEvent.press(screen.getByLabelText('Remover dos favoritos'));
 
     expect(useFavoritesStore.getState().ids).toEqual([]);
-    await waitFor(() =>
-      expect(screen.getByText('Sua lista está vazia')).toBeOnTheScreen(),
-    );
+    await waitFor(() => expect(screen.getByText('Sua lista está vazia')).toBeOnTheScreen());
   });
 
   it('shows the error state when the cars cannot be loaded', async () => {

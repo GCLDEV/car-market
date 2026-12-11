@@ -43,7 +43,10 @@ export function FavoritesHeader({ count = 0 }: FavoritesHeaderProps) {
             </HStack>
           </Box>
 
-          <Pressable className="p-2 relative" onPress={() => router.push('/(drawer)/notifications')}>
+          <Pressable
+            className="p-2 relative"
+            onPress={() => router.push('/(drawer)/notifications')}
+          >
             <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
             <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
           </Pressable>

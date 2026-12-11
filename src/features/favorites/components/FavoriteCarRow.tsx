@@ -60,7 +60,14 @@ export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
               resizeMode="cover"
             />
           ) : (
-            <View style={{ width: IMAGE_SIZE, height: IMAGE_SIZE, alignItems: 'center', justifyContent: 'center' }}>
+            <View
+              style={{
+                width: IMAGE_SIZE,
+                height: IMAGE_SIZE,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
               <Car size={36} color={colors.text.placeholder} strokeWidth={1.5} />
             </View>
           )}
@@ -76,7 +83,14 @@ export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
             minWidth: 0,
           }}
         >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              gap: 8,
+            }}
+          >
             <Text
               size="md"
               className="text-typography-950 font-bold"
@@ -98,7 +112,14 @@ export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
           <Text size="sm" className="text-typography-500" numberOfLines={1}>
             {car.brand} {car.model} • {car.year}
           </Text>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 4,
+            }}
+          >
             <Text size="xs" className="text-typography-500">
               {car.mileage.toLocaleString('pt-BR')} km
             </Text>

@@ -51,9 +51,7 @@ describe('CarCard', () => {
   it('hides the favorite button when showFavoriteButton is false', async () => {
     const car = buildCar();
 
-    await renderWithProviders(
-      <CarCard car={car} onPress={jest.fn()} showFavoriteButton={false} />,
-    );
+    await renderWithProviders(<CarCard car={car} onPress={jest.fn()} showFavoriteButton={false} />);
 
     expect(screen.queryByLabelText('Adicionar aos favoritos')).toBeNull();
   });
@@ -61,9 +59,7 @@ describe('CarCard', () => {
   it('shows the status badge for non-active cars when enabled', async () => {
     const car = buildCar({ status: 'SOLD' });
 
-    await renderWithProviders(
-      <CarCard car={car} onPress={jest.fn()} showStatusBadge />,
-    );
+    await renderWithProviders(<CarCard car={car} onPress={jest.fn()} showStatusBadge />);
 
     expect(screen.getByText('Vendido')).toBeOnTheScreen();
   });

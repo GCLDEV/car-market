@@ -1,12 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  Dimensions,
-  View,
-  Pressable,
-  StyleSheet,
-} from 'react-native';
+import { RefreshControl, ScrollView, Dimensions, View, Pressable, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -74,10 +67,7 @@ export function SellerHomeScreen() {
     return { active, paused, sold };
   }, [cars]);
 
-  const handleCarPress = useCallback(
-    (id: string) => router.push(`/car/${id}`),
-    [router],
-  );
+  const handleCarPress = useCallback((id: string) => router.push(`/car/${id}`), [router]);
 
   const handleNewCarPress = useCallback(() => {
     router.push('/car/new');
@@ -155,7 +145,9 @@ export function SellerHomeScreen() {
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={() => { refetch(); }}
+            onRefresh={() => {
+              refetch();
+            }}
             tintColor={colors.accent}
           />
         }
@@ -231,12 +223,18 @@ export function SellerHomeScreen() {
               <Text size="sm" className="font-semibold ml-2" style={{ color: colors.accent }}>
                 {conversationCount}
               </Text>
-              <Text size="sm" className="text-typography-500 ml-1">conversas</Text>
+              <Text size="sm" className="text-typography-500 ml-1">
+                conversas
+              </Text>
             </Pressable>
           </View>
 
           {/* Filtros por status */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ gap: 10 }}
+          >
             {STATUS_OPTIONS.map(({ value, label }) => {
               const isSelected = statusFilter === value;
               return (
@@ -247,13 +245,9 @@ export function SellerHomeScreen() {
                     paddingHorizontal: 18,
                     paddingVertical: 12,
                     borderRadius: 20,
-                    backgroundColor: isSelected
-                      ? colors.accentMuted
-                      : colors.background.tertiary,
+                    backgroundColor: isSelected ? colors.accentMuted : colors.background.tertiary,
                     borderWidth: 2,
-                    borderColor: isSelected
-                      ? colors.accent
-                      : colors.background.tertiary,
+                    borderColor: isSelected ? colors.accent : colors.background.tertiary,
                     opacity: pressed ? 0.95 : 1,
                   })}
                 >
@@ -314,7 +308,14 @@ export function SellerHomeScreen() {
         </View>
 
         {cars.length === 0 && (
-          <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 }}>
+          <View
+            style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              paddingVertical: 48,
+              paddingHorizontal: 24,
+            }}
+          >
             <Box
               className="w-20 h-20 rounded-2xl items-center justify-center mb-5"
               style={{

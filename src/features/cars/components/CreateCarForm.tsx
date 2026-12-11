@@ -1,11 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  ScrollView,
-  View,
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-} from 'react-native';
+import { ScrollView, View, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -79,23 +73,23 @@ function SectionHeader({
   return (
     <View style={{ marginTop: first ? 20 : 24, marginBottom: 16 }}>
       <HStack className="items-center" space="sm">
-      <Box
-        className="w-10 h-10 rounded-2xl items-center justify-center"
-        style={{ backgroundColor: colors.accentMuted }}
-      >
-        <Icon size={20} color={colors.accent} strokeWidth={2} />
-      </Box>
-      <Box>
-        <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
-          {title}
-        </Text>
-        {subtitle && (
-          <Text size="xs" className="text-typography-500 mt-0.5">
-            {subtitle}
+        <Box
+          className="w-10 h-10 rounded-2xl items-center justify-center"
+          style={{ backgroundColor: colors.accentMuted }}
+        >
+          <Icon size={20} color={colors.accent} strokeWidth={2} />
+        </Box>
+        <Box>
+          <Text size="lg" className="font-bold" style={{ color: colors.text.primary }}>
+            {title}
           </Text>
-        )}
-      </Box>
-    </HStack>
+          {subtitle && (
+            <Text size="xs" className="text-typography-500 mt-0.5">
+              {subtitle}
+            </Text>
+          )}
+        </Box>
+      </HStack>
     </View>
   );
 }
@@ -193,7 +187,12 @@ export function CreateCarForm({
         />
         <Box style={cardStyle}>
           <FormField label="Título do anúncio" colors={colors}>
-            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-12 border-0"
+              style={inputStyle}
+            >
               <InputSlot className="pl-4">
                 <Car size={20} color={colors.accent} strokeWidth={2} />
               </InputSlot>
@@ -252,7 +251,12 @@ export function CreateCarForm({
           </FormField>
 
           <FormField label="Ano" colors={colors}>
-            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-12 border-0"
+              style={inputStyle}
+            >
               <InputField
                 placeholder="Ex: 2024"
                 value={form.year}
@@ -273,15 +277,8 @@ export function CreateCarForm({
         />
         <Box style={cardStyle}>
           <FormField label="Marca" colors={colors}>
-            <Select
-              selectedValue={form.brand}
-              onValueChange={(v) => onChange({ brand: v ?? '' })}
-            >
-              <SelectTrigger
-                size="lg"
-                className="rounded-2xl min-h-12 border-0"
-                style={inputStyle}
-              >
+            <Select selectedValue={form.brand} onValueChange={(v) => onChange({ brand: v ?? '' })}>
+              <SelectTrigger size="lg" className="rounded-2xl min-h-12 border-0" style={inputStyle}>
                 <SelectInput
                   placeholder="Selecione a marca"
                   placeholderTextColor={colors.text.placeholder}
@@ -300,7 +297,12 @@ export function CreateCarForm({
           </FormField>
 
           <FormField label="Modelo" colors={colors}>
-            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-12 border-0"
+              style={inputStyle}
+            >
               <InputField
                 placeholder="Ex: Civic"
                 value={form.model}
@@ -358,7 +360,12 @@ export function CreateCarForm({
         />
         <Box style={cardStyle}>
           <FormField label="Buscar" colors={colors}>
-            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-12 border-0"
+              style={inputStyle}
+            >
               <InputSlot className="pl-4">
                 <Search size={18} color={colors.accent} strokeWidth={2} />
               </InputSlot>
@@ -409,7 +416,12 @@ export function CreateCarForm({
         />
         <Box style={cardStyle}>
           <FormField label="Localização" colors={colors}>
-            <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+            <Input
+              size="lg"
+              variant="outline"
+              className="rounded-2xl h-12 border-0"
+              style={inputStyle}
+            >
               <InputSlot className="pl-4">
                 <MapPin size={18} color={colors.accent} strokeWidth={2} />
               </InputSlot>

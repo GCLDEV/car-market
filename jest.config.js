@@ -12,17 +12,8 @@ module.exports = {
     '^tailwind\\.config$': '<rootDir>/tailwind.config.js',
     '^@/assets/(.*)$': '<rootDir>/assets/$1',
   },
-  testMatch: [
-    '<rootDir>/src/**/*.test.[jt]s?(x)',
-    '<rootDir>/test-utils/**/*.test.[jt]s?(x)',
-  ],
-  testPathIgnorePatterns: [
-    '/node_modules/',
-    '/android/',
-    '/ios/',
-    '/.expo/',
-    '/.maestro/',
-  ],
+  testMatch: ['<rootDir>/src/**/*.test.[jt]s?(x)', '<rootDir>/test-utils/**/*.test.[jt]s?(x)'],
+  testPathIgnorePatterns: ['/node_modules/', '/android/', '/ios/', '/.expo/', '/.maestro/'],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
     '!src/app/**',

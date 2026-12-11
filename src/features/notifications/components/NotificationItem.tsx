@@ -106,10 +106,19 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
             minWidth: 0,
           }}
         >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
+              gap: 8,
+            }}
+          >
             <Text
               size="md"
-              className={isUnread ? 'text-typography-950 font-bold' : 'text-typography-700 font-medium'}
+              className={
+                isUnread ? 'text-typography-950 font-bold' : 'text-typography-700 font-medium'
+              }
               numberOfLines={1}
               style={{ flex: 1, minWidth: 0 }}
             >

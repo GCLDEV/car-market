@@ -8,7 +8,11 @@ import { Spinner } from '@/shared/components/ui/spinner';
 import { Bell } from 'lucide-react-native';
 import { NotificationsHeader } from './NotificationsHeader';
 import { NotificationItem } from './NotificationItem';
-import { useNotifications, useMarkNotificationAsRead, useMarkAllNotificationsAsRead } from '../hooks/useNotifications';
+import {
+  useNotifications,
+  useMarkNotificationAsRead,
+  useMarkAllNotificationsAsRead,
+} from '../hooks/useNotifications';
 import { useColors } from '@/shared/theme';
 import type { Notification } from '../types';
 
@@ -33,7 +37,8 @@ function EmptyState() {
         Nenhuma notificação
       </Text>
       <Text size="sm" className="text-typography-500 text-center mt-3 px-4">
-        Quando você receber notificações sobre novos anúncios, mensagens ou atualizações, elas aparecerão aqui.
+        Quando você receber notificações sobre novos anúncios, mensagens ou atualizações, elas
+        aparecerão aqui.
       </Text>
     </Box>
   );
@@ -125,9 +130,7 @@ export function NotificationsScreen() {
         ListEmptyComponent={EmptyState}
         contentContainerStyle={[LIST_PADDING, { flexGrow: notifications.length ? 0 : 1 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={onRefresh} />
-        }
+        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} />}
       />
     </SafeAreaView>
   );

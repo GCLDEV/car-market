@@ -1,9 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { API_URL } from '@test-utils/apiUrl';
-import {
-  buildApiResponse,
-  buildUser,
-} from '@test-utils/factories';
+import { buildApiResponse, buildUser } from '@test-utils/factories';
 
 export const authUser = buildUser({
   id: 'user-1',
@@ -49,8 +46,6 @@ export const authHandlers = [
 
   http.patch(`${API_URL}/users/:id`, async ({ request, params }) => {
     const body = (await request.json()) as Record<string, unknown>;
-    return HttpResponse.json(
-      buildApiResponse({ ...authUser, id: String(params.id), ...body }),
-    );
+    return HttpResponse.json(buildApiResponse({ ...authUser, id: String(params.id), ...body }));
   }),
 ];

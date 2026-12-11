@@ -72,7 +72,12 @@ export function HomeQuickLinks() {
             >
               <Icon size={22} color={colors.accent} strokeWidth={2} />
             </View>
-            <Text size="sm" className="font-bold" style={{ color: colors.text.primary }} numberOfLines={1}>
+            <Text
+              size="sm"
+              className="font-bold"
+              style={{ color: colors.text.primary }}
+              numberOfLines={1}
+            >
               {item.label}
             </Text>
             <Text size="xs" style={{ color: colors.text.muted, marginTop: 2 }} numberOfLines={1}>

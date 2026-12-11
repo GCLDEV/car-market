@@ -10,9 +10,7 @@ describe('LoginScreen', () => {
   });
 
   it('renders the login form', async () => {
-    await renderWithProviders(
-      <LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />,
-    );
+    await renderWithProviders(<LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />);
 
     expect(screen.getByText('Entre na sua conta')).toBeOnTheScreen();
     expect(screen.getByPlaceholderText('seu@email.com')).toBeOnTheScreen();
@@ -21,9 +19,7 @@ describe('LoginScreen', () => {
   });
 
   it('shows validation errors for empty fields', async () => {
-    await renderWithProviders(
-      <LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />,
-    );
+    await renderWithProviders(<LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />);
 
     await fireEvent.press(screen.getByText('Entrar'));
 
@@ -32,18 +28,10 @@ describe('LoginScreen', () => {
   });
 
   it('rejects a malformed email', async () => {
-    await renderWithProviders(
-      <LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />,
-    );
+    await renderWithProviders(<LoginScreen onSuccess={jest.fn()} onGoToRegister={jest.fn()} />);
 
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('seu@email.com'),
-      'not-an-email',
-    );
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Sua senha'),
-      'Senha@123',
-    );
+    await fireEvent.changeText(screen.getByPlaceholderText('seu@email.com'), 'not-an-email');
+    await fireEvent.changeText(screen.getByPlaceholderText('Sua senha'), 'Senha@123');
     await fireEvent.press(screen.getByText('Entrar'));
 
     expect(await screen.findByText('E-mail inválido')).toBeOnTheScreen();
@@ -51,18 +39,10 @@ describe('LoginScreen', () => {
 
   it('authenticates and calls onSuccess with valid credentials', async () => {
     const onSuccess = jest.fn();
-    await renderWithProviders(
-      <LoginScreen onSuccess={onSuccess} onGoToRegister={jest.fn()} />,
-    );
+    await renderWithProviders(<LoginScreen onSuccess={onSuccess} onGoToRegister={jest.fn()} />);
 
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('seu@email.com'),
-      'MARIA@example.com',
-    );
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Sua senha'),
-      'Senha@123',
-    );
+    await fireEvent.changeText(screen.getByPlaceholderText('seu@email.com'), 'MARIA@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Sua senha'), 'Senha@123');
     await fireEvent.press(screen.getByText('Entrar'));
 
     await waitFor(() => expect(onSuccess).toHaveBeenCalledTimes(1));
@@ -71,18 +51,10 @@ describe('LoginScreen', () => {
 
   it('shows the API error when credentials are invalid', async () => {
     const onSuccess = jest.fn();
-    await renderWithProviders(
-      <LoginScreen onSuccess={onSuccess} onGoToRegister={jest.fn()} />,
-    );
+    await renderWithProviders(<LoginScreen onSuccess={onSuccess} onGoToRegister={jest.fn()} />);
 
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('seu@email.com'),
-      'maria@example.com',
-    );
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Sua senha'),
-      'wrong-password',
-    );
+    await fireEvent.changeText(screen.getByPlaceholderText('seu@email.com'), 'maria@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Sua senha'), 'wrong-password');
     await fireEvent.press(screen.getByText('Entrar'));
 
     expect(await screen.findByText('Credenciais inválidas')).toBeOnTheScreen();

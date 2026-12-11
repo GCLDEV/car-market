@@ -47,9 +47,7 @@ describe('EditCarScreen', () => {
     server.use(
       http.patch(`${API_URL}/cars/:id`, async ({ request }) => {
         payload = (await request.json()) as Record<string, unknown>;
-        return HttpResponse.json(
-          buildApiResponse({ ...car, ...payload }),
-        );
+        return HttpResponse.json(buildApiResponse({ ...car, ...payload }));
       }),
     );
 
@@ -73,10 +71,7 @@ describe('EditCarScreen', () => {
   it('does not submit without the required fields', async () => {
     await renderWithProviders(<EditCarScreen {...baseProps} />);
 
-    await fireEvent.changeText(
-      screen.getByDisplayValue('Honda Civic EXL 2.0'),
-      '',
-    );
+    await fireEvent.changeText(screen.getByDisplayValue('Honda Civic EXL 2.0'), '');
     await fireEvent.press(screen.getByText('Salvar alterações'));
 
     expect(baseProps.onSuccess).not.toHaveBeenCalled();

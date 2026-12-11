@@ -50,8 +50,7 @@ export function maskCNPJ(value: string): string {
   if (d.length <= 2) return d;
   if (d.length <= 5) return `${d.slice(0, 2)}.${d.slice(2)}`;
   if (d.length <= 8) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5)}`;
-  if (d.length <= 12)
-    return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
+  if (d.length <= 12) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
   return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
 }
 
@@ -64,7 +63,10 @@ export function maskCEP(value: string): string {
 
 // ABC-1D23 (Mercosul) or ABC-1234
 export function maskPlate(value: string): string {
-  const clean = value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
+  const clean = value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 7);
   if (clean.length <= 3) return clean;
   return `${clean.slice(0, 3)}-${clean.slice(3)}`;
 }
@@ -73,7 +75,9 @@ export function maskPlate(value: string): string {
 export function maskGeneric(value: string, pattern: string): string {
   const d = digits(value);
   const maxDigits = (pattern.match(/#/g) || []).length;
-  return applyPattern(d.slice(0, maxDigits), pattern).replace(/[^0-9]$/, '').trim();
+  return applyPattern(d.slice(0, maxDigits), pattern)
+    .replace(/[^0-9]$/, '')
+    .trim();
 }
 
 // strip mask — returns only digits

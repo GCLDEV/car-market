@@ -30,15 +30,11 @@ describe('PushProvider', () => {
       </PushProvider>,
     );
 
-    await waitFor(() =>
-      expect(Notifications.getPermissionsAsync).not.toHaveBeenCalled(),
-    );
+    await waitFor(() => expect(Notifications.getPermissionsAsync).not.toHaveBeenCalled());
   });
 
   it('registers the push token for an authenticated user', async () => {
-    const register = jest
-      .spyOn(pushService, 'registerToken')
-      .mockResolvedValue({} as never);
+    const register = jest.spyOn(pushService, 'registerToken').mockResolvedValue({} as never);
     useAuthStore.getState().setAuth('token-123', buildUser());
 
     await renderWithProviders(
@@ -47,9 +43,7 @@ describe('PushProvider', () => {
       </PushProvider>,
     );
 
-    await waitFor(() =>
-      expect(register).toHaveBeenCalledWith('ExponentPushToken[test]'),
-    );
+    await waitFor(() => expect(register).toHaveBeenCalledWith('ExponentPushToken[test]'));
     expect(Notifications.getExpoPushTokenAsync).toHaveBeenCalledWith({
       projectId: 'test-project-id',
     });
@@ -57,9 +51,7 @@ describe('PushProvider', () => {
   });
 
   it('does not request a token when permission is denied', async () => {
-    jest
-      .mocked(Notifications.getPermissionsAsync)
-      .mockResolvedValue({ status: 'denied' } as never);
+    jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue({ status: 'denied' } as never);
     jest
       .mocked(Notifications.requestPermissionsAsync)
       .mockResolvedValue({ status: 'denied' } as never);
@@ -71,9 +63,7 @@ describe('PushProvider', () => {
       </PushProvider>,
     );
 
-    await waitFor(() =>
-      expect(Notifications.requestPermissionsAsync).toHaveBeenCalled(),
-    );
+    await waitFor(() => expect(Notifications.requestPermissionsAsync).toHaveBeenCalled());
     expect(Notifications.getExpoPushTokenAsync).not.toHaveBeenCalled();
   });
 
@@ -84,9 +74,8 @@ describe('PushProvider', () => {
       </PushProvider>,
     );
 
-    const listener = jest.mocked(
-      Notifications.addNotificationResponseReceivedListener,
-    ).mock.calls[0][0];
+    const listener = jest.mocked(Notifications.addNotificationResponseReceivedListener).mock
+      .calls[0][0];
     listener({
       notification: {
         request: {
@@ -95,8 +84,6 @@ describe('PushProvider', () => {
       },
     } as never);
 
-    expect(mockRouter.push).toHaveBeenCalledWith(
-      '/car/car-1/chat?otherUserId=user-2',
-    );
+    expect(mockRouter.push).toHaveBeenCalledWith('/car/car-1/chat?otherUserId=user-2');
   });
 });

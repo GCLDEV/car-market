@@ -59,9 +59,7 @@ describe('useDebounce', () => {
 
 describe('useMaskedInput', () => {
   it('starts with the masked initial value', async () => {
-    const { result } = await renderHook(() =>
-      useMaskedInput(maskPhone, '11999999999'),
-    );
+    const { result } = await renderHook(() => useMaskedInput(maskPhone, '11999999999'));
 
     expect(result.current.display).toBe('(11) 99999-9999');
   });

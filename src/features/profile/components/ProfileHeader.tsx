@@ -24,12 +24,13 @@ export function ProfileHeader() {
   const router = useRouter();
   const colors = useColors();
   const user = useAuthStore((s) => s.user);
-  const initials = user?.name
-    ?.split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase() ?? '?';
+  const initials =
+    user?.name
+      ?.split(' ')
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase() ?? '?';
 
   return (
     <Box className="overflow-hidden">
@@ -46,7 +47,10 @@ export function ProfileHeader() {
           >
             <Menu size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
           </Pressable>
-          <Pressable className="p-2 relative" onPress={() => router.push('/(drawer)/notifications')}>
+          <Pressable
+            className="p-2 relative"
+            onPress={() => router.push('/(drawer)/notifications')}
+          >
             <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
             <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
           </Pressable>

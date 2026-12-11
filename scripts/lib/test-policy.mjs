@@ -20,9 +20,7 @@ function expandBraces(pattern) {
   const before = pattern.slice(0, start);
   const options = pattern.slice(start + 1, end).split(',');
   const after = pattern.slice(end + 1);
-  return options.flatMap((option) =>
-    expandBraces(`${before}${option}${after}`),
-  );
+  return options.flatMap((option) => expandBraces(`${before}${option}${after}`));
 }
 
 export function globToRegExp(glob) {
@@ -56,9 +54,7 @@ export function globToRegExp(glob) {
 
 export function matchesGlob(filePath, glob) {
   const normalized = normalizePath(filePath);
-  return expandBraces(glob).some((pattern) =>
-    globToRegExp(pattern).test(normalized),
-  );
+  return expandBraces(glob).some((pattern) => globToRegExp(pattern).test(normalized));
 }
 
 export function matchesAny(filePath, globs) {
@@ -66,17 +62,12 @@ export function matchesAny(filePath, globs) {
 }
 
 export function getExcludeGlobs(policy) {
-  return (policy.exclude ?? []).map((entry) =>
-    typeof entry === 'string' ? entry : entry.glob,
-  );
+  return (policy.exclude ?? []).map((entry) => (typeof entry === 'string' ? entry : entry.glob));
 }
 
 export function isTestFile(filePath) {
   const normalized = normalizePath(filePath);
-  return (
-    normalized.includes('/__tests__/') ||
-    /\.(test|spec)\.[jt]sx?$/.test(normalized)
-  );
+  return normalized.includes('/__tests__/') || /\.(test|spec)\.[jt]sx?$/.test(normalized);
 }
 
 export function isProductionFile(filePath, policy) {
@@ -90,7 +81,7 @@ export function parseNameStatusZ(output) {
   const tokens = output.split('\0').filter((token) => token.length > 0);
   const changes = [];
 
-  for (let index = 0; index < tokens.length; ) {
+  for (let index = 0; index < tokens.length;) {
     const status = tokens[index];
     const code = status[0];
     index += 1;
@@ -138,9 +129,7 @@ export function selectTargetFiles(
   { whitespaceOnly = [], explicitFiles = null } = {},
 ) {
   const whitespaceSet = new Set(whitespaceOnly.map(normalizePath));
-  const explicitSet = explicitFiles
-    ? new Set(explicitFiles.map(normalizePath))
-    : null;
+  const explicitSet = explicitFiles ? new Set(explicitFiles.map(normalizePath)) : null;
 
   return changes.filter((change) => {
     if (change.status !== 'A' && change.status !== 'M') return false;
@@ -163,9 +152,7 @@ export function evaluateTargets({ changes, policy, exists, relatedTests }) {
       .filter((change) => change.status === 'A' || change.status === 'M')
       .map((change) => normalizePath(change.path)),
   );
-  const changedTests = new Set(
-    [...changedSet].filter((filePath) => isTestFile(filePath)),
-  );
+  const changedTests = new Set([...changedSet].filter((filePath) => isTestFile(filePath)));
   const targets = selectTargetFiles(changes, policy);
   const failures = [];
 
@@ -203,9 +190,7 @@ export function validatePolicy(policy) {
   }
   for (const threshold of ['lines', 'functions', 'statements', 'branches']) {
     if (typeof policy.thresholds?.[threshold] !== 'number') {
-      throw new Error(
-        `test-policy.json: thresholds.${threshold} deve ser um número.`,
-      );
+      throw new Error(`test-policy.json: thresholds.${threshold} deve ser um número.`);
     }
   }
   return policy;
@@ -223,9 +208,7 @@ export function runGit(args, { cwd, allowFailure = false } = {}) {
     encoding: 'utf8',
   });
   if (result.status !== 0 && !allowFailure) {
-    throw new Error(
-      `git ${args.join(' ')} falhou:\n${result.stderr || result.stdout}`,
-    );
+    throw new Error(`git ${args.join(' ')} falhou:\n${result.stderr || result.stdout}`);
   }
   return result;
 }
@@ -282,10 +265,10 @@ export function resolveBase({ cwd, mode = detectMode(), env = process.env }) {
       : { sha: EMPTY_TREE, label: 'primeiro commit' };
   }
 
-  const upstream = runGit(
-    ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}'],
-    { cwd, allowFailure: true },
-  );
+  const upstream = runGit(['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}'], {
+    cwd,
+    allowFailure: true,
+  });
   const candidates = [
     upstream.status === 0 ? upstream.stdout.trim() : null,
     'origin/main',
@@ -307,14 +290,12 @@ export function resolveBase({ cwd, mode = detectMode(), env = process.env }) {
 }
 
 export function getChanges({ cwd, baseSha }) {
-  const result = runGit(
-    ['diff', '--name-status', '-z', '-M', baseSha, 'HEAD'],
-    { cwd, allowFailure: true },
-  );
+  const result = runGit(['diff', '--name-status', '-z', '-M', baseSha, 'HEAD'], {
+    cwd,
+    allowFailure: true,
+  });
   if (result.status !== 0) {
-    throw new Error(
-      `Não foi possível comparar com a base (${baseSha}).\n${result.stderr}`,
-    );
+    throw new Error(`Não foi possível comparar com a base (${baseSha}).\n${result.stderr}`);
   }
   return parseNameStatusZ(result.stdout);
 }
@@ -325,9 +306,7 @@ export function getWorkingTreeChanges({ cwd, baseSha }) {
     allowFailure: true,
   });
   if (diff.status !== 0) {
-    throw new Error(
-      `Não foi possível comparar com a base (${baseSha}).\n${diff.stderr}`,
-    );
+    throw new Error(`Não foi possível comparar com a base (${baseSha}).\n${diff.stderr}`);
   }
 
   const untracked = runGit(['ls-files', '--others', '--exclude-standard', '-z'], {
@@ -342,12 +321,7 @@ export function getWorkingTreeChanges({ cwd, baseSha }) {
   return [...parseNameStatusZ(diff.stdout), ...untrackedChanges];
 }
 
-export function isWhitespaceOnlyChange({
-  cwd,
-  baseSha,
-  filePath,
-  worktree = false,
-}) {
+export function isWhitespaceOnlyChange({ cwd, baseSha, filePath, worktree = false }) {
   const args = ['diff', '-w', '--quiet', baseSha];
   if (!worktree) args.push('HEAD');
   args.push('--', filePath);
@@ -454,9 +428,7 @@ function percent(covered, total) {
 
 export function coverageOnChangedLines(entry, changedLines) {
   const changed = new Set(changedLines);
-  const executableLines = [...entry.lines.entries()].filter(([line]) =>
-    changed.has(line),
-  );
+  const executableLines = [...entry.lines.entries()].filter(([line]) => changed.has(line));
   const coveredLines = executableLines.filter(([, hits]) => hits > 0);
 
   const branches = entry.branches.filter(
@@ -464,9 +436,7 @@ export function coverageOnChangedLines(entry, changedLines) {
   );
   const coveredBranches = branches.filter((branch) => branch.taken > 0);
 
-  const functions = [...entry.functions.values()].filter((fn) =>
-    changed.has(fn.line),
-  );
+  const functions = [...entry.functions.values()].filter((fn) => changed.has(fn.line));
   const coveredFunctions = functions.filter((fn) => fn.hits > 0);
 
   return {
@@ -492,7 +462,6 @@ export function coverageOnChangedLines(entry, changedLines) {
     },
   };
 }
-
 
 export function collectTargets({
   cwd,
@@ -524,9 +493,7 @@ export function collectTargets({
     baseLabel: resolved.label,
     changes,
     whitespaceOnly,
-    files: selectTargetFiles(changes, policy, { whitespaceOnly }).map(
-      (change) => change.path,
-    ),
+    files: selectTargetFiles(changes, policy, { whitespaceOnly }).map((change) => change.path),
   };
 }
 
@@ -538,13 +505,7 @@ export function listRelatedTests({ cwd, rootDir, files }) {
   if (files.length === 0) return [];
   const result = spawnSync(
     process.execPath,
-    [
-      jestBinPath(rootDir),
-      '--listTests',
-      '--findRelatedTests',
-      ...files,
-      '--runInBand',
-    ],
+    [jestBinPath(rootDir), '--listTests', '--findRelatedTests', ...files, '--runInBand'],
     { cwd, encoding: 'utf8' },
   );
 
@@ -553,17 +514,11 @@ export function listRelatedTests({ cwd, rootDir, files }) {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean)
-    .map((testPath) =>
-      normalizePath(path.relative(cwd, testPath)),
-    );
+    .map((testPath) => normalizePath(path.relative(cwd, testPath)));
 }
 
 export function readCoverageSummary(rootDir) {
-  const summaryPath = path.join(
-    rootDir,
-    'coverage',
-    'coverage-summary.json',
-  );
+  const summaryPath = path.join(rootDir, 'coverage', 'coverage-summary.json');
   if (!fs.existsSync(summaryPath)) return null;
   return JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
 }

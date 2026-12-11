@@ -25,8 +25,7 @@ export const carsService = {
     return api.get<ApiResponse<CarsListResponse>>('/cars', { params });
   },
 
-  getById: (id: string) =>
-    api.get<ApiResponse<Car>>(`/cars/${id}`),
+  getById: (id: string) => api.get<ApiResponse<Car>>(`/cars/${id}`),
 
   create: (data: {
     title: string;

@@ -48,9 +48,7 @@ describe('CreateCarForm', () => {
   });
 
   it('disables submission while submitting', async () => {
-    await renderWithProviders(
-      <CreateCarForm {...baseProps} isSubmitting isValid={false} />,
-    );
+    await renderWithProviders(<CreateCarForm {...baseProps} isSubmitting isValid={false} />);
 
     await fireEvent.press(screen.getByText('Publicando...'));
 
@@ -78,10 +76,7 @@ describe('CreateCarForm', () => {
   it('filters the available features', async () => {
     await renderWithProviders(<CreateCarForm {...baseProps} />);
 
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Filtrar características...'),
-      'airbag',
-    );
+    await fireEvent.changeText(screen.getByPlaceholderText('Filtrar características...'), 'airbag');
 
     expect(screen.getByText('Airbag')).toBeOnTheScreen();
     expect(screen.queryByText('ABS')).toBeNull();

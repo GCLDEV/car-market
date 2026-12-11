@@ -4,33 +4,33 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - tapOn:
-    id: "login-email"
+    id: 'login-email'
 - inputText: ${SELLER_EMAIL}
 - tapOn:
-    id: "login-password"
+    id: 'login-password'
 - inputText: ${SELLER_PASSWORD}
 - hideKeyboard
 - tapOn:
-    id: "login-submit"
-- assertVisible: "Resumo"
+    id: 'login-submit'
+- assertVisible: 'Resumo'
 - tapOn:
-    id: "new-car-fab"
-- assertVisible: "Publicar anúncio"
-- tapOn: "Ex: Honda Civic 2020 completo"
-- inputText: "Fiat Uno E2E"
-- tapOn: "Ex: 2024"
-- inputText: "2020"
-- tapOn: "Selecione a marca"
-- tapOn: "Fiat"
-- tapOn: "Ex: Civic"
-- inputText: "Uno"
-- tapOn: "50.000"
-- inputText: "60000"
-- tapOn: "Preto"
-- inputText: "Branco"
-- tapOn: "85.000"
-- inputText: "4500000"
-- tapOn: "Publicar anúncio"
-- assertVisible: "Meus anúncios"
+    id: 'new-car-fab'
+- assertVisible: 'Publicar anúncio'
+- tapOn: 'Ex: Honda Civic 2020 completo'
+- inputText: 'Fiat Uno E2E'
+- tapOn: 'Ex: 2024'
+- inputText: '2020'
+- tapOn: 'Selecione a marca'
+- tapOn: 'Fiat'
+- tapOn: 'Ex: Civic'
+- inputText: 'Uno'
+- tapOn: '50.000'
+- inputText: '60000'
+- tapOn: 'Preto'
+- inputText: 'Branco'
+- tapOn: '85.000'
+- inputText: '4500000'
+- tapOn: 'Publicar anúncio'
+- assertVisible: 'Meus anúncios'

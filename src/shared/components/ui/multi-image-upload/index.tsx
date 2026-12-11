@@ -35,11 +35,9 @@ export function MultiImageUpload({
   const requestPermission = useCallback(async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert(
-        'Permissão necessária',
-        'Precisamos de acesso à galeria para escolher fotos.',
-        [{ text: 'OK' }]
-      );
+      Alert.alert('Permissão necessária', 'Precisamos de acesso à galeria para escolher fotos.', [
+        { text: 'OK' },
+      ]);
       return false;
     }
     return true;
@@ -87,11 +85,9 @@ export function MultiImageUpload({
   const handleTakePhoto = useCallback(async () => {
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
     if (status !== 'granted') {
-      Alert.alert(
-        'Permissão necessária',
-        'Precisamos de acesso à câmera para tirar uma foto.',
-        [{ text: 'OK' }]
-      );
+      Alert.alert('Permissão necessária', 'Precisamos de acesso à câmera para tirar uma foto.', [
+        { text: 'OK' },
+      ]);
       return;
     }
     if (urls.length >= maxCount) return;

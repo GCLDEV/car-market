@@ -11,10 +11,9 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 describe('HomeScreen', () => {
   beforeEach(async () => {
     await resetAllStores();
-    useAuthStore.getState().setAuth(
-      'token-123',
-      buildUser({ name: 'Maria Oliveira', role: 'BUYER' }),
-    );
+    useAuthStore
+      .getState()
+      .setAuth('token-123', buildUser({ name: 'Maria Oliveira', role: 'BUYER' }));
   });
 
   it('greets the user and lists recommended cars', async () => {
@@ -28,9 +27,7 @@ describe('HomeScreen', () => {
 
   it('shows the empty state when there are no cars', async () => {
     server.use(
-      http.get(`${API_URL}/cars`, () =>
-        HttpResponse.json(buildApiResponse(buildPaginated([]))),
-      ),
+      http.get(`${API_URL}/cars`, () => HttpResponse.json(buildApiResponse(buildPaginated([])))),
     );
 
     await renderWithProviders(<HomeScreen />);
@@ -41,18 +38,14 @@ describe('HomeScreen', () => {
 
   it('shows the error state and recovers on retry', async () => {
     server.use(
-      http.get(`${API_URL}/cars`, () =>
-        HttpResponse.json({ message: 'boom' }, { status: 500 }),
-      ),
+      http.get(`${API_URL}/cars`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })),
     );
 
     await renderWithProviders(<HomeScreen />);
     expect(await screen.findByText('Erro ao carregar')).toBeOnTheScreen();
 
     server.use(
-      http.get(`${API_URL}/cars`, () =>
-        HttpResponse.json(buildApiResponse(buildPaginated([]))),
-      ),
+      http.get(`${API_URL}/cars`, () => HttpResponse.json(buildApiResponse(buildPaginated([])))),
     );
     await fireEvent.press(screen.getByText('Tentar novamente'));
 

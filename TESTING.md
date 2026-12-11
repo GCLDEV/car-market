@@ -175,13 +175,13 @@ Implementado por:
 
 ### Base de comparação
 
-| Contexto | Base |
-| --- | --- |
-| PR no CI | `origin/$GITHUB_BASE_REF`, via `merge-base` |
-| Push na `main` | SHA `before` do evento do GitHub; fallback `HEAD^` |
-| `pre-push` / local | `@{upstream}`; fallback `origin/main`, `origin/master`, `main`, `master` |
-| Branch nova sem upstream | `origin/main` (ou fallback acima) |
-| Primeiro commit | empty tree do Git (tudo vira arquivo novo) |
+| Contexto                 | Base                                                                     |
+| ------------------------ | ------------------------------------------------------------------------ |
+| PR no CI                 | `origin/$GITHUB_BASE_REF`, via `merge-base`                              |
+| Push na `main`           | SHA `before` do evento do GitHub; fallback `HEAD^`                       |
+| `pre-push` / local       | `@{upstream}`; fallback `origin/main`, `origin/master`, `main`, `master` |
+| Branch nova sem upstream | `origin/main` (ou fallback acima)                                        |
+| Primeiro commit          | empty tree do Git (tudo vira arquivo novo)                               |
 
 O hook usa os commits já criados. Para checar alterações ainda não commitadas:
 
@@ -216,7 +216,11 @@ Thresholds em `test-policy.json` (80% lines/functions/statements, 70% branches).
 
 ```json
 {
-  "include": ["src/features/**/*.{ts,tsx}", "src/shared/**/*.{ts,tsx}", "src/containers/**/*.{ts,tsx}"],
+  "include": [
+    "src/features/**/*.{ts,tsx}",
+    "src/shared/**/*.{ts,tsx}",
+    "src/containers/**/*.{ts,tsx}"
+  ],
   "exclude": [
     { "glob": "src/**/types/**", "reason": "tipos sem runtime" },
     { "glob": "src/app/**", "reason": "rotas finas" }
@@ -277,11 +281,11 @@ Testes do gate: `pnpm test:gate` (16 casos com `node:test`, sem dependências).
 
 ## CI
 
-`.github/workflows/quality.yml` roda em PR/push: install, lint, typecheck e testes com
-cobertura, publicando o artifact `coverage`. O job `Test policy (changed files)` roda em todo
-PR e push na `main`, com `fetch-depth: 0`, `pnpm check:all`, artifact `changed-coverage` e
-resumo no `GITHUB_STEP_SUMMARY`. E2E é local com a CLI gratuita do Maestro (`pnpm test:e2e`);
-nenhum serviço pago é usado no CI.
+`.github/workflows/ci.yml` roda em PR/push na `main`: jobs paralelos de lint/format,
+typecheck, testes com cobertura (artifact `coverage`) e `Test policy (changed files)`, com
+`fetch-depth: 0`, `pnpm check:all`, artifact `changed-coverage` e resumo no
+`GITHUB_STEP_SUMMARY`. O release de APK fica em `.github/workflows/release.yml`.
+E2E é local com a CLI gratuita do Maestro (`pnpm test:e2e`); nenhum serviço pago é usado no CI.
 
 ## Bugs e violações encontrados
 

@@ -9,10 +9,7 @@ import {
   loadPolicy,
 } from './lib/test-policy.mjs';
 
-const rootDir = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-);
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const baseArg = process.argv
   .find((argument) => argument.startsWith('--base='))
   ?.slice('--base='.length);
@@ -28,9 +25,7 @@ const collected = collectTargets({
 
 console.log(`\n🔎 Gate de testes — base: ${collected.baseLabel}`);
 if (collected.whitespaceOnly.length > 0) {
-  console.log(
-    `↷ Ignorados por mudança apenas de whitespace: ${collected.whitespaceOnly.length}`,
-  );
+  console.log(`↷ Ignorados por mudança apenas de whitespace: ${collected.whitespaceOnly.length}`);
 }
 
 if (collected.files.length === 0) {
@@ -71,16 +66,10 @@ if (result.failures.length > 0) {
         : 'Arquivo alterado sem teste correspondente ou relacionado.';
     console.error(`- ${failure.path}`);
     console.error(`  ${action}`);
-    console.error(
-      `  Crie ${failure.expectedTest} (ou um teste que importe este arquivo).\n`,
-    );
+    console.error(`  Crie ${failure.expectedTest} (ou um teste que importe este arquivo).\n`);
   }
-  console.error(
-    `Total: ${result.failures.length} arquivo(s) sem cobertura de teste.`,
-  );
+  console.error(`Total: ${result.failures.length} arquivo(s) sem cobertura de teste.`);
   process.exit(1);
 }
 
-console.log(
-  `✅ ${result.targets.length} arquivo(s) de produção com teste correspondente.`,
-);
+console.log(`✅ ${result.targets.length} arquivo(s) de produção com teste correspondente.`);

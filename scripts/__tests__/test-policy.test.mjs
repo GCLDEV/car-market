@@ -33,14 +33,8 @@ test('glob casa caminhos aninhados, raiz e chaves', () => {
 });
 
 test('glob lida com espaços e caracteres especiais', () => {
-  assert.equal(
-    matchesGlob('src/features/car model/useCar (filtro).ts', 'src/features/**'),
-    true,
-  );
-  assert.equal(
-    matchesGlob('src/features/car model/a[1].ts', 'src/features/[a]/**'),
-    false,
-  );
+  assert.equal(matchesGlob('src/features/car model/useCar (filtro).ts', 'src/features/**'), true);
+  assert.equal(matchesGlob('src/features/car model/a[1].ts', 'src/features/[a]/**'), false);
 });
 
 test('parseNameStatusZ lê adições, modificações e renomes', () => {
@@ -69,19 +63,16 @@ test('parseNameStatusZ lê adições, modificações e renomes', () => {
 });
 
 test('expectedTestPaths gera vizinho e __tests__ para ts e tsx', () => {
-  assert.deepEqual(
-    expectedTestPaths('src/features/cars/useCars.ts', policy.testSuffixes),
-    [
-      'src/features/cars/useCars.test.ts',
-      'src/features/cars/__tests__/useCars.test.ts',
-      'src/features/cars/useCars.test.tsx',
-      'src/features/cars/__tests__/useCars.test.tsx',
-      'src/features/cars/useCars.spec.ts',
-      'src/features/cars/__tests__/useCars.spec.ts',
-      'src/features/cars/useCars.spec.tsx',
-      'src/features/cars/__tests__/useCars.spec.tsx',
-    ],
-  );
+  assert.deepEqual(expectedTestPaths('src/features/cars/useCars.ts', policy.testSuffixes), [
+    'src/features/cars/useCars.test.ts',
+    'src/features/cars/__tests__/useCars.test.ts',
+    'src/features/cars/useCars.test.tsx',
+    'src/features/cars/__tests__/useCars.test.tsx',
+    'src/features/cars/useCars.spec.ts',
+    'src/features/cars/__tests__/useCars.spec.ts',
+    'src/features/cars/useCars.spec.tsx',
+    'src/features/cars/__tests__/useCars.spec.tsx',
+  ]);
 });
 
 test('isProductionFile aplica include/exclude', () => {
@@ -90,10 +81,7 @@ test('isProductionFile aplica include/exclude', () => {
   assert.equal(isProductionFile('src/features/cars/types/a.ts', policy), false);
   assert.equal(isProductionFile('src/features/cars/index.ts', policy), false);
   assert.equal(isProductionFile('src/features/cars/a.test.ts', policy), false);
-  assert.equal(
-    isProductionFile('src/shared/components/ui/box/index.tsx', policy),
-    false,
-  );
+  assert.equal(isProductionFile('src/shared/components/ui/box/index.tsx', policy), false);
 });
 
 test('selectTargetFiles ignora deletados, renomes e whitespace', () => {
@@ -143,10 +131,7 @@ test('arquivo novo falha sem teste no mesmo diff', () => {
   });
 
   assert.equal(result.failures.length, 1);
-  assert.equal(
-    result.failures[0].expectedTest,
-    'src/features/cars/useCar.test.ts',
-  );
+  assert.equal(result.failures[0].expectedTest, 'src/features/cars/useCar.test.ts');
 });
 
 test('arquivo modificado passa com teste existente', () => {
@@ -232,10 +217,13 @@ test('parseLcov lê linhas, branches e funções', () => {
   const records = parseLcov(lcov);
   const entry = records.get('src/features/a.ts');
 
-  assert.deepEqual([...entry.lines.entries()], [
-    [1, 3],
-    [2, 0],
-  ]);
+  assert.deepEqual(
+    [...entry.lines.entries()],
+    [
+      [1, 3],
+      [2, 0],
+    ],
+  );
   assert.equal(entry.functions.get('fnA').hits, 3);
   assert.equal(entry.branches.length, 2);
 });

@@ -83,7 +83,7 @@ export function CarDetailScreen({
       [
         { text: 'Cancelar', style: 'cancel' },
         { text: 'Excluir', style: 'destructive', onPress: () => deleteMutation.mutate() },
-      ]
+      ],
     );
   }, [deleteMutation]);
 
@@ -223,13 +223,13 @@ export function CarDetailScreen({
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <CarDetailHeader
-          title={car.title}
-          price={car.price}
-          onBack={onBack}
-          onFavorite={carId ? () => toggleFavorite(carId) : undefined}
-          onShare={() => {}}
-          isFavorite={isFavorite}
-        />
+        title={car.title}
+        price={car.price}
+        onBack={onBack}
+        onFavorite={carId ? () => toggleFavorite(carId) : undefined}
+        onShare={() => {}}
+        isFavorite={isFavorite}
+      />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -237,21 +237,26 @@ export function CarDetailScreen({
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={() => { refetch(); }}
+            onRefresh={() => {
+              refetch();
+            }}
             tintColor={colors.accent}
           />
         }
       >
-        <CarDetailImageGallery car={car} onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined} />
+        <CarDetailImageGallery
+          car={car}
+          onPlayPress={onPlayVideo ? () => onPlayVideo(car.id) : undefined}
+        />
 
         <CarDetailInfoCard
-            car={car}
-            onBuy={isOwner ? undefined : () => onBuy(car.id)}
-            onContactDealer={!isOwner ? () => onChat(car.id) : undefined}
-            onCarDetails={() => {}}
-            onEmiLoan={() => onBuy(car.id)}
-            renderActions={ownerActions}
-          />
+          car={car}
+          onBuy={isOwner ? undefined : () => onBuy(car.id)}
+          onContactDealer={!isOwner ? () => onChat(car.id) : undefined}
+          onCarDetails={() => {}}
+          onEmiLoan={() => onBuy(car.id)}
+          renderActions={ownerActions}
+        />
       </ScrollView>
     </SafeAreaView>
   );

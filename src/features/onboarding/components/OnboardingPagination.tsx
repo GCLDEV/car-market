@@ -38,11 +38,11 @@ function Dot({
     return {
       width: interpolate(scrollX.value, inputRange, [8, 32, 8], 'clamp'),
       opacity: interpolate(scrollX.value, inputRange, [0.3, 1, 0.3], 'clamp'),
-      backgroundColor: interpolateColor(
-        scrollX.value,
-        inputRange,
-        [placeholderColor, accentColor, placeholderColor]
-      ),
+      backgroundColor: interpolateColor(scrollX.value, inputRange, [
+        placeholderColor,
+        accentColor,
+        placeholderColor,
+      ]),
     };
   });
 

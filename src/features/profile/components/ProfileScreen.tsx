@@ -1,12 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import {
-  ScrollView,
-  RefreshControl,
-  View,
-  Image,
-  Platform,
-  StyleSheet,
-} from 'react-native';
+import { ScrollView, RefreshControl, View, Image, Platform, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -115,20 +108,17 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
     borderColor: colors.background.tertiary,
   };
 
-  const initials = user?.name
-    ?.split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase() ?? '?';
+  const initials =
+    user?.name
+      ?.split(' ')
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase() ?? '?';
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      {inTabLayout ? (
-        <ProfileHeader />
-      ) : (
-        <StackScreenHeader title="Meu perfil" />
-      )}
+      {inTabLayout ? <ProfileHeader /> : <StackScreenHeader title="Meu perfil" />}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -187,10 +177,7 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
           first
         />
         <Box style={cardStyle}>
-          <Pressable
-            onPress={() => router.push('/profile/edit')}
-            style={styles.menuRow}
-          >
+          <Pressable onPress={() => router.push('/profile/edit')} style={styles.menuRow}>
             <HStack space="md" className="items-center flex-1">
               <Box
                 className="w-12 h-12 rounded-2xl items-center justify-center"
@@ -229,7 +216,12 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
               <Text size="xs" className="text-typography-500">
                 E-mail
               </Text>
-              <Text size="md" className="font-medium" numberOfLines={1} style={{ color: colors.text.primary }}>
+              <Text
+                size="md"
+                className="font-medium"
+                numberOfLines={1}
+                style={{ color: colors.text.primary }}
+              >
                 {user?.email ?? '-'}
               </Text>
             </VStack>

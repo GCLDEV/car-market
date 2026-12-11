@@ -7,10 +7,7 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 import { carsService } from '../services/carsService';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { parsePriceToNumber } from '@/shared/utils/formatPrice';
-import {
-  CreateCarForm,
-  type CreateCarFormValues,
-} from './CreateCarForm';
+import { CreateCarForm, type CreateCarFormValues } from './CreateCarForm';
 
 interface CreateCarScreenProps {
   onSuccess: () => void;

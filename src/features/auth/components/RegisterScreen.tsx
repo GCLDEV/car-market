@@ -1,10 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import {
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-} from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, TouchableWithoutFeedback } from 'react-native';
 import Animated, {
   FadeInDown,
   FadeInLeft,
@@ -132,13 +127,12 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
   const StepIcon = meta.icon;
   const isLast = step === TOTAL_STEPS - 1;
 
-  const entering = direction === 'forward'
-    ? FadeInRight.duration(350).springify()
-    : FadeInLeft.duration(350).springify();
+  const entering =
+    direction === 'forward'
+      ? FadeInRight.duration(350).springify()
+      : FadeInLeft.duration(350).springify();
 
-  const exiting = direction === 'forward'
-    ? FadeOutLeft.duration(250)
-    : FadeOutRight.duration(250);
+  const exiting = direction === 'forward' ? FadeOutLeft.duration(250) : FadeOutRight.duration(250);
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -275,10 +269,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               className="text-typography-900 pl-3"
                               placeholderTextColor={colors.text.placeholder}
                             />
-                            <InputSlot
-                              className="pr-4"
-                              onPress={() => setShowPassword((p) => !p)}
-                            >
+                            <InputSlot className="pr-4" onPress={() => setShowPassword((p) => !p)}>
                               {showPassword ? (
                                 <EyeOff size={18} color={colors.text.muted} strokeWidth={1.8} />
                               ) : (
@@ -314,10 +305,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               className="text-typography-900 pl-3"
                               placeholderTextColor={colors.text.placeholder}
                             />
-                            <InputSlot
-                              className="pr-4"
-                              onPress={() => setShowConfirm((p) => !p)}
-                            >
+                            <InputSlot className="pr-4" onPress={() => setShowConfirm((p) => !p)}>
                               {showConfirm ? (
                                 <EyeOff size={18} color={colors.text.muted} strokeWidth={1.8} />
                               ) : (
@@ -363,10 +351,16 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
 
                     <Box className="bg-background-50 rounded-xl px-4 py-4">
                       <HStack space="sm" className="items-start">
-                        <CheckCircle size={18} color={colors.onboarding.green} strokeWidth={1.8} style={{ marginTop: 2 }} />
+                        <CheckCircle
+                          size={18}
+                          color={colors.onboarding.green}
+                          strokeWidth={1.8}
+                          style={{ marginTop: 2 }}
+                        />
                         <VStack space="xs" className="flex-1">
                           <Text size="sm" className="text-typography-700">
-                            Ao criar sua conta, você concorda com os Termos de Uso e Política de Privacidade.
+                            Ao criar sua conta, você concorda com os Termos de Uso e Política de
+                            Privacidade.
                           </Text>
                         </VStack>
                       </HStack>
@@ -402,9 +396,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                   <ButtonSpinner color={colors.white} />
                 ) : (
                   <HStack space="sm" className="items-center">
-                    <ButtonText className="text-white font-bold text-lg">
-                      Criar conta
-                    </ButtonText>
+                    <ButtonText className="text-white font-bold text-lg">Criar conta</ButtonText>
                     <CheckCircle size={20} color={colors.white} strokeWidth={2} />
                   </HStack>
                 )}
@@ -418,9 +410,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                 style={{ backgroundColor: colors.onboarding.blue }}
               >
                 <HStack space="sm" className="items-center">
-                  <ButtonText className="text-white font-bold text-lg">
-                    Continuar
-                  </ButtonText>
+                  <ButtonText className="text-white font-bold text-lg">Continuar</ButtonText>
                   <ArrowRight size={20} color={colors.white} strokeWidth={2} />
                 </HStack>
               </Button>

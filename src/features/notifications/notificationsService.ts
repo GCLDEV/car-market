@@ -18,9 +18,7 @@ export const notificationsService = {
       params: { page: params?.page ?? 1, limit: params?.limit ?? 20 },
     }),
 
-  markAsRead: (id: string) =>
-    api.patch<ApiResponse<Notification>>(`/notifications/${id}/read`),
+  markAsRead: (id: string) => api.patch<ApiResponse<Notification>>(`/notifications/${id}/read`),
 
-  markAllAsRead: () =>
-    api.patch<ApiResponse<{ success: boolean }>>('/notifications/read-all'),
+  markAllAsRead: () => api.patch<ApiResponse<{ success: boolean }>>('/notifications/read-all'),
 };

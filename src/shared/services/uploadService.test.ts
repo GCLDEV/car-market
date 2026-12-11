@@ -54,9 +54,7 @@ describe('uploadService', () => {
         json: async () => ({ error: { message: 'Invalid preset' } }),
       })) as unknown as typeof fetch;
 
-      await expect(service.image('file:///tmp/car.jpg')).rejects.toThrow(
-        'Invalid preset',
-      );
+      await expect(service.image('file:///tmp/car.jpg')).rejects.toThrow('Invalid preset');
     });
 
     it('falls back to the HTTP status when Cloudinary sends no message', async () => {
@@ -67,9 +65,7 @@ describe('uploadService', () => {
         json: async () => ({}),
       })) as unknown as typeof fetch;
 
-      await expect(service.image('file:///tmp/car.jpg')).rejects.toThrow(
-        'Cloudinary 500',
-      );
+      await expect(service.image('file:///tmp/car.jpg')).rejects.toThrow('Cloudinary 500');
     });
   });
 
@@ -78,9 +74,11 @@ describe('uploadService', () => {
       delete process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME;
       delete process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
       jest.resetModules();
-      const { uploadService: service } = require('./uploadService') as typeof import('./uploadService');
+      const { uploadService: service } =
+        require('./uploadService') as typeof import('./uploadService');
       const { api } = require('./api') as typeof import('./api');
-      const { useAuthStore: store } = require('@/features/auth/stores/authStore') as typeof import('@/features/auth/stores/authStore');
+      const { useAuthStore: store } =
+        require('@/features/auth/stores/authStore') as typeof import('@/features/auth/stores/authStore');
       const post = jest.spyOn(api, 'post').mockResolvedValue({
         data: {
           statusCode: 201,

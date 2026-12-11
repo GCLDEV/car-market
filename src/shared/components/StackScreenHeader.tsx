@@ -31,7 +31,11 @@ export function StackScreenHeader({ title, rightSlot }: StackScreenHeaderProps) 
       >
         <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
       </Pressable>
-      <Text size="lg" className="text-typography-950 font-bold flex-1 text-center" numberOfLines={1}>
+      <Text
+        size="lg"
+        className="text-typography-950 font-bold flex-1 text-center"
+        numberOfLines={1}
+      >
         {title}
       </Text>
       {rightSlot ?? (

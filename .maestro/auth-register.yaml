@@ -3,33 +3,33 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - assertVisible:
-    id: "login-email"
+    id: 'login-email'
 - tapOn:
-    id: "login-go-register"
+    id: 'login-go-register'
 - assertVisible:
-    id: "register-name"
+    id: 'register-name'
 - tapOn:
-    id: "register-name"
-- inputText: "Maria E2E"
+    id: 'register-name'
+- inputText: 'Maria E2E'
 - tapOn:
-    id: "register-email"
-- inputText: "maria.e2e@carmarket.test"
+    id: 'register-email'
+- inputText: 'maria.e2e@carmarket.test'
 - tapOn:
-    id: "register-continue"
+    id: 'register-continue'
 - assertVisible:
-    id: "register-password"
+    id: 'register-password'
 - tapOn:
-    id: "register-password"
-- inputText: "Senha@123"
+    id: 'register-password'
+- inputText: 'Senha@123'
 - tapOn:
-    id: "register-confirm-password"
-- inputText: "Senha@123"
+    id: 'register-confirm-password'
+- inputText: 'Senha@123'
 - tapOn:
-    id: "register-continue"
-- assertVisible: "Quase lá!"
+    id: 'register-continue'
+- assertVisible: 'Quase lá!'
 - tapOn:
-    id: "register-submit"
+    id: 'register-submit'
 - assertVisible:
-    id: "home-search"
+    id: 'home-search'

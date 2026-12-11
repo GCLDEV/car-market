@@ -15,9 +15,7 @@ export function useFavoriteCars() {
     })),
   });
 
-  const cars = queries
-    .map((q) => q.data)
-    .filter((c): c is NonNullable<typeof c> => c != null);
+  const cars = queries.map((q) => q.data).filter((c): c is NonNullable<typeof c> => c != null);
 
   return {
     cars,

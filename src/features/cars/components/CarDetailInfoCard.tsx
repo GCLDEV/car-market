@@ -57,7 +57,11 @@ export function CarDetailInfoCard({
             {formatPrice(car.price)}
           </Text>
         </VStack>
-        <HStack space="xs" className="items-center px-3 py-1.5 rounded-xl" style={{ backgroundColor: colors.accentMuted }}>
+        <HStack
+          space="xs"
+          className="items-center px-3 py-1.5 rounded-xl"
+          style={{ backgroundColor: colors.accentMuted }}
+        >
           <Star size={16} color={colors.accent} strokeWidth={2} fill={colors.accent} />
           <Text size="sm" className="font-semibold" style={{ color: colors.accent }}>
             4.5
@@ -110,7 +114,11 @@ export function CarDetailInfoCard({
           <Pressable
             onPress={onContactDealer}
             className="w-1/2 items-center py-4"
-            style={{ borderRightWidth: 1, borderBottomWidth: 1, borderColor: colors.background.secondary }}
+            style={{
+              borderRightWidth: 1,
+              borderBottomWidth: 1,
+              borderColor: colors.background.secondary,
+            }}
           >
             <Box
               className="w-10 h-10 rounded-xl items-center justify-center mb-2"
@@ -165,8 +173,8 @@ export function CarDetailInfoCard({
         </View>
       </Box>
 
-      {renderActions ?? (
-        onBuy && (
+      {renderActions ??
+        (onBuy && (
           <Pressable
             onPress={onBuy}
             className="py-4 rounded-2xl items-center justify-center overflow-hidden"
@@ -183,8 +191,7 @@ export function CarDetailInfoCard({
               Comprar agora
             </Text>
           </Pressable>
-        )
-      )}
+        ))}
     </Box>
   );
 }

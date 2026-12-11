@@ -2,33 +2,14 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
-    "types": [
-      "jest",
-      "node"
-    ],
+    "types": ["jest", "node"],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@test-utils/*": [
-        "./test-utils/*"
-      ],
-      "msw": [
-        "./node_modules/msw/lib/core/index.d.ts"
-      ],
-      "msw/node": [
-        "./node_modules/msw/lib/node/index.d.ts"
-      ],
-      "tailwind.config": [
-        "./tailwind.config.js"
-      ]
+      "@/*": ["./src/*"],
+      "@test-utils/*": ["./test-utils/*"],
+      "msw": ["./node_modules/msw/lib/core/index.d.ts"],
+      "msw/node": ["./node_modules/msw/lib/node/index.d.ts"],
+      "tailwind.config": ["./tailwind.config.js"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts",
-    "nativewind-env.d.ts"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts", "nativewind-env.d.ts"]
 }

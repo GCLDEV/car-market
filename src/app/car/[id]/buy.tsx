@@ -5,10 +5,5 @@ export default function BuyPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
-  return (
-    <BuyScreen
-      carId={id}
-      onBack={() => router.back()}
-    />
-  );
+  return <BuyScreen carId={id} onBack={() => router.back()} />;
 }

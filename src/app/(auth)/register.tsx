@@ -13,7 +13,5 @@ export default function Register() {
     router.back();
   }, [router]);
 
-  return (
-    <RegisterScreen onSuccess={handleSuccess} onGoToLogin={handleGoToLogin} />
-  );
+  return <RegisterScreen onSuccess={handleSuccess} onGoToLogin={handleGoToLogin} />;
 }

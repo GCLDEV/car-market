@@ -1,10 +1,6 @@
 import React from 'react';
 import { Dimensions } from 'react-native';
-import Animated, {
-  interpolate,
-  useAnimatedStyle,
-  type SharedValue,
-} from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { Heading } from '@/shared/components/ui/heading';
@@ -76,27 +72,17 @@ export function OnboardingSlide({ slide, index, scrollX }: OnboardingSlideProps)
               backgroundColor: `${slide.accentColor}22`,
             }}
           >
-            <IconComponent
-              size={48}
-              color={slide.accentColor}
-              strokeWidth={1.8}
-            />
+            <IconComponent size={48} color={slide.accentColor} strokeWidth={1.8} />
           </Box>
         </Box>
       </Animated.View>
 
       <Animated.View style={textStyle}>
         <VStack space="md" className="items-center">
-          <Heading
-            size="3xl"
-            className="text-typography-950 text-center font-bold leading-tight"
-          >
+          <Heading size="3xl" className="text-typography-950 text-center font-bold leading-tight">
             {slide.title}
           </Heading>
-          <Text
-            size="md"
-            className="text-typography-400 text-center leading-relaxed max-w-[300px]"
-          >
+          <Text size="md" className="text-typography-400 text-center leading-relaxed max-w-[300px]">
             {slide.subtitle}
           </Text>
         </VStack>

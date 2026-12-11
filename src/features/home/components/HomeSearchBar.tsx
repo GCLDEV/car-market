@@ -49,10 +49,7 @@ export function HomeSearchBar({ onPress }: HomeSearchBarProps) {
         >
           <Search size={22} color={colors.accent} strokeWidth={2} />
         </Box>
-        <Text
-          size="md"
-          style={{ flex: 1, minWidth: 0, color: colors.text.placeholder }}
-        >
+        <Text size="md" style={{ flex: 1, minWidth: 0, color: colors.text.placeholder }}>
           Buscar marca, modelo ou descrição...
         </Text>
         <ChevronRight size={20} color={colors.text.secondary} strokeWidth={2} />

@@ -1,11 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '@/features/auth/stores/authStore';
-import {
-  getSocket,
-  disconnectSocket,
-  onMessageNew,
-} from '@/shared/services/socketService';
+import { getSocket, disconnectSocket, onMessageNew } from '@/shared/services/socketService';
 
 /**
  * Conecta o socket quando o usuário está autenticado e invalida

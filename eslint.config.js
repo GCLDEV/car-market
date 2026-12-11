@@ -91,11 +91,7 @@ module.exports = defineConfig([
     },
   })),
   {
-    files: [
-      '**/*.test.{ts,tsx}',
-      'src/**/__tests__/**/*.{ts,tsx}',
-      'test-utils/**/*.{ts,tsx}',
-    ],
+    files: ['**/*.test.{ts,tsx}', 'src/**/__tests__/**/*.{ts,tsx}', 'test-utils/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': 'off',
     },

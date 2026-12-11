@@ -21,9 +21,7 @@ import { useColors } from '@/shared/theme';
 import type { OnboardingSlideData } from '../types';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const AnimatedFlatList = Animated.createAnimatedComponent(
-  FlatList<OnboardingSlideData>
-);
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList<OnboardingSlideData>);
 
 interface OnboardingScreenProps {
   onComplete: () => void;
@@ -41,9 +39,12 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
     },
   });
 
-  const updateIndex = useCallback((index: number) => {
-    currentIndex.value = index;
-  }, [currentIndex]);
+  const updateIndex = useCallback(
+    (index: number) => {
+      currentIndex.value = index;
+    },
+    [currentIndex],
+  );
 
   const onViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
@@ -51,7 +52,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
         updateIndex(viewableItems[0].index);
       }
     },
-    [updateIndex]
+    [updateIndex],
   );
 
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 }).current;
@@ -77,7 +78,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       scrollX.value,
       [(slides.length - 2) * SCREEN_WIDTH, (slides.length - 1) * SCREEN_WIDTH],
       [0, 1],
-      'clamp'
+      'clamp',
     );
     return {
       opacity: progress,
@@ -90,7 +91,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       scrollX.value,
       [(slides.length - 2) * SCREEN_WIDTH, (slides.length - 1) * SCREEN_WIDTH],
       [1, 0],
-      'clamp'
+      'clamp',
     );
     return {
       opacity: progress,
@@ -103,7 +104,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       scrollX.value,
       [(slides.length - 2) * SCREEN_WIDTH, (slides.length - 1) * SCREEN_WIDTH],
       [1, 0],
-      'clamp'
+      'clamp',
     );
     return { opacity: progress };
   });
@@ -112,7 +113,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
     ({ item, index }: { item: OnboardingSlideData; index: number }) => (
       <OnboardingSlide slide={item} index={index} scrollX={scrollX} />
     ),
-    [scrollX]
+    [scrollX],
   );
 
   const keyExtractor = useCallback((item: OnboardingSlideData) => item.id, []);

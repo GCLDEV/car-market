@@ -19,9 +19,7 @@ export const useFavoritesStore = create<FavoritesStore>()(
       ids: [],
 
       addFavorite: (carId) =>
-        set((state) =>
-          state.ids.includes(carId) ? state : { ids: [...state.ids, carId] },
-        ),
+        set((state) => (state.ids.includes(carId) ? state : { ids: [...state.ids, carId] })),
 
       removeFavorite: (carId) =>
         set((state) => ({

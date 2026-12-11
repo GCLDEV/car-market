@@ -8,9 +8,7 @@ import { useSendMessage } from './useSendMessage';
 
 function makeWrapper(queryClient = createTestQueryClient()) {
   return function Wrapper({ children }: { children: React.ReactNode }) {
-    return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    );
+    return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
   };
 }
 
@@ -33,10 +31,9 @@ describe('message hooks', () => {
   });
 
   it('loads a conversation with another user', async () => {
-    const { result } = await renderHook(
-      () => useMessages('user-1', 'user-2', 'car-1'),
-      { wrapper: makeWrapper() },
-    );
+    const { result } = await renderHook(() => useMessages('user-1', 'user-2', 'car-1'), {
+      wrapper: makeWrapper(),
+    });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data?.data).toHaveLength(2);

@@ -2,9 +2,9 @@ appId: com.gcldev99.carmarket
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Encontre seu"
-- assertVisible: "Pular"
+- assertVisible: 'Encontre seu'
+- assertVisible: 'Pular'
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - assertVisible:
-    id: "login-email"
+    id: 'login-email'

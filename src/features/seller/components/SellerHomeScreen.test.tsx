@@ -11,10 +11,9 @@ import { useAuthStore } from '@/features/auth/stores/authStore';
 describe('SellerHomeScreen', () => {
   beforeEach(async () => {
     await resetAllStores();
-    useAuthStore.getState().setAuth(
-      'token-123',
-      buildSeller({ name: 'Carlos Souza', role: 'SELLER' }),
-    );
+    useAuthStore
+      .getState()
+      .setAuth('token-123', buildSeller({ name: 'Carlos Souza', role: 'SELLER' }));
   });
 
   it('shows the seller stats and car list', async () => {
@@ -39,9 +38,7 @@ describe('SellerHomeScreen', () => {
 
     await renderWithProviders(<SellerHomeScreen />);
 
-    expect(
-      await screen.findByText('Você ainda não tem anúncios'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Você ainda não tem anúncios')).toBeOnTheScreen();
     expect(screen.getByText('Criar primeiro anúncio')).toBeOnTheScreen();
   });
 
@@ -54,9 +51,7 @@ describe('SellerHomeScreen', () => {
 
     await renderWithProviders(<SellerHomeScreen />);
 
-    expect(
-      await screen.findByText('Você ainda não tem anúncios'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('Você ainda não tem anúncios')).toBeOnTheScreen();
   });
 
   it('shows the error state', async () => {

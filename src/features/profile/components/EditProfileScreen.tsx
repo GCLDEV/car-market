@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ScrollView,
-  View,
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-} from 'react-native';
+import { ScrollView, View, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
@@ -125,8 +119,9 @@ export function EditProfileScreen() {
       }
       router.back();
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join('; ') : msg ?? 'Erro ao salvar');
+      const msg = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data
+        ?.message;
+      setError(Array.isArray(msg) ? msg.join('; ') : (msg ?? 'Erro ao salvar'));
     } finally {
       setIsLoading(false);
     }
@@ -214,7 +209,12 @@ export function EditProfileScreen() {
           />
           <Box style={cardStyle}>
             <FormField label="Nome" colors={colors}>
-              <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <Input
+                size="lg"
+                variant="outline"
+                className="rounded-2xl h-12 border-0"
+                style={inputStyle}
+              >
                 <InputSlot className="pl-4">
                   <User size={20} color={colors.accent} strokeWidth={2} />
                 </InputSlot>
@@ -228,7 +228,12 @@ export function EditProfileScreen() {
             </FormField>
 
             <FormField label="E-mail" colors={colors}>
-              <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <Input
+                size="lg"
+                variant="outline"
+                className="rounded-2xl h-12 border-0"
+                style={inputStyle}
+              >
                 <InputSlot className="pl-4">
                   <Mail size={20} color={colors.accent} strokeWidth={2} />
                 </InputSlot>
@@ -244,7 +249,12 @@ export function EditProfileScreen() {
             </FormField>
 
             <FormField label="Telefone" colors={colors}>
-              <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+              <Input
+                size="lg"
+                variant="outline"
+                className="rounded-2xl h-12 border-0"
+                style={inputStyle}
+              >
                 <InputSlot className="pl-4">
                   <Phone size={20} color={colors.accent} strokeWidth={2} />
                 </InputSlot>
@@ -304,8 +314,16 @@ export function EditProfileScreen() {
               },
             ]}
           >
-            <Button variant="solid" size="lg" className="rounded-2xl h-12 pt-9 border-0" style={{ backgroundColor: isValid ? colors.accent : colors.background.tertiary }} disabled={!isValid}>
-              <Text size="md" className="font-bold" style={{ color: colors.white }}>Salvar alterações</Text>
+            <Button
+              variant="solid"
+              size="lg"
+              className="rounded-2xl h-12 pt-9 border-0"
+              style={{ backgroundColor: isValid ? colors.accent : colors.background.tertiary }}
+              disabled={!isValid}
+            >
+              <Text size="md" className="font-bold" style={{ color: colors.white }}>
+                Salvar alterações
+              </Text>
             </Button>
           </Pressable>
         </ScrollView>

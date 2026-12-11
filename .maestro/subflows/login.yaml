@@ -3,13 +3,13 @@
 appId: com.gcldev99.carmarket
 ---
 - tapOn:
-    id: "login-email"
+    id: 'login-email'
 - inputText: ${EMAIL}
 - tapOn:
-    id: "login-password"
+    id: 'login-password'
 - inputText: ${PASSWORD}
 - hideKeyboard
 - tapOn:
-    id: "login-submit"
+    id: 'login-submit'
 - assertVisible:
-    id: "home-search"
+    id: 'home-search'

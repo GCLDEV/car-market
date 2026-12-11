@@ -23,30 +23,51 @@ export function StoreHydrationGate({ children }: StoreHydrationGateProps) {
       if (authDone && onboardingDone && themeDone) setHydrated(true);
     };
 
-    const unsubAuth = 'persist' in useAuthStore
-      ? (useAuthStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }).persist.onFinishHydration(() => {
-          authDone = true;
-          check();
-        })
-      : () => {};
+    const unsubAuth =
+      'persist' in useAuthStore
+        ? (
+            useAuthStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }
+          ).persist.onFinishHydration(() => {
+            authDone = true;
+            check();
+          })
+        : () => {};
 
-    const unsubOnboarding = 'persist' in useOnboardingStore
-      ? (useOnboardingStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }).persist.onFinishHydration(() => {
-          onboardingDone = true;
-          check();
-        })
-      : () => {};
+    const unsubOnboarding =
+      'persist' in useOnboardingStore
+        ? (
+            useOnboardingStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }
+          ).persist.onFinishHydration(() => {
+            onboardingDone = true;
+            check();
+          })
+        : () => {};
 
-    const unsubTheme = 'persist' in useThemeStore
-      ? (useThemeStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }).persist.onFinishHydration(() => {
-          themeDone = true;
-          check();
-        })
-      : () => {};
+    const unsubTheme =
+      'persist' in useThemeStore
+        ? (
+            useThemeStore as { persist: { onFinishHydration: (cb: () => void) => () => void } }
+          ).persist.onFinishHydration(() => {
+            themeDone = true;
+            check();
+          })
+        : () => {};
 
-    if ('persist' in useAuthStore && (useAuthStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()) authDone = true;
-    if ('persist' in useOnboardingStore && (useOnboardingStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()) onboardingDone = true;
-    if ('persist' in useThemeStore && (useThemeStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()) themeDone = true;
+    if (
+      'persist' in useAuthStore &&
+      (useAuthStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()
+    )
+      authDone = true;
+    if (
+      'persist' in useOnboardingStore &&
+      (useOnboardingStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()
+    )
+      onboardingDone = true;
+    if (
+      'persist' in useThemeStore &&
+      (useThemeStore as { persist: { hasHydrated: () => boolean } }).persist.hasHydrated()
+    )
+      themeDone = true;
     check();
 
     return () => {

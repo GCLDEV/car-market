@@ -31,8 +31,7 @@ function ConversationItem({
   index: number;
 }) {
   const colors = useColors();
-  const otherUser =
-    message.senderId === currentUserId ? message.receiver : message.sender;
+  const otherUser = message.senderId === currentUserId ? message.receiver : message.sender;
   const otherName = otherUser?.name ?? 'Usuário';
   const carTitle = message.car?.title ?? 'Anúncio';
   const isFromMe = message.senderId === currentUserId;
@@ -57,58 +56,56 @@ function ConversationItem({
 
   return (
     <Pressable
-        onPress={onPress}
-        className="flex-row rounded-2xl overflow-hidden mb-4 mx-4"
-        style={{
-          backgroundColor: colors.background.secondary,
-          borderWidth: 1,
-          borderColor: colors.background.tertiary,
-          shadowColor: colors.black,
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: 0.06,
-          shadowRadius: 8,
-          elevation: 4,
-        }}
+      onPress={onPress}
+      className="flex-row rounded-2xl overflow-hidden mb-4 mx-4"
+      style={{
+        backgroundColor: colors.background.secondary,
+        borderWidth: 1,
+        borderColor: colors.background.tertiary,
+        shadowColor: colors.black,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.06,
+        shadowRadius: 8,
+        elevation: 4,
+      }}
+    >
+      <Box
+        className="w-14 h-14 rounded-full items-center justify-center mx-4 my-3"
+        style={{ backgroundColor: colors.accentMuted }}
       >
-        <Box
-          className="w-14 h-14 rounded-full items-center justify-center mx-4 my-3"
-          style={{ backgroundColor: colors.accentMuted }}
+        <Text size="lg" className="font-bold" style={{ color: colors.accent }}>
+          {initials}
+        </Text>
+      </Box>
+      <Box className="flex-1 py-3 justify-between min-w-0">
+        <HStack className="justify-between items-center">
+          <Text size="md" className="text-typography-950 font-bold" numberOfLines={1}>
+            {otherName}
+          </Text>
+          <Text size="xs" className="text-typography-500">
+            {timeAgo}
+          </Text>
+        </HStack>
+        <Text size="xs" className="text-typography-500" numberOfLines={1}>
+          {carTitle}
+        </Text>
+        <Text
+          size="sm"
+          className={`mt-0.5 ${isFromMe ? 'text-typography-500' : 'text-typography-400'}`}
+          numberOfLines={2}
         >
-          <Text size="lg" className="font-bold" style={{ color: colors.accent }}>
-            {initials}
-          </Text>
-        </Box>
-        <Box className="flex-1 py-3 justify-between min-w-0">
-          <HStack className="justify-between items-center">
-            <Text size="md" className="text-typography-950 font-bold" numberOfLines={1}>
-              {otherName}
-            </Text>
-            <Text size="xs" className="text-typography-500">
-              {timeAgo}
-            </Text>
-          </HStack>
-          <Text size="xs" className="text-typography-500" numberOfLines={1}>
-            {carTitle}
-          </Text>
-          <Text
-            size="sm"
-            className={`mt-0.5 ${isFromMe ? 'text-typography-500' : 'text-typography-400'}`}
-            numberOfLines={2}
-          >
-            {isFromMe ? 'Você: ' : ''}{message.content}
-          </Text>
-        </Box>
-        <Box className="justify-center pr-4">
-          <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
-        </Box>
-      </Pressable>
+          {isFromMe ? 'Você: ' : ''}
+          {message.content}
+        </Text>
+      </Box>
+      <Box className="justify-center pr-4">
+        <ChevronRight size={22} color={colors.text.secondary} strokeWidth={2} />
+      </Box>
+    </Pressable>
   );
 }
 
-export function ConversationsScreen({
-  onBack,
-  showBackButton = false,
-}: ConversationsScreenProps) {
+export function ConversationsScreen({ onBack, showBackButton = false }: ConversationsScreenProps) {
   const router = useRouter();
   const colors = useColors();
   const user = useAuthStore((s) => s.user);
@@ -127,18 +124,14 @@ export function ConversationsScreen({
 
   const renderItem = useCallback(
     ({ item, index }: { item: Message; index: number }) => {
-      const otherUserId =
-        item.senderId === user?.id ? item.receiverId : item.senderId;
-      const otherUser =
-        item.senderId === user?.id ? item.receiver : item.sender;
+      const otherUserId = item.senderId === user?.id ? item.receiverId : item.senderId;
+      const otherUser = item.senderId === user?.id ? item.receiver : item.sender;
       const otherUserName = otherUser?.name ?? 'Comprador';
       return (
         <ConversationItem
           message={item}
           currentUserId={user?.id ?? ''}
-          onPress={() =>
-            handleConversationPress(item.carId, otherUserId, otherUserName)
-          }
+          onPress={() => handleConversationPress(item.carId, otherUserId, otherUserName)}
           index={index}
         />
       );
@@ -179,11 +172,7 @@ export function ConversationsScreen({
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
-      <ConversationsHeader
-        count={list.length}
-        showBackButton={showBackButton}
-        onBack={onBack}
-      />
+      <ConversationsHeader count={list.length} showBackButton={showBackButton} onBack={onBack} />
 
       {list.length === 0 ? (
         <Box className="flex-1 items-center justify-center px-10">
@@ -210,7 +199,9 @@ export function ConversationsScreen({
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
-              onRefresh={() => { refetch(); }}
+              onRefresh={() => {
+                refetch();
+              }}
               tintColor={colors.accent}
             />
           }

@@ -3,14 +3,14 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - runFlow:
     file: subflows/login.yaml
-- tapOn: "Profile"
-- assertVisible: "Minha conta"
-- tapOn: "Claro"
-- tapOn: "Escuro"
-- tapOn: "Editar perfil"
-- assertVisible: "Foto do perfil"
-- tapOn: "Voltar"
-- assertVisible: "Sair da conta"
+- tapOn: 'Profile'
+- assertVisible: 'Minha conta'
+- tapOn: 'Claro'
+- tapOn: 'Escuro'
+- tapOn: 'Editar perfil'
+- assertVisible: 'Foto do perfil'
+- tapOn: 'Voltar'
+- assertVisible: 'Sair da conta'

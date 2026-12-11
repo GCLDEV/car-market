@@ -8,9 +8,7 @@ describe('OnboardingScreen', () => {
     await renderWithProviders(<OnboardingScreen onComplete={jest.fn()} />);
 
     expect(screen.getByText(/Encontre seu/)).toBeOnTheScreen();
-    expect(
-      screen.getByText(/Milhares de veículos disponíveis/),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(/Milhares de veículos disponíveis/)).toBeOnTheScreen();
     expect(screen.getByText('Pular')).toBeOnTheScreen();
   });
 

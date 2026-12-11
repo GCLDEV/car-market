@@ -41,10 +41,7 @@ export function HomeScreen() {
 
   const { data, isLoading, isError, refetch, isRefetching } = useCars(filters);
 
-  const handleCarPress = useCallback(
-    (id: string) => router.push(`/car/${id}`),
-    [router],
-  );
+  const handleCarPress = useCallback((id: string) => router.push(`/car/${id}`), [router]);
 
   const handleApplyFilters = useCallback((newFilters: CarFilters) => {
     setFilters((prev) => ({ ...prev, ...newFilters, page: 1 }));
@@ -106,7 +103,9 @@ export function HomeScreen() {
           onFiltersPress={() => setFiltersModalOpen(true)}
           activeFiltersCount={activeFiltersCount}
         />
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 }}>
+        <View
+          style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 }}
+        >
           <View
             style={{
               width: 72,
@@ -177,14 +176,24 @@ export function HomeScreen() {
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={() => { refetch(); }}
+            onRefresh={() => {
+              refetch();
+            }}
             tintColor={colors.accent}
           />
         }
       >
         {/* Grid: Recomendados */}
         <View style={{ marginTop: 24, marginBottom: 32 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, marginBottom: 16, gap: 12 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              paddingHorizontal: 20,
+              marginBottom: 16,
+              gap: 12,
+            }}
+          >
             <View
               style={{
                 width: 40,
@@ -204,13 +213,18 @@ export function HomeScreen() {
                 Recomendados
               </Text>
               <Text size="xs" style={{ color: colors.text.muted, marginTop: 2 }}>
-                {filters.search || activeFiltersCount > 0
-                  ? 'Resultados da sua busca'
-                  : 'Para você'}
+                {filters.search || activeFiltersCount > 0 ? 'Resultados da sua busca' : 'Para você'}
               </Text>
             </View>
           </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: PADDING_H, gap: CARD_GAP }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              paddingHorizontal: PADDING_H,
+              gap: CARD_GAP,
+            }}
+          >
             {recommendedCars.map((car, index) => (
               <View key={car.id} style={{ width: CARD_WIDTH }}>
                 <CarCard car={car} onPress={handleCarPress} index={index} showFavoriteButton />
@@ -236,7 +250,11 @@ export function HomeScreen() {
             >
               <LayoutGrid size={36} color={colors.accent} strokeWidth={1.5} />
             </View>
-            <Text size="lg" className="font-bold text-center" style={{ color: colors.text.primary }}>
+            <Text
+              size="lg"
+              className="font-bold text-center"
+              style={{ color: colors.text.primary }}
+            >
               Nenhum carro encontrado
             </Text>
             <Text size="sm" className="text-center mt-2" style={{ color: colors.text.muted }}>

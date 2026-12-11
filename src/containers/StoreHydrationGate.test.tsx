@@ -26,9 +26,9 @@ describe('StoreHydrationGate', () => {
 
   it('shows a spinner until all stores finish hydrating', async () => {
     await resetAllStores();
-    const authCallbacks: Array<(state: never) => void> = [];
-    const onboardingCallbacks: Array<(state: never) => void> = [];
-    const themeCallbacks: Array<(state: never) => void> = [];
+    const authCallbacks: ((state: never) => void)[] = [];
+    const onboardingCallbacks: ((state: never) => void)[] = [];
+    const themeCallbacks: ((state: never) => void)[] = [];
 
     jest.spyOn(useAuthStore.persist, 'hasHydrated').mockReturnValue(false);
     jest.spyOn(useOnboardingStore.persist, 'hasHydrated').mockReturnValue(false);
@@ -37,12 +37,10 @@ describe('StoreHydrationGate', () => {
       authCallbacks.push(cb);
       return () => {};
     });
-    jest
-      .spyOn(useOnboardingStore.persist, 'onFinishHydration')
-      .mockImplementation((cb) => {
-        onboardingCallbacks.push(cb);
-        return () => {};
-      });
+    jest.spyOn(useOnboardingStore.persist, 'onFinishHydration').mockImplementation((cb) => {
+      onboardingCallbacks.push(cb);
+      return () => {};
+    });
     jest.spyOn(useThemeStore.persist, 'onFinishHydration').mockImplementation((cb) => {
       themeCallbacks.push(cb);
       return () => {};

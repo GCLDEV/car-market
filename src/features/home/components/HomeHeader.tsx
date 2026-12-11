@@ -51,13 +51,18 @@ export function HomeHeader() {
                 {firstName ? `Olá, ${firstName}` : 'Encontre seu carro ideal'}
               </Text>
               <Text size="sm" className="text-white/80 mt-0.5">
-                {firstName ? 'Encontre o carro dos seus sonhos' : 'Milhares de anúncios esperando por você'}
+                {firstName
+                  ? 'Encontre o carro dos seus sonhos'
+                  : 'Milhares de anúncios esperando por você'}
               </Text>
             </Box>
           </HStack>
 
           <Box style={{ width: 40, alignItems: 'flex-end' }}>
-            <Pressable className="p-2 relative -mr-2" onPress={() => router.push('/(drawer)/notifications')}>
+            <Pressable
+              className="p-2 relative -mr-2"
+              onPress={() => router.push('/(drawer)/notifications')}
+            >
               <Bell size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
               <Box className="absolute top-1 right-1 w-2 h-2 rounded-full bg-white" />
             </Pressable>

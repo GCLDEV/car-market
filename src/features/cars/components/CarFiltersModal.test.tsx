@@ -17,14 +17,8 @@ describe('CarFiltersModal', () => {
   it('applies the selected filters', async () => {
     await renderWithProviders(<CarFiltersModal {...baseProps} />);
 
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Ex: Honda, Toyota'),
-      'Honda',
-    );
-    await fireEvent.changeText(
-      screen.getByPlaceholderText('Ex: Civic, Corolla'),
-      'Civic',
-    );
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Honda, Toyota'), 'Honda');
+    await fireEvent.changeText(screen.getByPlaceholderText('Ex: Civic, Corolla'), 'Civic');
     await fireEvent.changeText(screen.getByPlaceholderText('Ex: 2018'), '2020');
     await fireEvent.changeText(screen.getByPlaceholderText('Ex: 2025'), '2024');
     await fireEvent.changeText(screen.getByPlaceholderText('Mín'), '5000000');

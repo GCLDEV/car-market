@@ -158,7 +158,11 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                 <VStack space="xl">
                   {/* Email */}
                   <VStack space="sm">
-                    <Text size="sm" className="font-medium" style={{ color: colors.text.secondary }}>
+                    <Text
+                      size="sm"
+                      className="font-medium"
+                      style={{ color: colors.text.secondary }}
+                    >
                       E-mail
                     </Text>
                     <Controller
@@ -186,7 +190,12 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                             }}
                           >
                             <InputSlot className="pl-5">
-                              <Mail size={20} color={colors.text.muted} strokeWidth={1.5} style={{ opacity: 0.7 }} />
+                              <Mail
+                                size={20}
+                                color={colors.text.muted}
+                                strokeWidth={1.5}
+                                style={{ opacity: 0.7 }}
+                              />
                             </InputSlot>
                             <InputField
                               testID="login-email"
@@ -217,7 +226,11 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
 
                   {/* Senha */}
                   <VStack space="sm">
-                    <Text size="sm" className="font-medium" style={{ color: colors.text.secondary }}>
+                    <Text
+                      size="sm"
+                      className="font-medium"
+                      style={{ color: colors.text.secondary }}
+                    >
                       Senha
                     </Text>
                     <Controller
@@ -245,7 +258,12 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                             }}
                           >
                             <InputSlot className="pl-5">
-                              <Lock size={20} color={colors.text.muted} strokeWidth={1.5} style={{ opacity: 0.7 }} />
+                              <Lock
+                                size={20}
+                                color={colors.text.muted}
+                                strokeWidth={1.5}
+                                style={{ opacity: 0.7 }}
+                              />
                             </InputSlot>
                             <InputField
                               testID="login-password"

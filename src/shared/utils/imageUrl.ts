@@ -1,4 +1,5 @@
-const UPLOADS_BASE = process.env.EXPO_PUBLIC_UPLOADS_BASE_URL || process.env.EXPO_PUBLIC_API_URL || '';
+const UPLOADS_BASE =
+  process.env.EXPO_PUBLIC_UPLOADS_BASE_URL || process.env.EXPO_PUBLIC_API_URL || '';
 
 /**
  * Retorna a URL da imagem pronta para exibição.

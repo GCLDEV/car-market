@@ -8,6 +8,9 @@ import { server } from './server';
 import { resetRouterMock } from './routerMock';
 import { socketMock } from './socketMock';
 
+// Use axios' Node adapter so MSW can intercept HTTP calls in the Jest process.
+import { api } from '@/shared/services/api';
+
 jest.mock('nativewind', () => ({
   useColorScheme: () => ({
     colorScheme: 'dark',
@@ -136,8 +139,9 @@ jest.mock('expo-web-browser', () => ({
 
 jest.mock('socket.io-client', () => require('./socketMock'));
 
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default,
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
 );
 
 jest.mock('react-native-svg', () => {
@@ -145,7 +149,11 @@ jest.mock('react-native-svg', () => {
   const { View } = require('react-native');
   const createComponent = (name: string) => {
     const Component = (props: { children?: unknown; testID?: string }) =>
-      React.createElement(View, { ...props, testID: props.testID ?? `svg-${name}` }, props.children);
+      React.createElement(
+        View,
+        { ...props, testID: props.testID ?? `svg-${name}` },
+        props.children,
+      );
     Component.displayName = name;
     return Component;
   };
@@ -168,9 +176,6 @@ jest.mock('react-native-svg', () => {
     Mask: createComponent('Mask'),
   };
 });
-
-// Use axios' Node adapter so MSW can intercept HTTP calls in the Jest process.
-import { api } from '@/shared/services/api';
 api.defaults.adapter = 'http';
 
 beforeAll(() => {

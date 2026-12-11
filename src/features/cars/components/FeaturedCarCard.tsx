@@ -67,11 +67,7 @@ export function FeaturedCarCard({ car, onPress }: FeaturedCarCardProps) {
             paddingBottom: 16,
           }}
         >
-          <Text
-            numberOfLines={2}
-            size="md"
-            className="text-white font-bold"
-          >
+          <Text numberOfLines={2} size="md" className="text-white font-bold">
             {car.title}
           </Text>
           <Box className="flex-row items-center mt-1" style={{ gap: 12 }}>

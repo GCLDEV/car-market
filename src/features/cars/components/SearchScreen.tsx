@@ -72,15 +72,9 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
     }));
   }, []);
 
-  const handleCarPress = useCallback(
-    (id: string) => router.push(`/car/${id}`),
-    [router],
-  );
+  const handleCarPress = useCallback((id: string) => router.push(`/car/${id}`), [router]);
 
-  const handleSuggestionPress = useCallback(
-    (text: string) => setSearchQuery(text),
-    [],
-  );
+  const handleSuggestionPress = useCallback((text: string) => setSearchQuery(text), []);
 
   const renderItem = useCallback(
     ({ item, index }: { item: CarType; index: number }) => (
@@ -130,13 +124,13 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-background-0">
       <SearchHeader
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onFiltersPress={() => setFiltersModalOpen(true)}
-          activeFiltersCount={activeFiltersCount}
-          showBackButton={showBackButton}
-          onBack={() => router.back()}
-        />
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onFiltersPress={() => setFiltersModalOpen(true)}
+        activeFiltersCount={activeFiltersCount}
+        showBackButton={showBackButton}
+        onBack={() => router.back()}
+      />
 
       <SearchActiveFilters
         filters={filters}
@@ -194,7 +188,9 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
-              onRefresh={() => { refetch(); }}
+              onRefresh={() => {
+                refetch();
+              }}
               tintColor={colors.accent}
             />
           }
@@ -229,7 +225,14 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
             </View>
           }
           ListEmptyComponent={
-            <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 48, paddingHorizontal: 24 }}>
+            <View
+              style={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                paddingVertical: 48,
+                paddingHorizontal: 24,
+              }}
+            >
               <Box
                 style={{
                   width: 88,
@@ -270,7 +273,11 @@ export function SearchScreen({ showBackButton = true }: SearchScreenProps) {
                         opacity: pressed ? 0.95 : 1,
                       })}
                     >
-                      <Text size="md" className="font-semibold text-center" style={{ color: colors.text.primary }}>
+                      <Text
+                        size="md"
+                        className="font-semibold text-center"
+                        style={{ color: colors.text.primary }}
+                      >
                         {suggestion}
                       </Text>
                     </Pressable>

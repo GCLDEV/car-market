@@ -34,8 +34,6 @@ describe('loginSchema', () => {
     });
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toBe(
-      'Senha deve ter pelo menos 8 caracteres',
-    );
+    expect(result.error?.issues[0].message).toBe('Senha deve ter pelo menos 8 caracteres');
   });
 });

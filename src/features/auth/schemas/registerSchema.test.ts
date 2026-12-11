@@ -1,8 +1,4 @@
-import {
-  registerSchema,
-  stepFields,
-  TOTAL_STEPS,
-} from './registerSchema';
+import { registerSchema, stepFields, TOTAL_STEPS } from './registerSchema';
 
 const validData = {
   name: 'Maria Oliveira',
@@ -18,9 +14,7 @@ describe('registerSchema', () => {
   });
 
   it('accepts an empty optional phone', () => {
-    expect(
-      registerSchema.safeParse({ ...validData, phone: '' }).success,
-    ).toBe(true);
+    expect(registerSchema.safeParse({ ...validData, phone: '' }).success).toBe(true);
   });
 
   it('requires a name', () => {
@@ -93,11 +87,7 @@ describe('registerSchema', () => {
 
 describe('registration steps', () => {
   it('knows the required fields of each step', () => {
-    expect(stepFields).toEqual([
-      ['name', 'email'],
-      ['password', 'confirmPassword'],
-      ['phone'],
-    ]);
+    expect(stepFields).toEqual([['name', 'email'], ['password', 'confirmPassword'], ['phone']]);
     expect(TOTAL_STEPS).toBe(3);
   });
 });

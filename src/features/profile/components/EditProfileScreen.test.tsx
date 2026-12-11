@@ -46,10 +46,7 @@ describe('EditProfileScreen', () => {
 
     await renderWithProviders(<EditProfileScreen />);
 
-    await fireEvent.changeText(
-      screen.getByDisplayValue('Maria Oliveira'),
-      'Maria Souza',
-    );
+    await fireEvent.changeText(screen.getByDisplayValue('Maria Oliveira'), 'Maria Souza');
     await fireEvent.press(screen.getByText('Salvar alterações'));
 
     await waitFor(() => expect(mockRouter.back).toHaveBeenCalledTimes(1));
@@ -68,9 +65,7 @@ describe('EditProfileScreen', () => {
 
     await fireEvent.press(screen.getByText('Salvar alterações'));
 
-    expect(
-      await screen.findByText('E-mail já cadastrado'),
-    ).toBeOnTheScreen();
+    expect(await screen.findByText('E-mail já cadastrado')).toBeOnTheScreen();
     expect(mockRouter.back).not.toHaveBeenCalled();
   });
 });

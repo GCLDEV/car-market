@@ -13,10 +13,7 @@ import {
   parseLcov,
 } from './lib/test-policy.mjs';
 
-const rootDir = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-);
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const baseArg = process.argv
   .find((argument) => argument.startsWith('--base='))
   ?.slice('--base='.length);
@@ -30,9 +27,7 @@ const collected = collectTargets({
   worktree,
 });
 
-console.log(
-  `\n📊 Cobertura por linha alterada — base: ${collected.baseLabel}`,
-);
+console.log(`\n📊 Cobertura por linha alterada — base: ${collected.baseLabel}`);
 
 if (collected.files.length === 0) {
   console.log('✅ Nenhum arquivo de produção novo/alterado. Nada a medir.');
@@ -46,9 +41,7 @@ const relatedTests = listRelatedTests({
 });
 
 if (relatedTests.length === 0) {
-  console.error(
-    '❌ Nenhum teste relacionado encontrado para os arquivos alterados.',
-  );
+  console.error('❌ Nenhum teste relacionado encontrado para os arquivos alterados.');
   console.error('   Crie testes que importem esses arquivos e rode novamente.');
   process.exit(1);
 }
@@ -75,9 +68,7 @@ const jest = spawnSync(process.execPath, args, {
 
 const lcovPath = path.join(rootDir, 'coverage', 'lcov.info');
 if (!fs.existsSync(lcovPath)) {
-  console.error(
-    '\n❌ coverage/lcov.info não foi gerado. O Jest falhou antes da cobertura.',
-  );
+  console.error('\n❌ coverage/lcov.info não foi gerado. O Jest falhou antes da cobertura.');
   process.exit(1);
 }
 
@@ -133,11 +124,7 @@ const markdown = [
   '',
 ];
 
-const reportPath = path.join(
-  rootDir,
-  'coverage',
-  'changed-coverage-summary.md',
-);
+const reportPath = path.join(rootDir, 'coverage', 'changed-coverage-summary.md');
 fs.mkdirSync(path.dirname(reportPath), { recursive: true });
 fs.writeFileSync(reportPath, `${markdown.join('\n')}\n`);
 
@@ -156,9 +143,7 @@ if (failures.length > 0) {
 }
 
 if (jest.status !== 0 || missing.length > 0 || failures.length > 0) {
-  console.error(
-    `\n❌ Gate de cobertura falhou. Relatório: ${path.relative(rootDir, reportPath)}`,
-  );
+  console.error(`\n❌ Gate de cobertura falhou. Relatório: ${path.relative(rootDir, reportPath)}`);
   process.exit(1);
 }
 

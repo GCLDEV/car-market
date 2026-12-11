@@ -9,11 +9,7 @@ import { useLogin, parseApiError } from './useLogin';
 import { useRegister } from './useRegister';
 
 function wrapper({ children }: { children: React.ReactNode }) {
-  return (
-    <QueryClientProvider client={createTestQueryClient()}>
-      {children}
-    </QueryClientProvider>
-  );
+  return <QueryClientProvider client={createTestQueryClient()}>{children}</QueryClientProvider>;
 }
 
 describe('useLogin', () => {
@@ -83,9 +79,9 @@ describe('parseApiError', () => {
   }
 
   it('returns the first message when the API sends an array', () => {
-    expect(
-      parseApiError(axiosError({ message: ['E-mail inválido', 'Senha inválida'] })),
-    ).toBe('E-mail inválido');
+    expect(parseApiError(axiosError({ message: ['E-mail inválido', 'Senha inválida'] }))).toBe(
+      'E-mail inválido',
+    );
   });
 
   it('returns a string message from the API', () => {
@@ -95,9 +91,7 @@ describe('parseApiError', () => {
   });
 
   it('returns a connection message for network failures', () => {
-    expect(parseApiError(axiosError(undefined, false))).toBe(
-      'Sem conexão com o servidor',
-    );
+    expect(parseApiError(axiosError(undefined, false))).toBe('Sem conexão com o servidor');
   });
 
   it('returns a generic message for unknown errors', () => {

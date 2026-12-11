@@ -19,10 +19,7 @@ export function FavoritesScreen() {
   const colors = useColors();
   const { cars, isLoading, isError, refetch, isRefetching } = useFavoriteCars();
 
-  const handleCarPress = useCallback(
-    (id: string) => router.push(`/car/${id}`),
-    [router],
-  );
+  const handleCarPress = useCallback((id: string) => router.push(`/car/${id}`), [router]);
 
   const handleBrowsePress = useCallback(() => {
     router.push('/(drawer)/(tabs)');
@@ -167,7 +164,9 @@ export function FavoritesScreen() {
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
-              onRefresh={() => { refetch(); }}
+              onRefresh={() => {
+                refetch();
+              }}
               tintColor={colors.accent}
             />
           }

@@ -19,9 +19,7 @@ describe('api client', () => {
 
   it('returns the parsed response for successful requests', async () => {
     const car = buildCar({ id: 'car-1' });
-    server.use(
-      http.get(`${API_URL}/cars/car-1`, () => HttpResponse.json({ data: car })),
-    );
+    server.use(http.get(`${API_URL}/cars/car-1`, () => HttpResponse.json({ data: car })));
 
     const response = await api.get('/cars/car-1');
 

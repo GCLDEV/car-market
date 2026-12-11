@@ -48,16 +48,12 @@ describe('ImageUpload', () => {
     const alert = jest.spyOn(Alert, 'alert');
     const onChange = jest.fn();
 
-    await renderWithProviders(
-      <ImageUpload placeholder="Adicionar foto" onChange={onChange} />,
-    );
+    await renderWithProviders(<ImageUpload placeholder="Adicionar foto" onChange={onChange} />);
     await fireEvent.press(screen.getByText('Adicionar foto'));
     const buttons = alert.mock.calls[0][2] as AlertButton[];
     buttons.find((button) => button.text === 'Galeria')?.onPress?.();
 
-    await waitFor(() =>
-      expect(onChange).toHaveBeenCalledWith('https://cdn.example.com/car.jpg'),
-    );
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith('https://cdn.example.com/car.jpg'));
   });
 
   it('falls back to the local URI when the upload fails', async () => {
@@ -72,16 +68,12 @@ describe('ImageUpload', () => {
     const alert = jest.spyOn(Alert, 'alert');
     const onChange = jest.fn();
 
-    await renderWithProviders(
-      <ImageUpload placeholder="Adicionar foto" onChange={onChange} />,
-    );
+    await renderWithProviders(<ImageUpload placeholder="Adicionar foto" onChange={onChange} />);
     await fireEvent.press(screen.getByText('Adicionar foto'));
     const buttons = alert.mock.calls[0][2] as AlertButton[];
     buttons.find((button) => button.text === 'Câmera')?.onPress?.();
 
-    await waitFor(() =>
-      expect(onChange).toHaveBeenCalledWith('file:///tmp/photo.jpg'),
-    );
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith('file:///tmp/photo.jpg'));
     expect(alert).toHaveBeenCalledWith(
       'Erro',
       'Não foi possível enviar a imagem. Tente novamente.',

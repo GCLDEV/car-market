@@ -22,9 +22,7 @@ describe('SearchScreen', () => {
 
   it('shows the empty state when there are no cars', async () => {
     server.use(
-      http.get(`${API_URL}/cars`, () =>
-        HttpResponse.json(buildApiResponse(buildPaginated([]))),
-      ),
+      http.get(`${API_URL}/cars`, () => HttpResponse.json(buildApiResponse(buildPaginated([])))),
     );
 
     await renderWithProviders(<SearchScreen />);
@@ -35,9 +33,7 @@ describe('SearchScreen', () => {
 
   it('shows the error state and retries', async () => {
     server.use(
-      http.get(`${API_URL}/cars`, () =>
-        HttpResponse.json({ message: 'boom' }, { status: 500 }),
-      ),
+      http.get(`${API_URL}/cars`, () => HttpResponse.json({ message: 'boom' }, { status: 500 })),
     );
 
     await renderWithProviders(<SearchScreen />);
@@ -48,9 +44,7 @@ describe('SearchScreen', () => {
       http.get(`${API_URL}/cars`, () =>
         HttpResponse.json(
           buildApiResponse(
-            buildPaginated([
-              buildCar({ id: 'car-recovered', title: 'Carro recuperado' }),
-            ]),
+            buildPaginated([buildCar({ id: 'car-recovered', title: 'Carro recuperado' })]),
           ),
         ),
       ),
@@ -79,10 +73,9 @@ describe('SearchScreen', () => {
       'corolla',
     );
 
-    await waitFor(
-      () => expect(screen.getByText('1 anúncio encontrado')).toBeOnTheScreen(),
-      { timeout: 3000 },
-    );
+    await waitFor(() => expect(screen.getByText('1 anúncio encontrado')).toBeOnTheScreen(), {
+      timeout: 3000,
+    });
   });
 
   it('opens the filters modal', async () => {

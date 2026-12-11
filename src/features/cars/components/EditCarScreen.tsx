@@ -231,9 +231,16 @@ export function EditCarScreen({ car, onSuccess, onBack }: EditCarScreenProps) {
             {updateMutation.isError && (
               <Text size="sm" className="text-error-500 text-center">
                 {(() => {
-                  const err = updateMutation.error as { response?: { data?: { message?: string | string[] } }; message?: string };
+                  const err = updateMutation.error as {
+                    response?: { data?: { message?: string | string[] } };
+                    message?: string;
+                  };
                   const msg = err?.response?.data?.message ?? err?.message;
-                  return msg ? (Array.isArray(msg) ? msg.join('; ') : String(msg)) : 'Erro ao salvar. Tente novamente.';
+                  return msg
+                    ? Array.isArray(msg)
+                      ? msg.join('; ')
+                      : String(msg)
+                    : 'Erro ao salvar. Tente novamente.';
                 })()}
               </Text>
             )}

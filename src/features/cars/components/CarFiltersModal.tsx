@@ -1,5 +1,12 @@
 import React from 'react';
-import { Modal, ScrollView, KeyboardAvoidingView, Platform, View, TouchableOpacity } from 'react-native';
+import {
+  Modal,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+  View,
+  TouchableOpacity,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Box } from '@/shared/components/ui/box';
@@ -30,31 +37,20 @@ interface CarFiltersModalProps {
   onApply: (filters: CarFilters) => void;
 }
 
-export function CarFiltersModal({
-  visible,
-  onClose,
-  filters,
-  onApply,
-}: CarFiltersModalProps) {
+export function CarFiltersModal({ visible, onClose, filters, onApply }: CarFiltersModalProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [brand, setBrand] = React.useState(filters.brand ?? '');
   const [model, setModel] = React.useState(filters.model ?? '');
-  const [yearMin, setYearMin] = React.useState(
-    filters.yearMin?.toString() ?? '',
-  );
-  const [yearMax, setYearMax] = React.useState(
-    filters.yearMax?.toString() ?? '',
-  );
+  const [yearMin, setYearMin] = React.useState(filters.yearMin?.toString() ?? '');
+  const [yearMax, setYearMax] = React.useState(filters.yearMax?.toString() ?? '');
   const [priceMin, setPriceMin] = React.useState(
     filters.priceMin ? maskMoney(String(filters.priceMin * 100)) : '',
   );
   const [priceMax, setPriceMax] = React.useState(
     filters.priceMax ? maskMoney(String(filters.priceMax * 100)) : '',
   );
-  const [status, setStatus] = React.useState<CarFilters['status']>(
-    filters.status,
-  );
+  const [status, setStatus] = React.useState<CarFilters['status']>(filters.status);
 
   React.useEffect(() => {
     if (visible) {
@@ -62,12 +58,8 @@ export function CarFiltersModal({
       setModel(filters.model ?? '');
       setYearMin(filters.yearMin?.toString() ?? '');
       setYearMax(filters.yearMax?.toString() ?? '');
-      setPriceMin(
-        filters.priceMin ? maskMoney(String(filters.priceMin * 100)) : '',
-      );
-      setPriceMax(
-        filters.priceMax ? maskMoney(String(filters.priceMax * 100)) : '',
-      );
+      setPriceMin(filters.priceMin ? maskMoney(String(filters.priceMin * 100)) : '');
+      setPriceMax(filters.priceMax ? maskMoney(String(filters.priceMax * 100)) : '');
       setStatus(filters.status);
     }
   }, [visible, filters]);
@@ -236,10 +228,20 @@ export function CarFiltersModal({
             keyboardShouldPersistTaps="handled"
           >
             {/* Marca e Modelo */}
-            <SectionHeader icon={Search} title="Marca e modelo" subtitle="Filtre por fabricante e modelo" first />
+            <SectionHeader
+              icon={Search}
+              title="Marca e modelo"
+              subtitle="Filtre por fabricante e modelo"
+              first
+            />
             <Box style={cardStyle}>
               <FormField label="Marca">
-                <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                <Input
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl h-12 border-0"
+                  style={inputStyle}
+                >
                   <InputSlot className="pl-4">
                     <Search size={20} color={colors.accent} strokeWidth={2} />
                   </InputSlot>
@@ -252,7 +254,12 @@ export function CarFiltersModal({
                 </Input>
               </FormField>
               <FormField label="Modelo">
-                <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                <Input
+                  size="lg"
+                  variant="outline"
+                  className="rounded-2xl h-12 border-0"
+                  style={inputStyle}
+                >
                   <InputSlot className="pl-4">
                     <Search size={20} color={colors.accent} strokeWidth={2} />
                   </InputSlot>
@@ -272,7 +279,12 @@ export function CarFiltersModal({
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
                   <FormField label="Ano mínimo">
-                    <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                    <Input
+                      size="lg"
+                      variant="outline"
+                      className="rounded-2xl h-12 border-0"
+                      style={inputStyle}
+                    >
                       <InputSlot className="pl-4">
                         <Calendar size={20} color={colors.accent} strokeWidth={2} />
                       </InputSlot>
@@ -288,7 +300,12 @@ export function CarFiltersModal({
                 </View>
                 <View style={{ flex: 1 }}>
                   <FormField label="Ano máximo">
-                    <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                    <Input
+                      size="lg"
+                      variant="outline"
+                      className="rounded-2xl h-12 border-0"
+                      style={inputStyle}
+                    >
                       <InputSlot className="pl-4">
                         <Calendar size={20} color={colors.accent} strokeWidth={2} />
                       </InputSlot>
@@ -311,7 +328,12 @@ export function CarFiltersModal({
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
                   <FormField label="Preço mínimo">
-                    <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                    <Input
+                      size="lg"
+                      variant="outline"
+                      className="rounded-2xl h-12 border-0"
+                      style={inputStyle}
+                    >
                       <InputSlot className="pl-4">
                         <DollarSign size={20} color={colors.accent} strokeWidth={2} />
                       </InputSlot>
@@ -327,7 +349,12 @@ export function CarFiltersModal({
                 </View>
                 <View style={{ flex: 1 }}>
                   <FormField label="Preço máximo">
-                    <Input size="lg" variant="outline" className="rounded-2xl h-12 border-0" style={inputStyle}>
+                    <Input
+                      size="lg"
+                      variant="outline"
+                      className="rounded-2xl h-12 border-0"
+                      style={inputStyle}
+                    >
                       <InputSlot className="pl-4">
                         <DollarSign size={20} color={colors.accent} strokeWidth={2} />
                       </InputSlot>
@@ -358,7 +385,9 @@ export function CarFiltersModal({
                         paddingHorizontal: 18,
                         paddingVertical: 12,
                         borderRadius: 20,
-                        backgroundColor: isSelected ? colors.accentMuted : colors.background.tertiary,
+                        backgroundColor: isSelected
+                          ? colors.accentMuted
+                          : colors.background.tertiary,
                         borderWidth: 2,
                         borderColor: isSelected ? colors.accent : colors.background.tertiary,
                         opacity: pressed ? 0.95 : 1,
@@ -424,7 +453,9 @@ export function CarFiltersModal({
                   justifyContent: 'center',
                 }}
               >
-                <Text size="md" className="font-bold text-white">Filtrar</Text>
+                <Text size="md" className="font-bold text-white">
+                  Filtrar
+                </Text>
               </TouchableOpacity>
             </View>
           </View>

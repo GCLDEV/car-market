@@ -3,14 +3,14 @@ appId: com.gcldev99.carmarket
 - launchApp:
     clearState: true
 - tapOn:
-    id: "onboarding-skip"
+    id: 'onboarding-skip'
 - runFlow:
     file: subflows/login.yaml
-- tapOn: "Honda Civic EXL 2.0"
-- tapOn: "Adicionar aos favoritos"
-- tapOn: "Voltar"
-- tapOn: "Favoritos"
-- assertVisible: "Honda Civic EXL 2.0"
-- assertVisible: "1 anúncio salvo"
-- tapOn: "Remover dos favoritos"
-- assertVisible: "Sua lista está vazia"
+- tapOn: 'Honda Civic EXL 2.0'
+- tapOn: 'Adicionar aos favoritos'
+- tapOn: 'Voltar'
+- tapOn: 'Favoritos'
+- assertVisible: 'Honda Civic EXL 2.0'
+- assertVisible: '1 anúncio salvo'
+- tapOn: 'Remover dos favoritos'
+- assertVisible: 'Sua lista está vazia'
