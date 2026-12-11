@@ -12,9 +12,14 @@ pnpm install
 pnpm test            # execução única (CI), sem watch
 pnpm test:watch      # desenvolvimento
 pnpm test:coverage   # cobertura + thresholds
+pnpm test:gate       # testes unitários do próprio gate
 pnpm typecheck       # tsc --noEmit
 pnpm lint            # ESLint (inclui regras de fronteira FSD)
 pnpm test:e2e        # Maestro (requer emulador/simulador + API)
+
+pnpm check:all       # gate: testes dos arquivos alterados + cobertura
+pnpm check:tests     # só Verificação 1
+pnpm check:coverage-changed # só Verificação 2
 ```
 
 ## Estrutura
@@ -158,11 +163,125 @@ de iniciar o Metro. O app lê as variáveis em tempo de bundle.
   `Abrir filtros`, `Enviar mensagem`, `Abrir menu`, `Voltar`, `Abrir notificação …`,
   `Ativar tema claro/escuro`.
 
+## Gate de testes (código novo/alterado)
+
+Implementado por:
+
+- `scripts/check-tests.mjs` — Verificação 1 (existência de teste).
+- `scripts/check-coverage-changed.mjs` — Verificação 2 (cobertura das linhas alteradas).
+- `scripts/lib/test-policy.mjs` — funções puras compartilhadas (globs, diff, lcov).
+- `test-policy.json` — include/exclude e thresholds versionados.
+- `.husky/pre-push` — `pnpm typecheck && pnpm check:all`.
+
+### Base de comparação
+
+| Contexto | Base |
+| --- | --- |
+| PR no CI | `origin/$GITHUB_BASE_REF`, via `merge-base` |
+| Push na `main` | SHA `before` do evento do GitHub; fallback `HEAD^` |
+| `pre-push` / local | `@{upstream}`; fallback `origin/main`, `origin/master`, `main`, `master` |
+| Branch nova sem upstream | `origin/main` (ou fallback acima) |
+| Primeiro commit | empty tree do Git (tudo vira arquivo novo) |
+
+O hook usa os commits já criados. Para checar alterações ainda não commitadas:
+
+```bash
+pnpm check:tests -- --worktree
+pnpm check:coverage-changed -- --worktree
+# ou os dois:
+pnpm check:all:worktree
+# contra uma base específica:
+pnpm check:tests -- --base=origin/develop --worktree
+pnpm check:coverage-changed -- --base=origin/develop --worktree
+```
+
+### Verificação 1 — existência de teste
+
+Alvos: `src/**/*.{ts,tsx}` com status **A** ou **M** que casem com `include` e não casem com `exclude`.
+
+- **Novo (A)**: o teste esperado (`Foo.test.tsx` vizinho ou em `__tests__/`) precisa ter sido adicionado/alterado no mesmo diff.
+- **Modificado (M)**: basta existir teste esperado ou um teste que importe o arquivo (`jest --listTests --findRelatedTests`).
+- Deletados, renomes e mudanças apenas de whitespace são ignorados.
+- Sem teste → exit 1 com o caminho exato a criar.
+
+### Verificação 2 — cobertura por linha alterada
+
+Roda apenas os testes relacionados (`jest --findRelatedTests`), com `--coverage` e `--collectCoverageFrom` restrito aos arquivos alterados. O relatório `lcov` é cruzado com os hunks `git diff -U0`, então **só contam as linhas realmente alteradas**.
+
+Por que não cobertura por arquivo: um arquivo legado com 40% de cobertura seria bloqueado mesmo quando a mudança adiciona 3 linhas 100% testadas. Cobertura por linha alterada mede a mudança, não a dívida antiga. Métricas: `lines`, `statements` (proxy), `branches` e `functions` definidas na linha alterada; métrica sem linhas alteradas conta como 100%.
+
+Thresholds em `test-policy.json` (80% lines/functions/statements, 70% branches). Relatório: `coverage/changed-coverage-summary.md`, publicado como artifact e no `GITHUB_STEP_SUMMARY`.
+
+### Política (`test-policy.json`)
+
+```json
+{
+  "include": ["src/features/**/*.{ts,tsx}", "src/shared/**/*.{ts,tsx}", "src/containers/**/*.{ts,tsx}"],
+  "exclude": [
+    { "glob": "src/**/types/**", "reason": "tipos sem runtime" },
+    { "glob": "src/app/**", "reason": "rotas finas" }
+  ],
+  "thresholds": { "lines": 80, "functions": 80, "statements": 80, "branches": 70 },
+  "testSuffixes": [".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx"]
+}
+```
+
+Cada exclusão tem `reason`. Não existe bypass por mensagem de commit, label ou variável de ambiente. Para isentar algo, altere `exclude` com justificativa e o PR fica revisável. `src/shared/components/ui/**` é excluído por ser código gerado do gluestack-ui.
+
+Política para mudanças sem lógica: whitespace-only é ignorado (`git diff -w`); mudanças apenas de import/formatação que não sejam whitespace continuam sujeitas ao gate — não há como provar ausência de mudança semântica de forma barata.
+
+### Casos de borda
+
+- Branch nova sem upstream → fallback `origin/main` e depois refs locais.
+- Primeiro commit sem `HEAD^` → empty tree.
+- Merge commits → comparação via merge-base (PR) ou SHA do evento (push).
+- Só deleções/renomes → passa sem ruído.
+- Caminhos com espaço/acentos → `git diff -z` e `spawnSync` com array de argumentos, sem shell.
+- Windows/Linux → Node nativo, `path.relative`, sem comandos shell no gate.
+- Só testes/docs/configs → zero alvos e exit 0.
+
+### Exemplos reais de saída
+
+(a) arquivo novo sem teste:
+
+```text
+❌ Gate de testes falhou:
+
+- src/features/cars/lib/gateDemo.ts
+  Arquivo novo sem teste no mesmo diff.
+  Crie src/features/cars/lib/gateDemo.test.ts (ou um teste que importe este arquivo).
+```
+
+(b) teste importa o arquivo mas não executa a linha alterada:
+
+```text
+- src/features/cars/lib/gateDemo.ts [lines] 0% (0/1); mínimo 80%
+- src/features/cars/lib/gateDemo.ts [functions] 0% (0/1); mínimo 80%
+```
+
+(c) teste executando a linha alterada:
+
+```text
+✅ Cobertura das linhas alteradas dentro dos limites (1 arquivo(s)).
+| `src/features/cars/lib/gateDemo.ts` | 4 | 100% | 100% | 100% | 100% |
+```
+
+Testes do gate: `pnpm test:gate` (16 casos com `node:test`, sem dependências).
+
+### Marcar como required check
+
+1. Suba um PR que dispare `Quality / Test policy (changed files)`.
+2. GitHub → Settings → Branches → Branch protection rules → `main`.
+3. Em “Require status checks to pass before merging”, selecione `Test policy (changed files)` (e os demais jobs de qualidade).
+4. Salve. O merge fica bloqueado se o job não passar; `--no-verify` local não afeta o CI.
+
 ## CI
 
 `.github/workflows/quality.yml` roda em PR/push: install, lint, typecheck e testes com
-cobertura, publicando o artifact `coverage`. E2E é local com a CLI gratuita do Maestro
-(`pnpm test:e2e`); nenhum serviço pago é usado no CI.
+cobertura, publicando o artifact `coverage`. O job `Test policy (changed files)` roda em todo
+PR e push na `main`, com `fetch-depth: 0`, `pnpm check:all`, artifact `changed-coverage` e
+resumo no `GITHUB_STEP_SUMMARY`. E2E é local com a CLI gratuita do Maestro (`pnpm test:e2e`);
+nenhum serviço pago é usado no CI.
 
 ## Bugs e violações encontrados
 
