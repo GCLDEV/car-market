@@ -43,6 +43,7 @@ export function buildCar(overrides: Partial<Car> = {}): Car {
     color: 'Prata',
     description: 'Único dono, revisões em dia.',
     imageUrl: 'https://example.com/civic.jpg',
+    videoUrl: null,
     status: 'ACTIVE',
     userId: 'user-1',
     createdAt: '2026-01-10T12:00:00.000Z',

@@ -9,6 +9,7 @@ export interface Car {
   color: string;
   description: string | null;
   imageUrl: string | null;
+  videoUrl: string | null;
   status: 'ACTIVE' | 'PAUSED' | 'SOLD' | 'INACTIVE';
   userId: string;
   createdAt: string;

@@ -53,7 +53,10 @@ describe('carsService', () => {
   });
 
   it('fetches a car by id', async () => {
-    const car = buildCar({ id: 'car-1' });
+    const car = buildCar({
+      id: 'car-1',
+      videoUrl: 'https://example.com/videos/civic.mp4',
+    });
 
     const response = await carsService.getById('car-1');
 

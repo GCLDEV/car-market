@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, RefreshControl, ScrollView } from 'react-native';
+import { useVideoPlayer, VideoView } from 'expo-video';
 import { Box } from '@/shared/components/ui/box';
 import { Text } from '@/shared/components/ui/text';
 import { HStack } from '@/shared/components/ui/hstack';
@@ -7,7 +8,7 @@ import { VStack } from '@/shared/components/ui/vstack';
 import { Pressable } from '@/shared/components/ui/pressable';
 import { SafeAreaView } from '@/shared/components/ui/safe-area-view';
 import { Spinner } from '@/shared/components/ui/spinner';
-import { Car, Play, Star } from 'lucide-react-native';
+import { Car, Star } from 'lucide-react-native';
 import { CarVideoHeader } from './CarVideoHeader';
 import { getDisplayImageUrl } from '@/shared/utils/imageUrl';
 import { useCar } from '../hooks/useCar';
@@ -19,6 +20,23 @@ interface CarVideoScreenProps {
   onBack: () => void;
   onShare?: () => void;
   onBuy: (carId: string) => void;
+}
+
+function CarVideo({ uri }: { uri: string }) {
+  const player = useVideoPlayer(uri, (instance) => {
+    instance.loop = false;
+  });
+
+  return (
+    <VideoView
+      testID="car-video-player"
+      player={player}
+      style={{ width: '100%', height: '100%' }}
+      contentFit="cover"
+      fullscreenOptions={{ enable: true }}
+      nativeControls
+    />
+  );
 }
 
 export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreenProps) {
@@ -90,29 +108,18 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
             }}
           >
             <Box className="h-72 bg-background-200 items-center justify-center relative">
-              {imageUrl ? (
-                <Image source={{ uri: imageUrl }} className="w-full h-full" resizeMode="cover" />
+              {car.videoUrl?.trim() ? (
+                <CarVideo uri={car.videoUrl.trim()} />
+              ) : imageUrl ? (
+                <Image
+                  testID="car-video-poster"
+                  source={{ uri: imageUrl }}
+                  className="w-full h-full"
+                  resizeMode="cover"
+                />
               ) : (
                 <Car size={64} color={colors.text.placeholder} strokeWidth={1.5} />
               )}
-              <Box
-                className="absolute inset-0 items-center justify-center"
-                style={{ backgroundColor: 'rgba(0,0,0,0.25)' }}
-              >
-                <Pressable
-                  className="w-20 h-20 rounded-full items-center justify-center"
-                  style={{
-                    backgroundColor: colors.accent,
-                    shadowColor: colors.black,
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.35,
-                    shadowRadius: 12,
-                    elevation: 8,
-                  }}
-                >
-                  <Play size={36} color={colors.white} strokeWidth={2} fill={colors.white} />
-                </Pressable>
-              </Box>
             </Box>
 
             <Box

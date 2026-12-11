@@ -108,6 +108,20 @@ jest.mock('expo', () => ({
   isRunningInExpoGo: () => false,
 }));
 
+jest.mock('expo-video', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    useVideoPlayer: jest.fn((source: string, setup?: (player: { loop: boolean }) => void) => {
+      const player = { loop: true };
+      setup?.(player);
+      return player;
+    }),
+    VideoView: ({ testID }: { testID?: string }) =>
+      React.createElement(View, { testID: testID ?? 'expo-video-view' }),
+  };
+});
+
 jest.mock('expo-image-picker', () => ({
   requestMediaLibraryPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   requestCameraPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),

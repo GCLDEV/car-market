@@ -37,6 +37,7 @@ export const carsService = {
     color: string;
     description?: string;
     imageUrl?: string;
+    videoUrl?: string;
   }) => api.post<ApiResponse<Car>>('/cars', data),
 
   myCars: (filters?: CarFilters) => {

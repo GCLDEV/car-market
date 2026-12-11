@@ -12,6 +12,7 @@ export const cars = [
     price: 129900,
     mileage: 45000,
     userId: 'user-1',
+    videoUrl: 'https://example.com/videos/civic.mp4',
   }),
   buildCar({
     id: 'car-2',
