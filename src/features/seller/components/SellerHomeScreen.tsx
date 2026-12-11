@@ -155,7 +155,7 @@ export function SellerHomeScreen() {
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={refetch}
+            onRefresh={() => { refetch(); }}
             tintColor={colors.accent}
           />
         }
@@ -358,6 +358,7 @@ export function SellerHomeScreen() {
 
       {/* FAB */}
       <Pressable
+        testID="new-car-fab"
         onPress={handleNewCarPress}
         style={[styles.fab, { backgroundColor: colors.accent }]}
       >

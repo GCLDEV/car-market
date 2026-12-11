@@ -109,6 +109,7 @@ export function SearchHeader({
               <Search size={20} color={colors.accent} strokeWidth={2} />
             </InputSlot>
             <InputField
+              testID="search-query"
               placeholder="Marca, modelo ou descrição..."
               value={searchQuery}
               onChangeText={onSearchChange}
@@ -119,6 +120,9 @@ export function SearchHeader({
           </Input>
           <Pressable
             onPress={onFiltersPress}
+            accessibilityRole="button"
+            accessibilityLabel="Abrir filtros"
+            testID="search-filter"
             style={({ pressed }) => ({
               width: 44,
               height: 44,

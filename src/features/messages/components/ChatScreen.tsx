@@ -3,6 +3,7 @@ import {
   Dimensions,
   RefreshControl,
   ScrollView,
+  type ScrollViewInstance,
   TextInput,
   TouchableOpacity,
   View,
@@ -114,7 +115,7 @@ export function ChatScreen({
   const messages = [...rawMessages].sort(
     (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
   );
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const carTitle = car?.title ?? 'Anúncio';
   const displayName =
     otherUserId && car?.user?.id !== otherUserId
@@ -314,7 +315,7 @@ export function ChatScreen({
             refreshControl={
               <RefreshControl
                 refreshing={isRefetching && !messagesLoading}
-                onRefresh={refetchMessages}
+                onRefresh={() => { refetchMessages(); }}
                 tintColor={colors.accent}
               />
             }
@@ -399,6 +400,8 @@ export function ChatScreen({
             onPress={handleSend}
             disabled={!inputText.trim() || sendMessage.isPending}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Enviar mensagem"
             style={{
               width: 48,
               height: 48,

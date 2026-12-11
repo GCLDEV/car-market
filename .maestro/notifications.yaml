@@ -1,0 +1,13 @@
+appId: com.gcldev99.carmarket
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding-skip"
+- runFlow:
+    file: subflows/login.yaml
+- tapOn: "Notificações"
+- assertVisible: "Notificações"
+- tapOn: "Marcar todas como lidas"
+- tapOn: "Nova mensagem"
+- assertVisible: "Digite sua mensagem..."

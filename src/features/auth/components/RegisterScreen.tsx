@@ -146,7 +146,13 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
         <RegisterStepIndicator currentStep={step} />
 
         {step > 0 && (
-          <Pressable onPress={goBack} className="absolute top-14 left-4 z-10 p-3">
+          <Pressable
+            onPress={goBack}
+            className="absolute top-14 left-4 z-10 p-3"
+            accessibilityRole="button"
+            accessibilityLabel="Voltar para a etapa anterior"
+            testID="register-back"
+          >
             <ArrowLeft size={22} color={colors.text.secondary} strokeWidth={2} />
           </Pressable>
         )}
@@ -196,6 +202,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               <User size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
+                              testID="register-name"
                               placeholder="João Silva"
                               value={value}
                               onChangeText={onChange}
@@ -224,6 +231,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               <Mail size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
+                              testID="register-email"
                               placeholder="seu@email.com"
                               value={value}
                               onChangeText={onChange}
@@ -258,6 +266,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               <Lock size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
+                              testID="register-password"
                               placeholder="Mínimo 8 caracteres"
                               value={value}
                               onChangeText={onChange}
@@ -296,6 +305,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               <Lock size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
+                              testID="register-confirm-password"
                               placeholder="Repita a senha"
                               value={value}
                               onChangeText={onChange}
@@ -337,6 +347,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
                               <Phone size={18} color={colors.text.muted} strokeWidth={1.8} />
                             </InputSlot>
                             <InputField
+                              testID="register-phone"
                               placeholder="(11) 99999-9999"
                               value={value}
                               onChangeText={(text) => onChange(maskPhone(text))}
@@ -381,7 +392,8 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
             {isLast ? (
               <Button
                 size="xl"
-                onPress={handleSubmit(onSubmit)}
+                testID="register-submit"
+                onPress={() => handleSubmit(onSubmit)()}
                 disabled={registerMutation.isPending}
                 className="rounded-xl h-14"
                 style={{ backgroundColor: colors.onboarding.green }}
@@ -400,6 +412,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
             ) : (
               <Button
                 size="xl"
+                testID="register-continue"
                 onPress={goNext}
                 className="rounded-xl h-14"
                 style={{ backgroundColor: colors.onboarding.blue }}
@@ -417,7 +430,7 @@ export function RegisterScreen({ onSuccess, onGoToLogin }: RegisterScreenProps) 
               <Text size="sm" className="text-typography-400">
                 Já tem uma conta?
               </Text>
-              <Pressable onPress={onGoToLogin}>
+              <Pressable testID="register-go-login" onPress={onGoToLogin}>
                 <Text size="sm" className="font-bold" style={{ color: colors.accent }}>
                   Entrar
                 </Text>

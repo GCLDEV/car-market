@@ -189,6 +189,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                               <Mail size={20} color={colors.text.muted} strokeWidth={1.5} style={{ opacity: 0.7 }} />
                             </InputSlot>
                             <InputField
+                              testID="login-email"
                               placeholder="seu@email.com"
                               value={value}
                               onChangeText={onChange}
@@ -247,6 +248,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                               <Lock size={20} color={colors.text.muted} strokeWidth={1.5} style={{ opacity: 0.7 }} />
                             </InputSlot>
                             <InputField
+                              testID="login-password"
                               placeholder="Sua senha"
                               value={value}
                               onChangeText={onChange}
@@ -302,7 +304,8 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                   {/* CTA Entrar */}
                   <Animated.View style={[{ marginTop: 8 }, buttonAnimatedStyle]}>
                     <Pressable
-                      onPress={handleSubmit(onSubmit)}
+                      testID="login-submit"
+                      onPress={() => handleSubmit(onSubmit)()}
                       onPressIn={handlePressIn}
                       onPressOut={handlePressOut}
                       disabled={loginMutation.isPending}
@@ -339,6 +342,7 @@ export function LoginScreen({ onSuccess, onGoToRegister }: LoginScreenProps) {
                     Não tem uma conta?
                   </Text>
                   <Pressable
+                    testID="login-go-register"
                     onPress={onGoToRegister}
                     style={({ pressed }) => ({
                       opacity: pressed ? 0.7 : 1,

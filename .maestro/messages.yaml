@@ -1,0 +1,16 @@
+appId: com.gcldev99.carmarket
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding-skip"
+- runFlow:
+    file: subflows/login.yaml
+- tapOn: "Conversas"
+- assertVisible: "Conversas"
+- tapOn: "O carro ainda está disponível?"
+- assertVisible: "Digite sua mensagem..."
+- tapOn: "Digite sua mensagem..."
+- inputText: "Tenho interesse, podemos falar?"
+- tapOn: "Enviar mensagem"
+- assertVisible: "Tenho interesse, podemos falar?"

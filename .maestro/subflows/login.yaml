@@ -1,0 +1,15 @@
+# Loga com um usuário já cadastrado no ambiente de teste.
+# Credenciais vêm das variáveis de ambiente definidas no README.
+appId: com.gcldev99.carmarket
+---
+- tapOn:
+    id: "login-email"
+- inputText: ${EMAIL}
+- tapOn:
+    id: "login-password"
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- assertVisible:
+    id: "home-search"

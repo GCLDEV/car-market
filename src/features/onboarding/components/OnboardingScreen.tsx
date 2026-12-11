@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react';
-import { Dimensions, FlatList, type ViewToken } from 'react-native';
+import { Dimensions, FlatList, type ListViewToken } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
@@ -46,7 +46,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
   }, [currentIndex]);
 
   const onViewableItemsChanged = useCallback(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+    ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       if (viewableItems.length > 0 && viewableItems[0].index != null) {
         updateIndex(viewableItems[0].index);
       }
@@ -122,6 +122,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
       <Animated.View style={skipStyle}>
         <Pressable
           onPress={onComplete}
+          testID="onboarding-skip"
           className="absolute top-16 right-6 z-10 py-2 px-4"
         >
           <Text size="sm" className="text-typography-400">
@@ -156,7 +157,7 @@ export function OnboardingScreen({ onComplete }: OnboardingScreenProps) {
         <OnboardingPagination slides={slides} scrollX={scrollX} />
 
         <HStack className="items-center justify-center w-full">
-          <Pressable onPress={goToNext}>
+          <Pressable testID="onboarding-next" onPress={goToNext}>
             <Animated.View
               style={[
                 buttonStyle,

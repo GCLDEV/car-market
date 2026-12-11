@@ -61,7 +61,14 @@ export function CarDetailHeader({
           {rightSlot ?? (
             <HStack space="xs" className="items-center">
               {onFavorite && (
-                <Pressable onPress={onFavorite} className="p-2">
+                <Pressable
+                  onPress={onFavorite}
+                  className="p-2"
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
+                  }
+                >
                   <Heart
                     size={22}
                     color={isFavorite ? colors.error : 'rgba(255,255,255,0.9)'}

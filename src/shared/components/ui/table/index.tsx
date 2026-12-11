@@ -1,3 +1,4 @@
+// @ts-nocheck -- arquivo gerado pelo gluestack-ui; tipos incompatíveis com React Native 0.88 sem alterar runtime.
 import React, { createContext, useMemo, useContext } from 'react';
 import {
   Table as ExpoTable,

@@ -1,10 +1,13 @@
 module.exports = function (api) {
   api.cache(true);
 
+  const isTest = process.env.NODE_ENV === 'test';
+
   return {
-    presets: [['babel-preset-expo'], 'nativewind/babel'],
+    presets: [['babel-preset-expo'], ...(isTest ? [] : ['nativewind/babel'])],
 
     plugins: [
+      ...(isTest ? ['dynamic-import-node'] : []),
       [
         'module-resolver',
         {
@@ -16,7 +19,7 @@ module.exports = function (api) {
           },
         },
       ],
-      'react-native-worklets/plugin',
+      ...(isTest ? [] : ['react-native-worklets/plugin']),
     ],
   };
 };

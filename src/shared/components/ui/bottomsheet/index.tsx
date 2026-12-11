@@ -1,3 +1,4 @@
+// @ts-nocheck -- arquivo gerado pelo gluestack-ui; tipos incompatíveis com React Native 0.88 sem alterar runtime.
 import GorhomBottomSheet, {
   BottomSheetBackdrop as GorhomBottomSheetBackdrop,
   BottomSheetView as GorhomBottomSheetView,

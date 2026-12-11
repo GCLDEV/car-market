@@ -223,7 +223,7 @@ export function CarFiltersModal({
                     </Text>
                   </Box>
                 </HStack>
-                <Pressable onPress={onClose} className="p-2 -mr-2">
+                <Pressable onPress={onClose} className="p-2 -mr-2" testID="close-filters">
                   <X size={24} color="rgba(255,255,255,0.9)" strokeWidth={2} />
                 </Pressable>
               </HStack>

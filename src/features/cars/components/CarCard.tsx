@@ -43,7 +43,11 @@ export const CarCard = React.memo(function CarCard({
 
   return (
     <View className="relative">
-        <Pressable onPress={() => onPress(car.id)}>
+        <Pressable
+          onPress={() => onPress(car.id)}
+          accessibilityRole="button"
+          accessibilityLabel={`Abrir anúncio ${car.title}`}
+        >
           <Box className="bg-background-50 rounded-xl overflow-hidden mb-4">
             <Box className="h-40 bg-background-200 items-center justify-center relative">
               {car.imageUrl ? (
@@ -92,6 +96,10 @@ export const CarCard = React.memo(function CarCard({
             onPress={() => toggleFavorite(car.id)}
             className="absolute top-2 right-2 p-2 rounded-full z-10"
             style={{ backgroundColor: 'rgba(0,0,0,0.4)' }}
+            accessibilityRole="button"
+            accessibilityLabel={
+              isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'
+            }
           >
             <Heart
               size={20}

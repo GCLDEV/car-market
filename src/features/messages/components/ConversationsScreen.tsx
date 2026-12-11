@@ -210,7 +210,7 @@ export function ConversationsScreen({
           refreshControl={
             <RefreshControl
               refreshing={isRefetching && !isLoading}
-              onRefresh={refetch}
+              onRefresh={() => { refetch(); }}
               tintColor={colors.accent}
             />
           }

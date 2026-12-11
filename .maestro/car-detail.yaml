@@ -1,0 +1,16 @@
+appId: com.gcldev99.carmarket
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding-skip"
+- runFlow:
+    file: subflows/login.yaml
+- assertVisible: "Recomendados"
+- tapOn: "Honda Civic EXL 2.0"
+- assertVisible: "Comprar agora"
+- assertVisible: "Contatar vendedor"
+- tapOn: "Adicionar aos favoritos"
+- assertVisible: "Remover dos favoritos"
+- tapOn: "Contatar vendedor"
+- assertVisible: "Digite sua mensagem..."

@@ -1,0 +1,13 @@
+appId: com.gcldev99.carmarket
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding-skip"
+- runFlow:
+    file: subflows/login.yaml
+- tapOn: "Profile"
+- tapOn:
+    id: "logout-button"
+- assertVisible:
+    id: "login-email"

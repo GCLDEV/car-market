@@ -22,7 +22,13 @@ export function StackScreenHeader({ title, rightSlot }: StackScreenHeaderProps) 
       className="items-center justify-between px-4 py-4"
       style={{ borderBottomWidth: 1, borderColor: colors.background.tertiary }}
     >
-      <Pressable onPress={() => router.back()} className="p-2 -ml-2" style={{ width: 44 }}>
+      <Pressable
+        onPress={() => router.back()}
+        className="p-2 -ml-2"
+        style={{ width: 44 }}
+        accessibilityRole="button"
+        accessibilityLabel="Voltar"
+      >
         <ArrowLeft size={24} color={colors.text.secondary} strokeWidth={2} />
       </Pressable>
       <Text size="lg" className="text-typography-950 font-bold flex-1 text-center" numberOfLines={1}>

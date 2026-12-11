@@ -47,6 +47,7 @@ export function HomeSearchWithFilter({
           <Search size={20} color={colors.accent} strokeWidth={2} />
         </InputSlot>
         <InputField
+          testID="home-search"
           placeholder="Buscar marca, modelo ou descrição..."
           value={searchQuery}
           onChangeText={onSearchChange}
@@ -57,6 +58,9 @@ export function HomeSearchWithFilter({
       </Input>
       <Pressable
         onPress={onFiltersPress}
+        accessibilityRole="button"
+        accessibilityLabel="Abrir filtros"
+        testID="home-filter"
         style={({ pressed }) => ({
           width: 44,
           height: 44,

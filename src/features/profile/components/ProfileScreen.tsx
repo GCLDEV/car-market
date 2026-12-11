@@ -300,6 +300,7 @@ export function ProfileScreen({ inTabLayout }: ProfileScreenProps) {
 
         {/* Logout */}
         <Pressable
+          testID="logout-button"
           onPress={handleLogout}
           style={[
             styles.logoutButton,

@@ -71,7 +71,7 @@ export function CarVideoScreen({ carId, onBack, onShare, onBuy }: CarVideoScreen
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={refetch}
+            onRefresh={() => { refetch(); }}
             tintColor={colors.accent}
           />
         }

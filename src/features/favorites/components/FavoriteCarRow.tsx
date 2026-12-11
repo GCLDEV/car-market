@@ -24,6 +24,8 @@ export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
   return (
     <Pressable
       onPress={() => onPress(car.id)}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir anúncio ${car.title}`}
       style={({ pressed }) => ({
         opacity: pressed ? 0.95 : 1,
       })}
@@ -86,6 +88,8 @@ export function FavoriteCarRow({ car, onPress }: FavoriteCarRowProps) {
             <Pressable
               onPress={() => toggleFavorite(car.id)}
               hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Remover dos favoritos"
               style={{ padding: 4, marginTop: -2, marginRight: -2 }}
             >
               <Heart size={22} color={colors.error} strokeWidth={2} fill={colors.error} />

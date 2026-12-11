@@ -87,7 +87,7 @@ export function BuyScreen({ carId, onBack }: BuyScreenProps) {
         refreshControl={
           <RefreshControl
             refreshing={isRefetching && !isLoading}
-            onRefresh={refetch}
+            onRefresh={() => { refetch(); }}
             tintColor={colors.accent}
           />
         }

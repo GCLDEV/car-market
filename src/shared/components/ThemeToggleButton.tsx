@@ -18,7 +18,12 @@ export function ThemeToggleButton() {
   };
 
   return (
-    <Pressable onPress={handlePress} className="p-2 mr-1">
+    <Pressable
+      onPress={handlePress}
+      className="p-2 mr-1"
+      accessibilityRole="button"
+      accessibilityLabel={isDark ? 'Ativar tema claro' : 'Ativar tema escuro'}
+    >
       {isDark ? (
         <Sun size={22} color={colors.text.secondary} strokeWidth={1.8} />
       ) : (

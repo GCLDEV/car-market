@@ -2,9 +2,22 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "types": [
+      "jest",
+      "node"
+    ],
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@test-utils/*": [
+        "./test-utils/*"
+      ],
+      "msw": [
+        "./node_modules/msw/lib/core/index.d.ts"
+      ],
+      "msw/node": [
+        "./node_modules/msw/lib/node/index.d.ts"
       ],
       "tailwind.config": [
         "./tailwind.config.js"

@@ -43,6 +43,8 @@ export function NotificationItem({ notification, onPress }: NotificationItemProp
   return (
     <Pressable
       onPress={() => onPress?.(notification)}
+      accessibilityRole="button"
+      accessibilityLabel={`Abrir notificação ${notification.title}`}
       style={({ pressed }) => ({ opacity: pressed ? 0.95 : 1 })}
     >
       <View

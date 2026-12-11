@@ -14,6 +14,8 @@ export function DrawerMenuButton() {
     <Pressable
       onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
       className="p-2 mr-2"
+      accessibilityRole="button"
+      accessibilityLabel="Abrir menu"
     >
       <Menu size={24} color={colors.text.secondary} strokeWidth={2} />
     </Pressable>
