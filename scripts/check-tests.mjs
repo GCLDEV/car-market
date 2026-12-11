@@ -16,7 +16,7 @@ const baseArg = process.argv
 const worktree = process.argv.includes('--worktree');
 
 const policy = loadPolicy(rootDir);
-const collected = collectTargets({
+const collected = await collectTargets({
   cwd: rootDir,
   policy,
   baseOverride: baseArg,
@@ -25,7 +25,10 @@ const collected = collectTargets({
 
 console.log(`\n🔎 Gate de testes — base: ${collected.baseLabel}`);
 if (collected.whitespaceOnly.length > 0) {
-  console.log(`↷ Ignorados por mudança apenas de whitespace: ${collected.whitespaceOnly.length}`);
+  console.log(`↷ Ignorados por whitespace: ${collected.whitespaceOnly.length}`);
+}
+if (collected.formattingOnly.length > 0) {
+  console.log(`↷ Ignorados por formatação (Prettier): ${collected.formattingOnly.length}`);
 }
 
 if (collected.files.length === 0) {
@@ -53,6 +56,7 @@ function relatedTests(filePath) {
 const result = evaluateTargets({
   changes: collected.changes,
   policy,
+  ignoredFiles: [...collected.whitespaceOnly, ...collected.formattingOnly],
   exists: (relativePath) => fs.existsSync(path.join(rootDir, relativePath)),
   relatedTests,
 });

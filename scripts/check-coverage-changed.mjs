@@ -20,7 +20,7 @@ const baseArg = process.argv
 const worktree = process.argv.includes('--worktree');
 
 const policy = loadPolicy(rootDir);
-const collected = collectTargets({
+const collected = await collectTargets({
   cwd: rootDir,
   policy,
   baseOverride: baseArg,
@@ -28,6 +28,9 @@ const collected = collectTargets({
 });
 
 console.log(`\n📊 Cobertura por linha alterada — base: ${collected.baseLabel}`);
+if (collected.formattingOnly.length > 0) {
+  console.log(`↷ Ignorados por formatação (Prettier): ${collected.formattingOnly.length}`);
+}
 
 if (collected.files.length === 0) {
   console.log('✅ Nenhum arquivo de produção novo/alterado. Nada a medir.');

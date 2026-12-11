@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import prettier from 'prettier';
 
 export const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
 
@@ -126,15 +127,15 @@ export function expectedTestPaths(filePath, testSuffixes) {
 export function selectTargetFiles(
   changes,
   policy,
-  { whitespaceOnly = [], explicitFiles = null } = {},
+  { whitespaceOnly = [], ignoredFiles = [], explicitFiles = null } = {},
 ) {
-  const whitespaceSet = new Set(whitespaceOnly.map(normalizePath));
+  const skipped = new Set([...whitespaceOnly, ...ignoredFiles].map(normalizePath));
   const explicitSet = explicitFiles ? new Set(explicitFiles.map(normalizePath)) : null;
 
   return changes.filter((change) => {
     if (change.status !== 'A' && change.status !== 'M') return false;
     if (!isProductionFile(change.path, policy)) return false;
-    if (whitespaceSet.has(change.path)) return false;
+    if (skipped.has(change.path)) return false;
     if (explicitSet && !explicitSet.has(change.path)) return false;
     return true;
   });
@@ -146,14 +147,14 @@ export function selectTargetFiles(
  * - arquivo modificado (M): teste esperado pode já existir, ou algum teste relacionado
  *   (descoberto pelo Jest) precisa importá-lo.
  */
-export function evaluateTargets({ changes, policy, exists, relatedTests }) {
+export function evaluateTargets({ changes, policy, exists, relatedTests, ignoredFiles = [] }) {
   const changedSet = new Set(
     changes
       .filter((change) => change.status === 'A' || change.status === 'M')
       .map((change) => normalizePath(change.path)),
   );
   const changedTests = new Set([...changedSet].filter((filePath) => isTestFile(filePath)));
-  const targets = selectTargetFiles(changes, policy);
+  const targets = selectTargetFiles(changes, policy, { ignoredFiles });
   const failures = [];
 
   for (const target of targets) {
@@ -330,6 +331,39 @@ export function isWhitespaceOnlyChange({ cwd, baseSha, filePath, worktree = fals
   return result.status === 0;
 }
 
+function readRevisionFile({ cwd, revision, filePath }) {
+  const result = runGit(['show', `${revision}:${filePath}`], {
+    cwd,
+    allowFailure: true,
+  });
+  return result.status === 0 ? result.stdout : null;
+}
+
+/**
+ * Verdadeiro quando o HEAD é exatamente o arquivo da base passado pelo Prettier.
+ * Nesse caso a mudança é só formatação e não exige teste/cobertura.
+ */
+export async function isFormattingOnlyChange({ cwd, baseSha, filePath, worktree = false }) {
+  const before = readRevisionFile({ cwd, revision: baseSha, filePath });
+  if (before === null) return false;
+
+  const after = worktree
+    ? fs.readFileSync(path.join(cwd, filePath), 'utf8')
+    : readRevisionFile({ cwd, revision: 'HEAD', filePath });
+  if (after === null || before === after) return false;
+
+  const config = await prettier.resolveConfig(path.join(cwd, filePath));
+  try {
+    const formatted = await prettier.format(before, {
+      ...config,
+      filepath: filePath,
+    });
+    return formatted === after;
+  } catch {
+    return false;
+  }
+}
+
 export function parseDiffChangedLines(diffText) {
   const lines = new Set();
   const header = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm;
@@ -463,7 +497,7 @@ export function coverageOnChangedLines(entry, changedLines) {
   };
 }
 
-export function collectTargets({
+export async function collectTargets({
   cwd,
   policy,
   mode = detectMode(),
@@ -476,24 +510,45 @@ export function collectTargets({
   const changes = worktree
     ? getWorkingTreeChanges({ cwd, baseSha: resolved.sha })
     : getChanges({ cwd, baseSha: resolved.sha });
-  const whitespaceOnly = changes
-    .filter((change) => change.status === 'M')
-    .filter((change) =>
+
+  const whitespaceOnly = [];
+  const formattingOnly = [];
+  for (const change of changes.filter(
+    (item) => item.status === 'M' && isProductionFile(item.path, policy),
+  )) {
+    if (
       isWhitespaceOnlyChange({
         cwd,
         baseSha: resolved.sha,
         filePath: change.path,
         worktree,
-      }),
-    )
-    .map((change) => change.path);
+      })
+    ) {
+      whitespaceOnly.push(change.path);
+      continue;
+    }
+    if (
+      await isFormattingOnlyChange({
+        cwd,
+        baseSha: resolved.sha,
+        filePath: change.path,
+        worktree,
+      })
+    ) {
+      formattingOnly.push(change.path);
+    }
+  }
 
   return {
     baseSha: resolved.sha,
     baseLabel: resolved.label,
     changes,
     whitespaceOnly,
-    files: selectTargetFiles(changes, policy, { whitespaceOnly }).map((change) => change.path),
+    formattingOnly,
+    files: selectTargetFiles(changes, policy, {
+      whitespaceOnly,
+      ignoredFiles: formattingOnly,
+    }).map((change) => change.path),
   };
 }
 
