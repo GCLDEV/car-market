@@ -20,6 +20,7 @@ import { ImageUpload } from '@/shared/components/ui/image-upload';
 import { useColors } from '@/shared/theme';
 import { User, Mail, Phone, Camera, ImageIcon, AlertCircle } from 'lucide-react-native';
 import { Spinner } from '@/shared/components/ui/spinner';
+import { Button } from '@/shared/components/ui/button';
 
 function SectionHeader({
   icon: Icon,
@@ -303,20 +304,9 @@ export function EditProfileScreen() {
               },
             ]}
           >
-            {isLoading ? (
-              <HStack space="sm" className="items-center">
-                <Spinner size="small" color={colors.white} />
-                <Text size="md" className="font-bold text-white">Salvando...</Text>
-              </HStack>
-            ) : (
-              <Text
-                size="md"
-                className="font-bold"
-                style={{ color: isValid ? colors.white : colors.text.placeholder }}
-              >
-                Salvar alterações
-              </Text>
-            )}
+            <Button variant="solid" size="lg" className="rounded-2xl h-12 pt-9 border-0" style={{ backgroundColor: isValid ? colors.accent : colors.background.tertiary }} disabled={!isValid}>
+              <Text size="md" className="font-bold" style={{ color: colors.white }}>Salvar alterações</Text>
+            </Button>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
